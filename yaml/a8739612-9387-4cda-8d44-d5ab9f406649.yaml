@@ -11,7 +11,7 @@ Verified: 'TRUE'
 Commands:
   Command: sc create kvcore type= filesys start= demand binPath= "C:\Users\TestComputer\Desktop\kvcore.sys"
     group= "FSFilter Activity Monitor" and fltmc load kvcore
-  Description: exposes a minifilter communication port ("\KvCorePortX0") that accepts
+  Description: The driver exposes a minifilter communication port ("\KvCorePortX0") that accepts
     command messages from user-mode processes. The driver's MessageNotifyCallback
     (FUN_140008c60) dispatches a command code (0x1D / CMD_TERMINATE_PROCESS) to the
     function FUN_14000cf14, which terminates an arbitrary process specified by PID.
@@ -22,8 +22,8 @@ Resources:
 - https://nvd.nist.gov/vuln/detail/cve-2026-19193
 - https://github.com/patrickt2017/CVE-2026-19193-PoC
 Acknowledgement:
-  Person:Patrick Tung
-  Handle:'@patrickt2017'
+  Person: Patrick Tung
+  Handle: '@patrickt2017'
 KnownVulnerableSamples:
 - Filename: kvcore.sys
   MD5: 109cdc24ccd4872a3e4bf6f2d4f3c3d4
