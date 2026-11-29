@@ -1,0 +1,38 @@
+Id: b84a695b-0469-4959-b82e-3671bfbb0a09
+Tags:
+- HNOs2Ec.sys
+Verified: 'FALSE'
+Author: Jose Enrique Hernandez
+Created: '2026-11-29'
+MitreID: T1562.001
+Category: vulnerable driver
+Commands:
+  Command: sc.exe create HNOs2Ec binPath=C:\windows\temp\HNOs2Ec.sys type=kernel &&
+    sc.exe start HNOs2Ec
+  Description: HNOs2Ec.sys is a HONOR PCManager kernel driver. Atos Threat Research
+    Center (Piotr Mazurkiewicz, 25 November 2026) extracted this sample from Hyadana's
+    GodDamn EDR killer, which carries 61 vulnerable drivers, tries them until one
+    loads, and then terminates security processes. CyberMaxx also observed the same
+    SHA-256 in a pre-ransomware staging toolkit in September 2026. PE version resources
+    identify the publisher as Honor Device Co., Ltd. The specific kernel primitive
+    was not independently verified here.
+  Usecase: Load a vulnerable kernel driver to impair security tools.
+  Privileges: kernel
+  OperatingSystem: Windows
+Resources:
+- https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+- https://www.cybermaxx.com/resources/when-trusted-tools-turn-hostile/
+- https://drivershield.io/DS-18CFCD915AFD/ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf
+Detection: []
+KnownVulnerableSamples:
+- Filename: HNOs2Ec.sys
+  MD5: 61b266601cd36709085ed7bfdd7e0e31
+  SHA1: bc0e0d6174f8c2330337313fbfc90fbff6de771f
+  SHA256: ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf
+  Description: HNOs2Ec
+  Company: Honor Device Co., Ltd.
+  InternalName: HNOs2Ec
+  OriginalFilename: HNOs2Ec.sys
+  FileVersion: 1.0.0.1
+  Product: Honor
+  Copyright: Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved.
