@@ -1298,7 +1298,7 @@ pre {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
-.driver-directory li {
+.driver-directory > li {
   border: 1px solid var(--line);
   padding: 16px;
   border-radius: 6px;
@@ -1313,6 +1313,29 @@ pre {
 .driver-directory span {
   display: block;
   margin-top: 6px;
+}
+.driver-label-group summary {
+  cursor: pointer;
+  font: 12px var(--mono);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.driver-label-group summary strong {
+  color: var(--accent);
+}
+.driver-label-entries {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+}
+.driver-label-entries > li {
+  border-top: 1px solid var(--line);
+  padding: 10px 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.driver-label-entries .publisher {
+  max-width: none;
 }
 .driver-sections > div {
   min-width: 0;

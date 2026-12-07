@@ -1,6 +1,9 @@
 ---
 import { drivers, driverPath } from '../lib/drivers';
+import { groupDriverLabels, sampleCountLabel } from '../lib/driver-groups';
 import Icon from './Icon.astro';
+
+const groups = groupDriverLabels(drivers);
 ---
 
 <section id="explorer" aria-labelledby="explorer-title">
@@ -62,6 +65,10 @@ import Icon from './Icon.astro';
           results.
         </p>
       </div>
+      <p class="filter-help">
+        Matching entries with the same display name are grouped. Evidence and
+        classification stay separate.
+      </p>
       <div class="source">
         SOURCE: REPOSITORY YAML
         <br />
@@ -117,42 +124,76 @@ import Icon from './Icon.astro';
             </tr>
           </thead>
           <tbody id="rows">
-            {drivers.slice(0, 12).map((d) => (
-              <tr>
-                <td>
-                  <a class="filename" href={driverPath(d.id)}>
-                    {d.name}
-                  </a>
-                  <span class="publisher">
-                    {d.publisher || 'Publisher not recorded'}
-                  </span>
-                </td>
-                <td>
-                  <span
-                    class:list={[
-                      'badge',
-                      d.category === 'malicious' ? 'malicious' : 'vulnerable',
-                    ]}
-                  >
-                    {d.category === 'malicious' ? 'Malicious' : 'Vulnerable'}
-                  </span>
-                </td>
-                <td class:list={['cell-muted', { yes: d.yes > 0 }]}>
-                  {d.unknown === d.samples
-                    ? 'Unknown'
-                    : `${d.yes} / ${d.samples} samples`}
-                </td>
-                <td class="cell-muted">{d.samples}</td>
-                <td class="cell-muted">{d.created}</td>
-              </tr>
-            ))}
+            {groups.slice(0, 12).map(({ label, records }) => {
+              const [d] = records;
+              return records.length === 1 ? (
+                <tr>
+                  <td>
+                    <a class="filename" href={driverPath(d.id)}>
+                      {d.name}
+                    </a>
+                    <span class="publisher">
+                      {d.publisher || 'Publisher not recorded'}
+                    </span>
+                  </td>
+                  <td>
+                    <span
+                      class:list={[
+                        'badge',
+                        d.category === 'malicious' ? 'malicious' : 'vulnerable',
+                      ]}
+                    >
+                      {d.category === 'malicious' ? 'Malicious' : 'Vulnerable'}
+                    </span>
+                  </td>
+                  <td class:list={['cell-muted', { yes: d.yes > 0 }]}>
+                    {d.unknown === d.samples
+                      ? 'Unknown'
+                      : `${d.yes} / ${d.samples} samples`}
+                  </td>
+                  <td class="cell-muted">{d.samples}</td>
+                  <td class="cell-muted">{d.created}</td>
+                </tr>
+              ) : (
+                <tr>
+                  <td colspan="5">
+                    <details class="driver-label-group">
+                      <summary>
+                        <strong>{label}</strong> · {records.length} entries
+                      </summary>
+                      <ul class="driver-label-entries">
+                        {records.map((entry) => (
+                          <li>
+                            <a class="filename" href={driverPath(entry.id)}>
+                              {entry.name} ·{' '}
+                              {entry.created || 'Date not recorded'}
+                            </a>
+                            <span class="publisher">
+                              {entry.publisher || 'Publisher not recorded'} ·{' '}
+                              {entry.category === 'malicious'
+                                ? 'Malicious'
+                                : 'Vulnerable'}{' '}
+                              · {sampleCountLabel(entry.samples)} · HVCI{' '}
+                              {entry.unknown === entry.samples
+                                ? 'unknown'
+                                : `${entry.yes} / ${entry.samples} load`}{' '}
+                              · ID {entry.id.slice(0, 8)}
+                            </span>
+                          </li>
+                        ))}
+                      </ul>
+                    </details>
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>
       <div class="pagination">
         <a href="/drivers/">Browse all drivers</a>
         <span id="page-label">
-          1–{Math.min(12, drivers.length)} of {drivers.length}
+          1–{Math.min(12, groups.length)} of {groups.length} names
         </span>
         <div class="page-actions">
           <button
