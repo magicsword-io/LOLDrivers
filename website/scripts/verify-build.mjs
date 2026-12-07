@@ -4,6 +4,15 @@ import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
 import { parse } from 'yaml';
+import { serializeJsonLd, truncateDescription } from '../src/lib/seo.mjs';
+
+const seoFixture = { name: 'Driver <preview> & diagnostics — v2' };
+const safeJson = serializeJsonLd(seoFixture);
+assert.doesNotMatch(safeJson, /[<>&]/);
+assert.deepEqual(JSON.parse(safeJson), seoFixture);
+assert.equal(truncateDescription('two words more', 10), 'two words');
+assert.equal(truncateDescription('diagnostics', 5), 'diagn');
+assert.equal(truncateDescription('short', 8), 'short');
 
 // Decode HTML entities for accurate character counting
 function decodeHTML(html) {

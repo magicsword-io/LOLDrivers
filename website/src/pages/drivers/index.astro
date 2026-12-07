@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { drivers, driverPath } from '../../lib/drivers';
+import { serializeJsonLd } from '../../lib/seo.mjs';
 
 const site = 'https://www.loldrivers.io';
 const itemListSchema = {
@@ -29,7 +30,7 @@ const itemListSchema = {
   <script
     is:inline
     type="application/ld+json"
-    set:html={JSON.stringify(itemListSchema)}
+    set:html={serializeJsonLd(itemListSchema)}
   ></script>
   <div class="document">
     <div class="eyebrow">The catalog</div>

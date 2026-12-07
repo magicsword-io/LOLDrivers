@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { serializeJsonLd } from '../lib/seo.mjs';
 
 const site = 'https://www.loldrivers.io';
 const articleSchema = {
@@ -33,7 +34,7 @@ const articleSchema = {
   <script
     is:inline
     type="application/ld+json"
-    set:html={JSON.stringify(articleSchema)}
+    set:html={serializeJsonLd(articleSchema)}
   ></script>
   <article class="about-page">
     <header class="about-intro">

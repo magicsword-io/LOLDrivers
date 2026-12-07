@@ -1,4 +1,5 @@
 ---
+import { truncateDescription } from '../../lib/seo.mjs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import MagicSwordBanner from '../../components/MagicSwordBanner.astro';
 import Icon from '../../components/Icon.astro';
@@ -72,11 +73,8 @@ const cveText =
   cves.length > 0
     ? ` CVE${cves.length > 1 ? 's' : ''}: ${cves.join(', ')}.`
     : '';
-const fullDescription = `${driver.name} is a known ${driver.category === 'malicious' ? 'malicious' : 'vulnerable'} driver abused for BYOVD. Get hashes,${cveText ? '' : ''} detection rules and blocklist guidance.${cveText}`;
-const pageDescription =
-  fullDescription.length <= 155
-    ? fullDescription
-    : fullDescription.slice(0, fullDescription.lastIndexOf(' ', 155));
+const fullDescription = `${driver.name} is a known ${driver.category === 'malicious' ? 'malicious' : 'vulnerable'} driver abused for BYOVD. Get hashes, detection rules and blocklist guidance.${cveText}`;
+const pageDescription = truncateDescription(fullDescription);
 ---
 
 <BaseLayout title={pageTitle} description={pageDescription}>
