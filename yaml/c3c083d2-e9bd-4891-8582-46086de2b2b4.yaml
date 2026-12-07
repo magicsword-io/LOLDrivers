@@ -1,7 +1,6 @@
 Id: c3c083d2-e9bd-4891-8582-46086de2b2b4
 Tags:
 - MonProcessEX.sys
-- MonProcess.sys
 Verified: 'TRUE'
 Author: Michael Haag
 Created: '2026-07-08'
@@ -15,9 +14,9 @@ Commands:
     accessible to LocalSystem and local administrators, and the process-termination
     path does not verify the caller, allowing an administrator-accessible client to
     terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode.
-    Atos Threat Research Center (Piotr Mazurkiewicz, 25 November 2026) documented
-    this MonProcessEX.sys hash, and a related MonProcess.sys sample, in Hyadana's
-    GodDamn EDR killer.
+    The Atos Threat Research Center report provides incident context. Separately,
+    DriverShield reports matching version metadata for a distinct MonProcess.sys
+    sample; this does not establish that the sample has the same vulnerability.
   Usecase: Terminate arbitrary processes through an insufficiently protected kernel
     IOCTL handler.
   Privileges: kernel
@@ -198,14 +197,3 @@ KnownVulnerableSamples:
     - SerialNumber: 032fba56284f12315bb78036
       Issuer: C=BE, O=GlobalSign nv,sa, CN=GlobalSign GCC R45 EV CodeSigning CA 2020
       Version: 1
-- Filename: MonProcess.sys
-  MD5: 8315ed51b9891392b94131fffa72cffe
-  SHA1: 2060fbfbac1bd9fc217e492aae5188c3d970d7bb
-  SHA256: 8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee
-  Description: MonProcess
-  Company: Honor Device Co., Ltd.
-  InternalName: MonProcess
-  OriginalFilename: MonProcess.sys
-  FileVersion: 1.0.0.1
-  Product: Honor
-  Copyright: Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved.

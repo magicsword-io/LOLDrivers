@@ -13,12 +13,9 @@ logsource:
 detection:
   selection:
     Hashes|contains:
-    - MD5=8315ed51b9891392b94131fffa72cffe
     - MD5=b32a250d1ef99bb62dd66cea60311f43
-    - SHA1=2060fbfbac1bd9fc217e492aae5188c3d970d7bb
     - SHA1=e674c507ca0c61854c61e316acdf711c790f5d24
     - SHA256=72d0b5615b996cbb01b1ca139e627079094f734da48a0435ffd8480a25d0a258
-    - SHA256=8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee
   condition: selection
 falsepositives:
 - Names are hunting leads and may include fixed versions; confirm an affected hash.

@@ -15613,16 +15613,6 @@ rule LOLDrivers_c3c083d2_e9bd_4891_8582_46086de2b2b4_SHA256_72d0b5615b996cbb01b1
         hash.sha256(0, filesize) == "72d0b5615b996cbb01b1ca139e627079094f734da48a0435ffd8480a25d0a258"
 }
 
-rule LOLDrivers_c3c083d2_e9bd_4891_8582_46086de2b2b4_SHA256_8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee {
-    meta:
-        source = "yaml/c3c083d2-e9bd-4891-8582-46086de2b2b4.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee"
-    condition:
-        hash.sha256(0, filesize) == "8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee"
-}
-
 rule LOLDrivers_c3cca618_5a7f_4a51_8785_cb328fbfb0df_SHA256_58a74dceb2022cd8a358b92acd1b48a5e01c524c3b0195d7033e4bd55eff4495 {
     meta:
         source = "yaml/c3cca618-5a7f-4a51-8785-cb328fbfb0df.yaml"

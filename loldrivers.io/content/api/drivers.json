@@ -422517,7 +422517,7 @@
         "Category": "vulnerable driver",
         "Commands": {
             "Command": "sc.exe create MonProcessEX binPath=C:\\windows\\temp\\MonProcessEX.sys type=kernel && sc.exe start MonProcessEX",
-            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode. Atos Threat Research Center (Piotr Mazurkiewicz, 25 November 2026) documented this MonProcessEX.sys hash, and a related MonProcess.sys sample, in Hyadana's GodDamn EDR killer.",
+            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode. The Atos Threat Research Center report provides incident context. Separately, DriverShield reports matching version metadata for a distinct MonProcess.sys sample; this does not establish that the sample has the same vulnerability.",
             "Usecase": "Terminate arbitrary processes through an insufficiently protected kernel IOCTL handler.",
             "Privileges": "kernel",
             "OperatingSystem": "Windows 10"
@@ -422727,22 +422727,6 @@
                     ],
                     "DetectionScope": "context-only"
                 }
-            },
-            {
-                "MD5": "8315ed51b9891392b94131fffa72cffe",
-                "SHA1": "2060fbfbac1bd9fc217e492aae5188c3d970d7bb",
-                "SHA256": "8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee",
-                "ResearchEvidence": {
-                    "Filename": "MonProcess.sys",
-                    "Description": "MonProcess",
-                    "Company": "Honor Device Co., Ltd.",
-                    "InternalName": "MonProcess",
-                    "OriginalFilename": "MonProcess.sys",
-                    "FileVersion": "1.0.0.1",
-                    "Product": "Honor",
-                    "Copyright": "Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved.",
-                    "DetectionScope": "context-only"
-                }
             }
         ],
         "Tags": [
@@ -422752,8 +422736,7 @@
         "ResearchEvidence": {
             "DetectionScope": "context-only",
             "Tags": [
-                "MonProcessEX.sys",
-                "MonProcess.sys"
+                "MonProcessEX.sys"
             ],
             "Detection": []
         }
