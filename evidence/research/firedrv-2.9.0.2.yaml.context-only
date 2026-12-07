@@ -1,0 +1,10 @@
+DetectionScope: context-only
+ContextReason: The exact submitted file's version metadata identifies FireDrv 2.9.0.2. Allied Vision release notes list that driver version in FirePackage 3.1.1, but do not bind the submitted raw digest to a vendor package or identify a security impact for this build.
+Issue: https://github.com/magicsword-io/LOLDrivers/issues/449
+VendorReleaseNotes: https://www.alliedvision.com/assets/documents/products/software/archive/FirePackage/AVT_FirePackage_v3.1.1_ReleaseNotes.txt
+SampleIdentity:
+  SHA256: 7c66e32b91f59089665079b8d035816885aaf1cf8c1f8e880799d3f149deb289
+  ReportedOriginalFilename: FIREDRV.SYS
+  ReportedFileVersion: 2.9.0.2
+  ReportedProduct: FireStack
+  Size: 135696

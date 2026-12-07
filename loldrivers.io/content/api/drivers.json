@@ -82592,6 +82592,48 @@
         }
     },
     {
+        "Id": "1a9ac621-c1b0-45f0-afa6-1cc55b7505cd",
+        "Author": "LOLDrivers Contributors",
+        "Created": "2026-12-07",
+        "MitreID": "",
+        "Category": "vulnerable driver",
+        "Verified": "FALSE",
+        "Commands": {
+            "Command": "",
+            "Description": "Symantec lists this exact file SHA-256 as a vulnerable driver in its Warlock report. The report does not establish this file's name, product, affected version, CVE, or whether this exact file was loaded in the featured incident.",
+            "Usecase": "Match the report-attributed file hash in defensive telemetry.",
+            "Privileges": "",
+            "OperatingSystem": ""
+        },
+        "Resources": [
+            "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure"
+        ],
+        "Acknowledgement": {
+            "Person": "",
+            "Handle": "josehelps"
+        },
+        "KnownVulnerableSamples": [
+            {
+                "SHA256": "ae9f7fce57c7b928e659dccf0e00fa79cd9cd61a106f18d4e03f92dc3a03c295",
+                "ResearchEvidence": {
+                    "Filename": "",
+                    "Description": "Report-attributed raw file hash. No specimen, filename, product, version, CVE, or signing metadata is included.",
+                    "Source": "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure",
+                    "DetectionScope": "context-only"
+                }
+            }
+        ],
+        "Tags": [],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "Warlock report - unidentified vulnerable driver"
+            ],
+            "Detection": []
+        }
+    },
+    {
         "Id": "1ab1ec8c-1231-4ba4-8804-4a2cda103bb8",
         "Verified": "TRUE",
         "Author": "Michael Haag",
