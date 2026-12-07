@@ -185,7 +185,11 @@ without remote `main` fetches or stale YARA merges.
 The gate cross-checks every declared raw digest that can be associated with a
 hydrated binary. Contradictory sample hashes fail, even when another digest
 matches. Git LFS pointers permit SHA256/size checks without inventing SHA1/MD5
-values; full engine controls require hydrated objects. Binaries without a raw
+values; full engine controls require hydrated objects. CI hydrates the whole
+`drivers/` corpus on push to `main`, in the merge queue, and when a pull
+request changes YARA rules or the generator. Other pull requests leave the
+corpus as pointers and hydrate only changed `drivers/*.bin` files plus the two
+real samples the native unit test reads. Binaries without a raw
 catalog link are reported for attribution review and cannot supply new generated
 raw-hash indicators; independently cataloged Authenticode rules retain their scope.
 `--report` writes source/field/value/rule/remediation for those
@@ -219,10 +223,49 @@ generated WDAC policy uses exact image hashes instead of inferring version range
 Configure branch rules/rulesets on `main` to require the **`indicator-safety`**
 status from the **Indicator safety** workflow for the current revision. That job
 has no path filter and runs on every PR and merge-queue group, with source checks,
-adversarial controls, isolated regeneration and native scans of all five YARA
-sets. Existing YAML/website checks may remain required separately. The older
-path-filtered malicious-YARA workflow is supplementary, not a replacement.
+adversarial controls, and isolated regeneration. Native scans of all five YARA
+sets run on push to `main`, in the merge queue, and on pull requests that change
+YARA rules or `bin/yara-generator`. Pull requests that only change driver
+binaries scan those hydrated files. YAML-only pull requests do not download the
+driver corpus. Existing YAML/website checks may remain required separately. The
+older path-filtered malicious-YARA workflow is supplementary, not a replacement.
 
 Workflow files alone do **not** enforce branch protection. Requiring the check
 is a separate repository administration operation; verify the live branch rules
 after installing or migrating the workflow.
+
+
+## Git LFS cache and release contract (A3)
+
+The cache is an optimization, never proof of sample integrity. The composite
+`.github/actions/git-lfs/action.yml` and tag-only `release.yml` must satisfy:
+
+- **LFS-CACHE-001:** a cold store fetches all requested bytes; a complete restored
+  store hydrates the same checkout without requiring remote object downloads.
+- **LFS-CACHE-002:** include-only keys remain distinct from complete-store keys.
+  A partial restored store must fetch missing bytes before a full scan/archive.
+- **LFS-CACHE-003:** missing objects and corrupted restored bytes fail the full
+  fetch before an archive is built; `git lfs fsck` remains required on that path.
+- **LFS-CACHE-004:** a detached release tag archives the exact hydrated sample
+  and metadata bytes. Validation/cache jobs retain `contents: read`; publishing
+  continues to use the existing release credential only at the upload step.
+
+Run `python -m unittest discover -s bin/tests -p test_lfs_action.py -v` with Git,
+Git LFS, Bash, zip and the pinned safety dependencies installed. These regression
+controls extract and execute the actual workflow shell bodies in disposable
+repositories with harmless text fixtures and filesystem-only remotes. They
+exercise cold fetch, warm hydration with the remote object store removed,
+partial-to-full fetch, distinct scope keys, corrupt/missing object rejection,
+and detached-tag ZIP contents. Fixtures never execute sample bytes. Archive
+assertions permit BSD/GNU `cp` directory nesting differences while checking exact
+sample and metadata content.
+
+Local fixtures do not exercise GitHub cache-service authorization, ref-scoped
+cache visibility, runner images, or release upload credentials. PR review pairs
+these controls with exact-revision CI and independent review; report hosted
+cache hit rates and upload behavior as unverified when no authorized release
+has exercised them. No tag or release is required just to run these tests.
+Observe the cache restore/save and archive results during the next authorized
+release. Rollback is to revert this optimization and restore the prior
+`checkout` LFS hydration path; never disable integrity or native scan gates to
+recover bandwidth.

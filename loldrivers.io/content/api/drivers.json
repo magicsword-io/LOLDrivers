@@ -989,7 +989,8 @@
             "Usecase": "Elevate privileges"
         },
         "Resources": [
-            "https://github.com/namazso/physmem_drivers"
+            "https://github.com/namazso/physmem_drivers",
+            "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -25298,14 +25299,16 @@
         "Category": "vulnerable driver",
         "Commands": {
             "Command": "sc.exe create ArgusMonitor binPath=C:\\windows\\temp\\ArgusMonitor.sys type=kernel && sc.exe start ArgusMonitor",
-            "Description": "ArgusMonitor.sys is the kernel driver for the Argus Monitor hardware temperature monitoring and fan control application by Argotronic UG (Germany). The driver exposes 47 IOCTLs providing arbitrary physical memory read/write via MmMapIoSpace (32 map slots, up to 128KB) with a single-shot read primitive that bypasses the address restriction (busNum=0xFF), unrestricted port I/O (any port 0x0000-0xFFFF), PCI configuration space read/write via HalGetBusDataByOffset and HalSetBusDataByOffset, MSR read/write with a whitelist that blocks IA32_LSTAR but allows IA32_MISC_ENABLE write (can disable NX/XD system-wide), and I2C/SMBus access via MMIO bit-banging. The driver uses IoCreateDevice with no DACL and IRP_MJ_CREATE returns STATUS_SUCCESS immediately with no caller validation. A handshake IOCTL accepts a user-chosen 0x200-byte XOR keypad (sending all zeros effectively disables the XOR layer). WHQL attestation signed with an active Microsoft certificate. KASLR bypass confirmed via physical memory PE header scan. Loads on any x64 Windows without ArgusMonitor software.",
+            "Description": "ArgusMonitor.sys is the kernel driver for the Argus Monitor hardware temperature monitoring and fan control application by Argotronic UG (Germany). The driver exposes 47 IOCTLs providing arbitrary physical memory read/write via MmMapIoSpace (32 map slots, up to 128KB) with a single-shot read primitive that bypasses the address restriction (busNum=0xFF), unrestricted port I/O (any port 0x0000-0xFFFF), PCI configuration space read/write via HalGetBusDataByOffset and HalSetBusDataByOffset, MSR read/write with a whitelist that blocks IA32_LSTAR but allows IA32_MISC_ENABLE write (can disable NX/XD system-wide), and I2C/SMBus access via MMIO bit-banging. The driver uses IoCreateDevice with no DACL and IRP_MJ_CREATE returns STATUS_SUCCESS immediately with no caller validation. A handshake IOCTL accepts a user-chosen 0x200-byte XOR keypad (sending all zeros effectively disables the XOR layer). WHQL attestation signed with an active Microsoft certificate. KASLR bypass confirmed via physical memory PE header scan. Loads on any x64 Windows without ArgusMonitor software. Argotronic describes kernel-driver hardening in the Argus Monitor 7.5.01 release notes and recommends updating to 7.5.01 or later. The linked VirusTotal report identifies the vendor-provided SHA-256 as ArgusMonitor.sys 4.10.0; it does not verify the fixes or establish that the driver is benign. The tracked 2.40.2 sample remains vulnerable.",
             "Usecase": "Elevate privileges",
             "Privileges": "kernel",
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
             "https://github.com/magicsword-io/LOLDrivers/issues/297",
-            "https://www.argusmonitor.com/"
+            "https://www.argusmonitor.com/",
+            "https://www.argusmonitor.com/history.php?language=en",
+            "https://www.virustotal.com/gui/file/c63d50a1839c3f7778111565666cf2fc404f5f79f53d0969aad9e3adf4ae8167/details"
         ],
         "Acknowledgement": {
             "Person": "Patrick Saif",
@@ -83371,6 +83374,78 @@
         }
     },
     {
+        "Id": "1b169424-8871-43a6-bff1-d87209a6271f",
+        "Author": "Ege Balcı",
+        "Created": "2026-11-27",
+        "MitreID": "T1068",
+        "Category": "vulnerable driver",
+        "Verified": "FALSE",
+        "Commands": {
+            "Command": "",
+            "Description": "Ege Balci reports an access-control vulnerability and local privilege escalation in ESAFENET SmartSec FileLock.sys V1.0.240, identifying this exact sample hash. The report describes standard-user access to kernel-context file operations. Runtime exploitability and loading behavior have not been independently reproduced here.",
+            "Usecase": "Identify exposure to the reported access-control vulnerability and prioritize remediation.",
+            "Privileges": "The cited report describes standard-user access after installation; installation requirements are not established here.",
+            "OperatingSystem": "Windows 10, Windows 11"
+        },
+        "Resources": [
+            "https://github.com/EgeBalci/ESAFNET-SmartSec-LPE-PoC"
+        ],
+        "Acknowledgement": {
+            "Person": "Ege Balcı",
+            "Handle": "@EgeBalci"
+        },
+        "KnownVulnerableSamples": [
+            {
+                "MD5": "b7e232130a7430f3d3fbf1508af81ca7",
+                "SHA1": "5ac81c088554f9be50b842efa40b326a50b223c3",
+                "SHA256": "3f4c8f8ddcf2838071ff38099dac9af81935d88b7d62d94b1628b81626b8a353",
+                "Authentihash": {
+                    "MD5": "f60787c1c6e24244c0528809c96c988b",
+                    "SHA1": "a53d92ca5bf90f97945698be24bb0a03a3ab86ee",
+                    "SHA256": "0849e3fa9e384d7f796fcfb53b058c574c2a0802a4a4d22716278c15fec0d2fa"
+                },
+                "ResearchEvidence": {
+                    "Filename": "FileLock.sys",
+                    "Signature": [
+                        "北京亿赛通科技发展有限责任公司",
+                        "GlobalSign GCC R45 EV CodeSigning CA 2020",
+                        "GlobalSign Code Signing Root R45"
+                    ],
+                    "Company": "ESAFENET S&T CO.,LTD",
+                    "Description": "Windows x64 Driver for SmartSec",
+                    "Product": "SmartSec for Windows",
+                    "ProductVersion": "V1.0.240",
+                    "FileVersion": "V1.0.240",
+                    "MachineType": "AMD64",
+                    "OriginalFilename": "FileLock.sys",
+                    "InternalName": "FileLock.sys",
+                    "Copyright": "ESAFENET Corporation. All rights reserved.",
+                    "Imports": [
+                        "ntoskrnl.exe",
+                        "ksecdd.sys",
+                        "FLTMGR.SYS",
+                        "fwpkclnt.sys",
+                        "NETIO.SYS"
+                    ],
+                    "ExportedFunctions": "",
+                    "PDBPath": "d:\\drv-project\\00.code\\trunk\\FileLock\\bin\\fre\\amd64\\FilelockW764.pdb",
+                    "DetectionScope": "context-only"
+                }
+            }
+        ],
+        "Tags": [
+            "filelock.sys"
+        ],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "FileLock.sys"
+            ],
+            "Detection": []
+        }
+    },
+    {
         "Id": "1b916d35-f62b-41ef-8454-3aed20299cb0",
         "Verified": "TRUE",
         "Author": "Michael Haag",
@@ -113755,7 +113830,8 @@
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
-            "Internal Research"
+            "Internal Research",
+            "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=VulnerableDriver%3AWin32%2FRtcore64"
         ],
         "Acknowledgement": {
             "Person": "",
@@ -129457,7 +129533,8 @@
             "https://www.secureauth.com/labs/advisories/gigabyte-drivers-elevation-privilege-vulnerabilities",
             "https://medium.com/@fsx30/weaponizing-vulnerable-driver-for-privilege-escalation-gigabyte-edition-e73ee523598b",
             "https://github.com/namazso/physmem_drivers",
-            "https://github.com/hmnthabit/CVE-2018-19320-LPE"
+            "https://github.com/hmnthabit/CVE-2018-19320-LPE",
+            "https://www.gigabyte.com/us/security/security-advisory/1801"
         ],
         "Acknowledgement": {
             "Handle": "@mattnotmax",
@@ -195001,7 +195078,8 @@
             "https://github.com/vergamota/KslKatz",
             "https://github.com/andreisss/KslDump",
             "https://github.com/carved4/gokatz",
-            "https://github.com/Muz1K1zuM/kslkatz_bof"
+            "https://github.com/Muz1K1zuM/kslkatz_bof",
+            "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
         ],
         "Acknowledgement": {
             "Person": "Noam Pomerantz",
@@ -195214,6 +195292,16 @@
                             ]
                         }
                     ],
+                    "DetectionScope": "context-only"
+                }
+            },
+            {
+                "SHA256": "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645",
+                "ResearchEvidence": {
+                    "Filename": "KSLDriver.sys",
+                    "FileVersion": "1.1.0013.0",
+                    "Company": "Microsoft Corporation",
+                    "Description": "Microsoft-signed vulnerable driver identified by Flashpoint as the exact version and SHA-256 used in the DefenderKiller proof of concept. Public report attribution only; no specimen is bundled or independently verified here.",
                     "DetectionScope": "context-only"
                 }
             }
@@ -376296,7 +376384,8 @@
         },
         "Resources": [
             "https://github.com/namazso/physmem_drivers",
-            "https://www.sentinelone.com/labs/cve-2021-21551-hundreds-of-millions-of-dell-computers-at-risk-due-to-multiple-bios-driver-privilege-escalation-flaws/"
+            "https://www.sentinelone.com/labs/cve-2021-21551-hundreds-of-millions-of-dell-computers-at-risk-due-to-multiple-bios-driver-privilege-escalation-flaws/",
+            "https://www.dell.com/support/kbdoc/en-us/000186019/dsa-2021-088-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutil-driver"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -402503,7 +402592,8 @@
             "Usecase": "Elevate privileges"
         },
         "Resources": [
-            "https://github.com/elastic/protections-artifacts/search?q=VulnDriver"
+            "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
+            "https://steamcommunity.com/games/310950/announcements/detail/834680518441056080"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -422517,13 +422607,15 @@
         "Category": "vulnerable driver",
         "Commands": {
             "Command": "sc.exe create MonProcessEX binPath=C:\\windows\\temp\\MonProcessEX.sys type=kernel && sc.exe start MonProcessEX",
-            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode.",
+            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode. The Atos Threat Research Center report provides incident context. Separately, DriverShield reports matching version metadata for a distinct MonProcess.sys sample; this does not establish that the sample has the same vulnerability.",
             "Usecase": "Terminate arbitrary processes through an insufficiently protected kernel IOCTL handler.",
             "Privileges": "kernel",
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
-            "https://github.com/magicsword-io/LOLDrivers/issues/384"
+            "https://github.com/magicsword-io/LOLDrivers/issues/384",
+            "https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations",
+            "https://drivershield.io/DS-D3BFFFC4492C/8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee"
         ],
         "Acknowledgement": {
             "Person": "",
@@ -496874,7 +496966,8 @@
             "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
             "https://news.sophos.com/en-us/2022/10/04/blackbyte-ransomware-returns/",
             "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
-            "https://github.com/VoidSec/Exploit-Development/tree/b82b6d3ac1cce66221101d3e0f4634aa64cb4ca7/windows/x64/kernel/RTCore64_MSI_Afterburner_v.4.6.4.16117"
+            "https://github.com/VoidSec/Exploit-Development/tree/b82b6d3ac1cce66221101d3e0f4634aa64cb4ca7/windows/x64/kernel/RTCore64_MSI_Afterburner_v.4.6.4.16117",
+            "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=VulnerableDriver%3AWin32%2FRtcore64"
         ],
         "Acknowledgement": {
             "Handle": "",
