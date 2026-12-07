@@ -269,3 +269,39 @@ Observe the cache restore/save and archive results during the next authorized
 release. Rollback is to revert this optimization and restore the prior
 `checkout` LFS hydration path; never disable integrity or native scan gates to
 recover bandwidth.
+
+
+## Generated publication concurrency
+
+The legacy Generate Site publisher uses one serialized job group and checks out
+current `main`, recording the actual source commit before generation and in the
+publication commit body as `Generation-Source` (PUB-001). Checkout retains a
+depth-one history; the subsequent fetch supplies intervening main commits.
+Generation and selector validation must pass before `bin/publish-generated.py`
+stages the detection ownership manifest's old/current artifacts, UUID driver
+pages, the API JSON/CSV/table and site metrics (PUB-002). Unrelated staged files
+are rejected; unchanged outputs succeed without a commit or push.
+
+The helper fetches and pins `main` before publishing. Any upstream tracked change
+other than `README.md` makes that generation obsolete: it publishes nothing and
+a fresh run must regenerate from current `main` (PUB-003). A queued run is not
+guaranteed after skipped CI, cancellation or workflow migration: observe a fresh
+run or manually dispatch Generate Site with ref `main`; other refs cannot publish.
+README is the independent
+counter output and is not read by the site/detection generators or templates.
+Only README-only advancement may rebase the generated commit onto the exact
+fetched SHA. Pushes are ordinary non-force pushes, with at most three attempts;
+only an explicit main-ref non-fast-forward/ref-update rejection in Git porcelain
+output, corroborated by upstream advancement, permits retry. Hook, permission and
+transport failures remain failures even when upstream also advances (PUB-004). No hard reset or source-conflict resolution is used.
+
+`python -m unittest discover -s bin/tests -p test_generated_publication.py -v`
+exercises real local bare repositories and harmless fixture files (PUB-005):
+no-op, first publish, shallow file-remote checkout, README advancement including
+a push-time race, source and
+competing-output advancement, fresh regeneration, staged-file rejection and
+remote hook rejection including concurrent source advancement. These tests do not exercise GitHub credentials or hosted
+scheduling. Require exact-revision CI and independent review before merging;
+observe the subsequent main publisher before claiming publication recovered.
+If recovery fails, retain the logs and correct the publisher; reverting this
+change restores the known race and is not evidence of successful publication.
