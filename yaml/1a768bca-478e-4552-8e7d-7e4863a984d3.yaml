@@ -10,24 +10,15 @@ CVE:
 Category: vulnerable driver
 Verified: 'FALSE'
 Commands:
-  Command: sc create usafe type= filesys start= demand binPath= "C:\Users\TestComputer\Desktop\usafe.sys"
-    group= "FSFilter Activity Monitor" and fltmc load usafe
-  Description: The driver creates a communication port named L"\\{39341D19-B97D-4969-ADCE-4C7E934FDF49}"
-    but fails to perform proper security verification or authentication on requesting
-    processes within its ConnectNotifyCallback function. Furthermore, the MessageNotifyCallback
-    function (specifically sub_140001D90) exposes a hardcoded cryptographic key. By
-    establishing a 36-byte handshake utilizing the MagicNumber 0x55484C4F and an activation
-    command MagicNumber 0x7576, a local unprivileged attacker can send a specialized
-    command (0x757B) to terminate arbitrary processes. This allows attackers to bypass
-    security software, terminate EDR/antivirus agents, or kill Protected Process Light
-    (PPL) processes from user mode.
-  Usecase: Terminate arbitrary processes from kernel mode.
-  Privileges: kernel
-  OperatingSystem: Windows 10, Windows 11
+  Command: ''
+  Description: "Element2023H reports a process-termination vulnerability in the USafe minifilter. The researcher artifact at the linked immutable commit matches the 4.0.2.0 sample; the 4.0.0.0 sample lacks exact-sample attribution and is retained as context-only research. Runtime behavior and caller privilege requirements have not been independently verified."
+  Usecase: "Identify the exactly attributed driver sample for defensive investigation and remediation."
+  Privileges: "Caller privilege requirements not independently established."
+  OperatingSystem: "Windows 10, Windows 11"
 Resources:
+- https://github.com/Element2023H/USafe-CVE-2026-142711/blob/a575217c5d1549251e8ef8e2a82c208b8d1f0070/bin/usafe.sys
 - https://www.cve.org/CVERecord?id=CVE-2026-142711
 - https://github.com/Element2023H/USafe-CVE-2026-142711
-- https://github.com/Element2023H/BYOVD_RESEARCH/blob/master/src/usafe.rs
 Detection: []
 Acknowledgement:
   Person: Element2023H
@@ -37,6 +28,8 @@ KnownVulnerableSamples:
   MD5: bddd19e05c07e416a3192449beb9f50f
   SHA1: 3556af939f158f78fd4cbe2be8c1196a7027840f
   SHA256: a598e5068f759e4daa2e9f7b18dfdd74037872f8f0891f773a912bfba151184a
+  DetectionScope: context-only
+  ContextReason: "Exact-sample vulnerable behavior is not established by the cited report; retained for research only."
   Signature:
   - \u4E0A\u6D77\u901A\u5457\u4FE1\u606F\u6280\u672F\u6709\u9650\u516C\u53F8
   - Microsoft Windows Hardware Compatibility Publisher

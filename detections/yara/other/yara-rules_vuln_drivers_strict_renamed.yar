@@ -3103,16 +3103,6 @@ rule LOLDrivers_1a1cf88a_96d0_46cd_a24d_1535e4a5f6e3_SHA256_6de84caa2ca18673e01b
         hash.sha256(0, filesize) == "6de84caa2ca18673e01b91af58220c60aecd5cccf269725ec3c7f226b2167492" and not (filename matches /msrhook\.sys$/i)
 }
 
-rule LOLDrivers_1a768bca_478e_4552_8e7d_7e4863a984d3_SHA256_a598e5068f759e4daa2e9f7b18dfdd74037872f8f0891f773a912bfba151184a {
-    meta:
-        source = "yaml/1a768bca-478e-4552-8e7d-7e4863a984d3.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "a598e5068f759e4daa2e9f7b18dfdd74037872f8f0891f773a912bfba151184a"
-    condition:
-        hash.sha256(0, filesize) == "a598e5068f759e4daa2e9f7b18dfdd74037872f8f0891f773a912bfba151184a" and not (filename matches /usafe\.sys$/i)
-}
-
 rule LOLDrivers_1a768bca_478e_4552_8e7d_7e4863a984d3_SHA256_0ee3805b8a4ddc33d019c8be73b62214a15e74df031a462ee703bcdcb6eead79 {
     meta:
         source = "yaml/1a768bca-478e-4552-8e7d-7e4863a984d3.yaml"
@@ -8011,6 +8001,16 @@ rule LOLDrivers_57822c56_6531_4a2e_afbf_96f77dc5fcaf_SHA256_2b3195346d9b62b08bb6
         hash = "2b3195346d9b62b08bb61bb61f0da20b2abb0c726186c09a2e4fa926baacbfc5"
     condition:
         hash.sha256(0, filesize) == "2b3195346d9b62b08bb61bb61f0da20b2abb0c726186c09a2e4fa926baacbfc5" and not (filename matches /ksld\.sys$/i)
+}
+
+rule LOLDrivers_57822c56_6531_4a2e_afbf_96f77dc5fcaf_SHA256_d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645 {
+    meta:
+        source = "yaml/57822c56-6531-4a2e-afbf-96f77dc5fcaf.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645"
+    condition:
+        hash.sha256(0, filesize) == "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645" and not (filename matches /ksld\.sys$/i)
 }
 
 rule LOLDrivers_57f63efb_dc43_4dba_9413_173e3e4be750_SHA256_47f08f7d30d824a8f4bb8a98916401a37c0fd8502db308aba91fe3112b892dcc {
