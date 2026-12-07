@@ -1,0 +1,12 @@
+DetectionScope: context-only
+ContextReason: File identity is corroborated by public metadata; the reported security impact has not been independently established for this sample.
+SubmittedCategory: vulnerable driver
+CategoryStatus: unestablished
+Reporter: Ege Balcı
+ReportedImpact: The submitter reports a local access-control issue affecting the DVDFab Passkey driver. This note does not establish an affected version range or runtime behavior.
+SampleIdentity:
+  Filename: DVDFAB.SYS
+  Product: Passkey
+  FileVersion: 8.0.3.10
+  SHA256: 36182c71007bce1276e46a5fb0d73b05197d1c390a9cbd0c63007d9032615c30
+  Size: 86056
