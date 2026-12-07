@@ -195001,7 +195001,8 @@
             "https://github.com/vergamota/KslKatz",
             "https://github.com/andreisss/KslDump",
             "https://github.com/carved4/gokatz",
-            "https://github.com/Muz1K1zuM/kslkatz_bof"
+            "https://github.com/Muz1K1zuM/kslkatz_bof",
+            "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
         ],
         "Acknowledgement": {
             "Person": "Noam Pomerantz",
@@ -195214,6 +195215,16 @@
                             ]
                         }
                     ],
+                    "DetectionScope": "context-only"
+                }
+            },
+            {
+                "SHA256": "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645",
+                "ResearchEvidence": {
+                    "Filename": "KSLDriver.sys",
+                    "FileVersion": "1.1.0013.0",
+                    "Company": "Microsoft Corporation",
+                    "Description": "Microsoft-signed vulnerable driver identified by Flashpoint as the exact version and SHA-256 used in the DefenderKiller proof of concept. Public report attribution only; no specimen is bundled or independently verified here.",
                     "DetectionScope": "context-only"
                 }
             }
