@@ -46,6 +46,19 @@ url.search = new URLSearchParams({
         ? 'Add this driver to your block policy in minutes with MagicSword, threat-driven application control.'
         : 'Turn this driver list into enforceable block policies with threat-driven application control.'}
     </p>
+    {driverName && (
+      <p class="ms-promotion-learn">
+        Learn how the{' '}
+        <a
+          href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules"
+          target="_blank"
+          rel="noopener"
+        >
+          Microsoft vulnerable driver blocklist
+        </a>{' '}
+        work.
+      </p>
+    )}
   </div>
   <div class="ms-promotion-action">
     <a

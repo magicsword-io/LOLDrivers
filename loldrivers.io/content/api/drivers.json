@@ -170047,10 +170047,10 @@
         "Category": "vulnerable driver",
         "Verified": "FALSE",
         "Commands": {
-            "Command": "sc.exe create shield binPath= C:\\windows\\temp\\shield.sys type= kernel && sc.exe start shield",
-            "Description": "A Local Privilege Escalation (LPE) vulnerability exists in the core kernel driver shield.sys of Horizon DataSys Reboot Restore Standard v13.2. The driver utilizes the legacy IoCreateDevice API to create its device object named \\.\\EAZShield without specifying restrictive security descriptors (SDDL). Consequently, the device object inherits permissive default Access Control Lists (ACLs), allowing any local authenticated unprivileged user (Standard User) to open a handle to it.When handling IOCTL requests within the dispatch function sub_24394, the driver exposes control code 0x96102014. After passing basic header validations (such as v8[1] == 'DMCw'), the execution path enters sub_23908 to process the sub-control code 0xF0016.",
-            "Usecase": "Arbitrary kernel memory read/write from any authenticated user. Full system compromise via token theft, privilege escalation, disabling security products, ring-0 code execution. Attractive BYOVD target.",
-            "Privileges": "Any user can install; device access may be available to unprivileged users after installation",
+            "Command": "",
+            "Description": "Element2023H reports memory corruption and local privilege escalation in Reboot Restore Standard v13.2 shield.sys and identifies this exact sample hash. Runtime behavior has not been independently reproduced here; driver installation requirements and post-install device access are distinct and are not established by this review.",
+            "Usecase": "Assess exposure to the reported driver vulnerability and prioritize remediation.",
+            "Privileges": "Installation and post-install device access requirements not independently established.",
             "OperatingSystem": "Windows 10, Windows 11"
         },
         "Resources": [
@@ -195240,7 +195240,8 @@
             "https://github.com/vergamota/KslKatz",
             "https://github.com/andreisss/KslDump",
             "https://github.com/carved4/gokatz",
-            "https://github.com/Muz1K1zuM/kslkatz_bof"
+            "https://github.com/Muz1K1zuM/kslkatz_bof",
+            "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
         ],
         "Acknowledgement": {
             "Person": "Noam Pomerantz",
@@ -195453,6 +195454,16 @@
                             ]
                         }
                     ],
+                    "DetectionScope": "context-only"
+                }
+            },
+            {
+                "SHA256": "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645",
+                "ResearchEvidence": {
+                    "Filename": "KSLDriver.sys",
+                    "FileVersion": "1.1.0013.0",
+                    "Company": "Microsoft Corporation",
+                    "Description": "Microsoft-signed vulnerable driver identified by Flashpoint as the exact version and SHA-256 used in the DefenderKiller proof of concept. Public report attribution only; no specimen is bundled or independently verified here.",
                     "DetectionScope": "context-only"
                 }
             }
@@ -422756,13 +422767,15 @@
         "Category": "vulnerable driver",
         "Commands": {
             "Command": "sc.exe create MonProcessEX binPath=C:\\windows\\temp\\MonProcessEX.sys type=kernel && sc.exe start MonProcessEX",
-            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode.",
+            "Description": "MonProcessEX.sys is a HONOR MagicAnimation and HONOR PCManager kernel driver that exposes IOCTL 0x22400C to reach ZwTerminateProcess. The device is accessible to LocalSystem and local administrators, and the process-termination path does not verify the caller, allowing an administrator-accessible client to terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode. The Atos Threat Research Center report provides incident context. Separately, DriverShield reports matching version metadata for a distinct MonProcess.sys sample; this does not establish that the sample has the same vulnerability.",
             "Usecase": "Terminate arbitrary processes through an insufficiently protected kernel IOCTL handler.",
             "Privileges": "kernel",
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
-            "https://github.com/magicsword-io/LOLDrivers/issues/384"
+            "https://github.com/magicsword-io/LOLDrivers/issues/384",
+            "https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations",
+            "https://drivershield.io/DS-D3BFFFC4492C/8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee"
         ],
         "Acknowledgement": {
             "Person": "",

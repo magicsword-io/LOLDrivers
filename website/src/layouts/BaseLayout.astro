@@ -153,17 +153,65 @@ const nav = [
       <slot />
     </main>
     <footer class="wrap footer">
-      <div>
-        Community intelligence, maintained by{' '}
-        <a href="https://www.magicsword.io/">MagicSword</a>
+      <div class="footer-resources">
+        <h4>Resources</h4>
+        <ul>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules"
+              target="_blank"
+              rel="noopener"
+            >
+              Microsoft vulnerable driver blocklist
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol"
+              target="_blank"
+              rel="noopener"
+            >
+              WDAC / App Control for Business guide
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.magicsword.io/use-cases/application-control"
+              target="_blank"
+              rel="noopener"
+            >
+              Application control with WDAC
+            </a>
+          </li>
+          <li>
+            <a
+              href="https://www.magicsword.io/blog/loldrivers-malicious-drivers"
+              target="_blank"
+              rel="noopener"
+            >
+              What is LOLDrivers?
+            </a>
+          </li>
+          <li>
+            <a href="https://lolrmm.io/" target="_blank" rel="noopener">
+              LOLRMM
+            </a>
+          </li>
+        </ul>
       </div>
-      <div>
-        Have a driver to add?{' '}
-        <a href="https://github.com/magicsword-io/LOLDrivers/issues/new/choose">
-          Submit a finding
-        </a>
-        {' · '}
-        <a href="/llms.txt">LLM guide</a>
+      <div class="footer-info">
+        <div>
+          Community intelligence, maintained by{' '}
+          <a href="https://www.magicsword.io/">MagicSword</a>
+        </div>
+        <div>
+          Have a driver to add?{' '}
+          <a href="https://github.com/magicsword-io/LOLDrivers/issues/new/choose">
+            Submit a finding
+          </a>
+          {' · '}
+          <a href="/llms.txt">LLM guide</a>
+        </div>
       </div>
     </footer>
     <script>
