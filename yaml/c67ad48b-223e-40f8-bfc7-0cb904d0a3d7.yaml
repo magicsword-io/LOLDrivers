@@ -35,6 +35,19 @@ Detection: []
 Acknowledgement:
   Person: fluffycats31
   Handle: '@fluffycats31'
+ResearchEvidence:
+  ReportedSamples:
+  - DetectionScope: context-only
+    ContextReason: Sophos X-Ops identifies this exact affected file in its report; no specimen or Authenticode digests were verified for this contribution.
+    Filename: pskmad_64.sys
+    FileVersion: 1.1.0.21
+    SHA256: 2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68
+    Source: https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver
+  - DetectionScope: context-only
+    ContextReason: The submitter reports this SHA-256 separately. Public file metadata matches the reported driver family and file version, but the Sophos report does not identify this digest and matching version metadata does not establish the same behavior.
+    OriginalFilename: PSKMAD_64
+    FileVersion: 1.1.0.21
+    SHA256: 951fca51fce38de8bd05dd0da0c6e413f8f833872ffe1f234128d755bf2c3860
 KnownVulnerableSamples:
 - Filename: pskmad_64.sys
   MD5: 9746d407113028f9cdac7031d717203e
