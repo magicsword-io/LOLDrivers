@@ -82592,48 +82592,6 @@
         }
     },
     {
-        "Id": "1a9ac621-c1b0-45f0-afa6-1cc55b7505cd",
-        "Author": "LOLDrivers Contributors",
-        "Created": "2026-12-07",
-        "MitreID": "",
-        "Category": "vulnerable driver",
-        "Verified": "FALSE",
-        "Commands": {
-            "Command": "",
-            "Description": "Symantec lists this exact file SHA-256 as a vulnerable driver in its Warlock report. The report does not establish this file's name, product, affected version, CVE, or whether this exact file was loaded in the featured incident.",
-            "Usecase": "Match the report-attributed file hash in defensive telemetry.",
-            "Privileges": "",
-            "OperatingSystem": ""
-        },
-        "Resources": [
-            "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure"
-        ],
-        "Acknowledgement": {
-            "Person": "",
-            "Handle": "josehelps"
-        },
-        "KnownVulnerableSamples": [
-            {
-                "SHA256": "ae9f7fce57c7b928e659dccf0e00fa79cd9cd61a106f18d4e03f92dc3a03c295",
-                "ResearchEvidence": {
-                    "Filename": "",
-                    "Description": "Report-attributed raw file hash. No specimen, filename, product, version, CVE, or signing metadata is included.",
-                    "Source": "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure",
-                    "DetectionScope": "context-only"
-                }
-            }
-        ],
-        "Tags": [],
-        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
-        "ResearchEvidence": {
-            "DetectionScope": "context-only",
-            "Tags": [
-                "Warlock report - unidentified vulnerable driver"
-            ],
-            "Detection": []
-        }
-    },
-    {
         "Id": "1ab1ec8c-1231-4ba4-8804-4a2cda103bb8",
         "Verified": "TRUE",
         "Author": "Michael Haag",
@@ -411747,7 +411705,8 @@
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
-            "https://github.com/BlackSnufkin/BYOVD"
+            "https://github.com/BlackSnufkin/BYOVD",
+            "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure"
         ],
         "Acknowledgement": {
             "Person": "",
@@ -411992,6 +411951,76 @@
                             ]
                         }
                     ],
+                    "DetectionScope": "context-only"
+                }
+            },
+            {
+                "SHA256": "ae9f7fce57c7b928e659dccf0e00fa79cd9cd61a106f18d4e03f92dc3a03c295",
+                "ResearchEvidence": {
+                    "Filename": "",
+                    "OriginalFilename": "K7RKScan",
+                    "InternalName": "K7RKScan.sys",
+                    "FileVersion": "15.1.0.6",
+                    "Product": "K7RKScan",
+                    "MachineType": "AMD64",
+                    "Filesize": 27936,
+                    "Description": "Symantec lists this SHA-256 as a vulnerable driver. Its Authenticode SHA-256 matches the PE image covered by the catalogued K7RKScan 15.1.0.6 sample. The filename is the embedded internal name. This is not evidence that the exact file was loaded in the featured incident.",
+                    "Source": "https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure",
+                    "MetadataEvidence": {
+                        "DetectionScope": "context-only",
+                        "Provenance": "Exact-file metadata report. The PE image hash was compared with the cited affected sample.",
+                        "MatchingSampleSHA256": "b16e217cdca19e00c1b68bdfb28ead53b20adeabd6edcd91542f9fbf48942877",
+                        "AuthenticodeSHA256": "80c6fe45459a08cb5ac7485c23ee3b015fade4c580923baf69e3d5f704cde258",
+                        "AdditionalRawDigests": {
+                            "MD5": "236d499b4aca73da7865947cae8b8340",
+                            "SHA1": "98c1591059a3454be9bdadf33e4f59eb43328a35"
+                        },
+                        "PEHeaderTimestampUTC": "2015-02-07T11:54:22+00:00",
+                        "ImportTableMD5": "1398f66d7e712e0d8ec9238cbb4a30da",
+                        "Sections": {
+                            ".text": {
+                                "RawSize": 12288,
+                                "VirtualSize": 12020
+                            },
+                            ".rdata": {
+                                "RawSize": 1536,
+                                "VirtualSize": 1084
+                            },
+                            ".data": {
+                                "RawSize": 512,
+                                "VirtualSize": 445
+                            },
+                            ".pdata": {
+                                "RawSize": 512,
+                                "VirtualSize": 348
+                            },
+                            "INIT": {
+                                "RawSize": 1536,
+                                "VirtualSize": 1342
+                            },
+                            ".rsrc": {
+                                "RawSize": 1024,
+                                "VirtualSize": 1016
+                            },
+                            ".reloc": {
+                                "RawSize": 512,
+                                "VirtualSize": 60
+                            }
+                        },
+                        "SigningReport": {
+                            "StatusReported": "Signed",
+                            "SigningDateReported": "11:58 AM 02/07/2015",
+                            "Subject": "K7 Computing Pvt Ltd",
+                            "Issuer": "VeriSign Class 3 Code Signing 2010 CA",
+                            "Thumbprint": "45F8671503A67F3FCA3A7311891C988F9CCBFAB7",
+                            "SerialNumber": "09 3F 63 20 F0 2A 75 8F 91 1A AA 40 8C 24 5B 99",
+                            "Algorithm": "sha1RSA",
+                            "ValidFromReported": "12:00 AM 10/08/2012",
+                            "ValidToReported": "11:59 PM 11/07/2015",
+                            "CertificateStatusReported": "This certificate or one of the certificates in the certificate chain is not time valid.",
+                            "Scope": "Reported signing metadata only. It does not establish current trust or loadability."
+                        }
+                    },
                     "DetectionScope": "context-only"
                 }
             }
@@ -423096,6 +423125,80 @@
                     "Source": "https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver",
                     "DetectionScope": "context-only"
                 }
+            },
+            {
+                "SHA256": "951fca51fce38de8bd05dd0da0c6e413f8f833872ffe1f234128d755bf2c3860",
+                "ResearchEvidence": {
+                    "Filename": "",
+                    "OriginalFilename": "PSKMAD_64",
+                    "InternalName": "PSKMAD_64",
+                    "FileVersion": "1.1.0.21",
+                    "Product": "Panda Technologies",
+                    "MachineType": "AMD64",
+                    "Filesize": 72792,
+                    "Description": "This exact file and the SHA-256 named by Sophos X-Ops have matching Authenticode SHA-256 values and embedded 1.1.0.21 versions. Sophos does not list this file's raw SHA-256. The image match is not evidence of Windows trust or of use in a specific incident.",
+                    "Source": "https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver",
+                    "MetadataEvidence": {
+                        "DetectionScope": "context-only",
+                        "Provenance": "Exact-file metadata report. The PE image hash was compared with the cited affected sample.",
+                        "MatchingSampleSHA256": "2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68",
+                        "AuthenticodeSHA256": "e9c738810c8ac58c3dbdd81a9624ac79b8caf0dcd0d43d69e7c01310164915d1",
+                        "AdditionalRawDigests": {
+                            "MD5": "d1e142b49ca0e39bc3ebbfbf209454d2",
+                            "SHA1": "561f2614e919e2371f504920a30423af9d5e091f"
+                        },
+                        "PEHeaderTimestampUTC": "2019-02-20T13:14:22+00:00",
+                        "ImportTableMD5": "fd6f187973877c1a6575a7291b30f617",
+                        "Sections": {
+                            ".text": {
+                                "RawSize": 34304,
+                                "VirtualSize": 33987
+                            },
+                            ".rdata": {
+                                "RawSize": 3584,
+                                "VirtualSize": 3572
+                            },
+                            ".data": {
+                                "RawSize": 1024,
+                                "VirtualSize": 1216
+                            },
+                            ".pdata": {
+                                "RawSize": 1536,
+                                "VirtualSize": 1416
+                            },
+                            "PAGE": {
+                                "RawSize": 8192,
+                                "VirtualSize": 7756
+                            },
+                            "INIT": {
+                                "RawSize": 3584,
+                                "VirtualSize": 3288
+                            },
+                            ".rsrc": {
+                                "RawSize": 1024,
+                                "VirtualSize": 872
+                            },
+                            ".reloc": {
+                                "RawSize": 512,
+                                "VirtualSize": 108
+                            }
+                        },
+                        "SigningReport": {
+                            "StatusReported": "Signed",
+                            "SigningDateReported": "02:10 PM 02/20/2019",
+                            "Subject": "Panda Security S.L.",
+                            "Issuer": "DigiCert Assured ID Code Signing CA-1",
+                            "Thumbprint": "1CE16F8F67DA0A8C48D5921E6FB7A29EF8ECEDC1",
+                            "SerialNumber": "0B 0F 3B B5 81 D4 4B 78 5B A9 54 18 BB 56 71 F8",
+                            "Algorithm": "sha1RSA",
+                            "ValidFromReported": "12:00 AM 02/22/2017",
+                            "ValidToReported": "12:00 PM 12/31/2019",
+                            "CertificateStatusReported": "This certificate or one of the certificates in the certificate chain is not time valid.",
+                            "Scope": "Reported signing metadata only. It does not establish current trust or loadability."
+                        }
+                    },
+                    "DetectionScope": "context-only"
+                }
             }
         ],
         "Tags": [
@@ -423109,18 +423212,7 @@
                 "PSKMAD.sys",
                 "Panda Kernel Memory Access Driver"
             ],
-            "Detection": [],
-            "AdditionalEvidence": {
-                "ReportedSamples": [
-                    {
-                        "DetectionScope": "context-only",
-                        "ContextReason": "The submitter reports this SHA-256 separately. Public file metadata matches the reported driver family and file version, but the Sophos report does not identify this digest and matching version metadata does not establish the same behavior.",
-                        "OriginalFilename": "PSKMAD_64",
-                        "FileVersion": "1.1.0.21",
-                        "SHA256": "951fca51fce38de8bd05dd0da0c6e413f8f833872ffe1f234128d755bf2c3860"
-                    }
-                ]
-            }
+            "Detection": []
         }
     },
     {

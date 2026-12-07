@@ -14,6 +14,7 @@ Commands:
   OperatingSystem: Windows 10
 Resources:
 - https://github.com/BlackSnufkin/BYOVD
+- https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure
 Acknowledgement:
   Person: ''
   Handle: ''
@@ -223,5 +224,64 @@ KnownVulnerableSamples:
       Issuer: CN=Thawte Timestamping CA,OU=Thawte Certification,O=Thawte,L=Durbanville,ST=Western
         Cape,C=ZA
       Version: 1
+- Filename: ''
+  OriginalFilename: K7RKScan
+  InternalName: K7RKScan.sys
+  FileVersion: 15.1.0.6
+  Product: K7RKScan
+  MachineType: AMD64
+  Filesize: 27936
+  SHA256: ae9f7fce57c7b928e659dccf0e00fa79cd9cd61a106f18d4e03f92dc3a03c295
+  Description: Symantec lists this SHA-256 as a vulnerable driver. Its Authenticode SHA-256
+    matches the PE image covered by the catalogued K7RKScan 15.1.0.6 sample. The filename
+    is the embedded internal name. This is not evidence that the exact file was loaded
+    in the featured incident.
+  Source: https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure
+  MetadataEvidence:
+    DetectionScope: context-only
+    Provenance: Exact-file metadata report. The PE image hash was compared with the cited
+      affected sample.
+    MatchingSampleSHA256: b16e217cdca19e00c1b68bdfb28ead53b20adeabd6edcd91542f9fbf48942877
+    AuthenticodeSHA256: 80c6fe45459a08cb5ac7485c23ee3b015fade4c580923baf69e3d5f704cde258
+    AdditionalRawDigests:
+      MD5: 236d499b4aca73da7865947cae8b8340
+      SHA1: 98c1591059a3454be9bdadf33e4f59eb43328a35
+    PEHeaderTimestampUTC: '2015-02-07T11:54:22+00:00'
+    ImportTableMD5: 1398f66d7e712e0d8ec9238cbb4a30da
+    Sections:
+      .text:
+        RawSize: 12288
+        VirtualSize: 12020
+      .rdata:
+        RawSize: 1536
+        VirtualSize: 1084
+      .data:
+        RawSize: 512
+        VirtualSize: 445
+      .pdata:
+        RawSize: 512
+        VirtualSize: 348
+      INIT:
+        RawSize: 1536
+        VirtualSize: 1342
+      .rsrc:
+        RawSize: 1024
+        VirtualSize: 1016
+      .reloc:
+        RawSize: 512
+        VirtualSize: 60
+    SigningReport:
+      StatusReported: Signed
+      SigningDateReported: 11:58 AM 02/07/2015
+      Subject: K7 Computing Pvt Ltd
+      Issuer: VeriSign Class 3 Code Signing 2010 CA
+      Thumbprint: 45F8671503A67F3FCA3A7311891C988F9CCBFAB7
+      SerialNumber: 09 3F 63 20 F0 2A 75 8F 91 1A AA 40 8C 24 5B 99
+      Algorithm: sha1RSA
+      ValidFromReported: 12:00 AM 10/08/2012
+      ValidToReported: 11:59 PM 11/07/2015
+      CertificateStatusReported: This certificate or one of the certificates in the certificate
+        chain is not time valid.
+      Scope: Reported signing metadata only. It does not establish current trust or loadability.
 Tags:
 - K7RKScan.sys
