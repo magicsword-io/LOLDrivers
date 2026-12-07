@@ -217,6 +217,38 @@ def validate_certificate(cert, source, field):
                 fail(source, field + "." + key, cert[key], "certificate-validity", "Reconcile validity metadata with the embedded certificate; do not delete expired evidence.")
 
 
+def _sample_scalar(value):
+    if isinstance(value, datetime):
+        return type(value), value.isoformat()
+    if isinstance(value, float):
+        return type(value), value.hex()
+    return type(value), value
+
+
+def _same_sample_value(left, right, seen):
+    if type(left) is not type(right):
+        return False
+    if left is right:
+        return True
+    if not isinstance(left, (dict, list)):
+        return _sample_scalar(left) == _sample_scalar(right)
+    if len(left) != len(right):
+        return False
+    pair = (id(left), id(right))
+    if pair in seen:
+        return True
+    seen.add(pair)
+    if isinstance(left, list):
+        return all(_same_sample_value(a, b, seen) for a, b in zip(left, right))
+    # Compare map keys by type and value, independent of insertion order.
+    typed_right = {_sample_scalar(key): value for key, value in right.items()}
+    for key, value in left.items():
+        typed_key = _sample_scalar(key)
+        if typed_key not in typed_right or not _same_sample_value(value, typed_right[typed_key], seen):
+            return False
+    return True
+
+
 def validate_record(record, source="<record>"):
     if not isinstance(record, dict):
         fail(source, "$", record, "record", "Supply a YAML mapping.")
@@ -234,6 +266,11 @@ def validate_record(record, source="<record>"):
         field = f"KnownVulnerableSamples[{i}]"
         if not isinstance(sample, dict):
             fail(source, field, sample, "sample", "Use a sample mapping.")
+        for j, earlier in enumerate(samples[:i]):
+            # Compare evidence by value, not by YAML formatting or anchor layout.
+            if _same_sample_value(sample, earlier, set()):
+                fail(source, field, f"KnownVulnerableSamples[{j}]", "duplicate-sample",
+                     "Remove the repeated mapping and keep one full observation.")
         _scope(sample, source, field)
         for algorithm in RAW:
             if algorithm in sample:
