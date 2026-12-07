@@ -14,12 +14,17 @@ Commands:
     accessible to LocalSystem and local administrators, and the process-termination
     path does not verify the caller, allowing an administrator-accessible client to
     terminate arbitrary user-mode processes except PID 0 and PID 4 from kernel mode.
+    The Atos Threat Research Center report provides incident context. Separately,
+    DriverShield reports matching version metadata for a distinct MonProcess.sys
+    sample; this does not establish that the sample has the same vulnerability.
   Usecase: Terminate arbitrary processes through an insufficiently protected kernel
     IOCTL handler.
   Privileges: kernel
   OperatingSystem: Windows 10
 Resources:
 - https://github.com/magicsword-io/LOLDrivers/issues/384
+- https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations
+- https://drivershield.io/DS-D3BFFFC4492C/8a8652604f7789a6259ae05266652580b18729e1f1c05612b9d338eb8379ecee
 Detection: []
 Acknowledgement:
   Person: ''

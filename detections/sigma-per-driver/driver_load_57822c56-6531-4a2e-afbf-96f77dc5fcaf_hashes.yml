@@ -16,6 +16,7 @@ detection:
     - MD5=b316425d6f200244a25bd7b9998d9c43
     - SHA1=b678371d2dac5ad2fcca014ded25e0cc7a74eed1
     - SHA256=2b3195346d9b62b08bb61bb61f0da20b2abb0c726186c09a2e4fa926baacbfc5
+    - SHA256=d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645
   condition: selection
 falsepositives:
 - Names are hunting leads and may include fixed versions; confirm an affected hash.

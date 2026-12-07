@@ -3,6 +3,9 @@ on:
   push:
     tags:
       - 'v*.*.*'
+permissions:
+  contents: read
+
 jobs:
   validate-yaml:
     runs-on: ubuntu-latest
@@ -10,6 +13,9 @@ jobs:
     - uses: actions/checkout@v3
       with:
         submodules: true
+        # YAML checks accept LFS pointers. The release archive job below is
+        # the step that needs every driver byte.
+        lfs: false
     - name: Set up Python 3.11
       uses: actions/setup-python@v4.5.0
       with:
@@ -28,10 +34,21 @@ jobs:
     - name: Checkout code
       uses: actions/checkout@v3
       with:
-        lfs: true
-  
+        # drivers.zip must contain real binaries, not pointers. Download them
+        # after the cache restore inside the next step; checkout itself must
+        # not pull LFS or every release re-downloads the corpus.
+        lfs: false
+
+    - name: Cache and fetch every Git LFS object
+      # A matching cache from main or this tag can avoid redownloading LFS
+      # data. Caches created by other tags are not visible to this run.
+      uses: ./.github/actions/git-lfs
+      with:
+        fetch: all
+
     - name: Build drivers.zip
       run: |
+        set -euo pipefail
         mkdir -p build/metadata
         mkdir -p build/drivers
         cp -r yaml/ build/metadata

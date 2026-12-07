@@ -7,17 +7,13 @@ MitreID: T1068
 CVE:
 - cve-2026-19193
 Category: vulnerable driver
-Verified: 'TRUE'
+Verified: 'FALSE'
 Commands:
-  Command: sc create kvcore type= filesys start= demand binPath= "C:\Users\TestComputer\Desktop\kvcore.sys"
-    group= "FSFilter Activity Monitor" and fltmc load kvcore
-  Description: The driver exposes a minifilter communication port ("\KvCorePortX0") that accepts
-    command messages from user-mode processes. The driver's MessageNotifyCallback
-    (FUN_140008c60) dispatches a command code (0x1D / CMD_TERMINATE_PROCESS) to the
-    function FUN_14000cf14, which terminates an arbitrary process specified by PID.
-  Usecase: Terminate arbitrary processes from kernel mode.
-  Privileges: kernel
-  OperatingSystem: Windows 10, Windows 11
+  Command: ''
+  Description: "Patrick Tung reports a process-termination vulnerability in Jiangmin Antivirus kvcore.sys associated with CVE-2026-19193 and identifies this exact sample hash. The report includes an administrator-run demonstration, so caller privilege requirements remain unresolved by this review. Runtime behavior, protected-process scope, and exploitability have not been independently reproduced here."
+  Usecase: "Identify the reported sample for defensive exposure assessment and remediation."
+  Privileges: "Caller privilege requirements unresolved; do not infer a standard-user path."
+  OperatingSystem: "Windows 10, Windows 11"
 Resources:
 - https://nvd.nist.gov/vuln/detail/cve-2026-19193
 - https://github.com/patrickt2017/CVE-2026-19193-PoC

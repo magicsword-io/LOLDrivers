@@ -7993,6 +7993,16 @@ rule LOLDrivers_57822c56_6531_4a2e_afbf_96f77dc5fcaf_SHA256_2b3195346d9b62b08bb6
         hash.sha256(0, filesize) == "2b3195346d9b62b08bb61bb61f0da20b2abb0c726186c09a2e4fa926baacbfc5" and not (filename matches /ksld\.sys$/i)
 }
 
+rule LOLDrivers_57822c56_6531_4a2e_afbf_96f77dc5fcaf_SHA256_d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645 {
+    meta:
+        source = "yaml/57822c56-6531-4a2e-afbf-96f77dc5fcaf.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645"
+    condition:
+        hash.sha256(0, filesize) == "d5764d24e78914ab2a9db6b24e323342d0b37998f43add1a9e49b00992b0d645" and not (filename matches /ksld\.sys$/i)
+}
+
 rule LOLDrivers_57f63efb_dc43_4dba_9413_173e3e4be750_SHA256_47f08f7d30d824a8f4bb8a98916401a37c0fd8502db308aba91fe3112b892dcc {
     meta:
         source = "yaml/57f63efb-dc43-4dba-9413-173e3e4be750.yaml"
