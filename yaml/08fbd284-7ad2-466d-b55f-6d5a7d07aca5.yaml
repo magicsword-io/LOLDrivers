@@ -23,12 +23,19 @@ Commands:
     the XOR layer). WHQL attestation signed with an active Microsoft certificate.
     KASLR bypass confirmed via physical memory PE header scan. Loads on any x64 Windows
     without ArgusMonitor software.
+    Argotronic describes kernel-driver hardening in the Argus Monitor 7.5.01
+    release notes and recommends updating to 7.5.01 or later. The linked
+    VirusTotal report identifies the vendor-provided SHA-256 as ArgusMonitor.sys
+    4.10.0; it does not verify the fixes or establish that the driver is benign.
+    The tracked 2.40.2 sample remains vulnerable.
   Usecase: Elevate privileges
   Privileges: kernel
   OperatingSystem: Windows 10
 Resources:
 - https://github.com/magicsword-io/LOLDrivers/issues/297
 - https://www.argusmonitor.com/
+- https://www.argusmonitor.com/history.php?language=en
+- https://www.virustotal.com/gui/file/c63d50a1839c3f7778111565666cf2fc404f5f79f53d0969aad9e3adf4ae8167/details
 Detection: []
 Acknowledgement:
   Person: Patrick Saif
