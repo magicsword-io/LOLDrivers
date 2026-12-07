@@ -9,11 +9,6 @@ Verified: 'TRUE'
 Author: Nasreddine Bencherchali, Michael Haag
 Created: '2023-01-09'
 MitreID: T1068
-CVE:
-- CVE-2025-1533
-- CVE-2025-3464
-- CVE-2026-8070
-- CVE-2026-16003
 Category: vulnerable driver
 Commands:
   Command: sc.exe create asio.sys binPath=C:\windows\temp\asio.sys type=kernel &&
@@ -5512,6 +5507,12 @@ KnownVulnerableSamples:
   MD5: faaba75a4e3b7d328763a85f00bf8d31
   SHA1: e8fdc2a3fdaee9d07c66beaa709eb18dd8dfcd1e
   SHA256: fbab63f19125c6759a3ff6ad0dda90c3555bc853329317693881499b2711df6b
+  ResearchNotes: >-
+    Static review documented in this submission identified an unchecked input
+    copy into a fixed stack buffer, conditional on a writable device handle and
+    a native 64-bit caller. Device-handle access by an unprivileged caller,
+    runtime exploitability, Windows loading and HVCI behavior were not tested.
+    This finding is specific to this sample and is not assigned a CVE here.
   Imphash: 82b4b590e115d9c7fc42f53a6352f8d3
   Authentihash:
     MD5: cb63bcc4cc10834ae7a818bb262bf6f8
@@ -5677,6 +5678,12 @@ KnownVulnerableSamples:
   MD5: 57665e7128f099b6c1b3f94ae7a33bb0
   SHA1: 4b108b4ca0d744c550d58312eb429cb5a98dae0b
   SHA256: b9893b58d3fc2d9d35bfa10d08d5b461260d5c3e25d7389aa36468cfcb558df3
+  ResearchNotes: >-
+    Static review documented in this submission identified an unchecked input
+    copy into a fixed stack buffer, conditional on a writable device handle and
+    a native 64-bit caller. Device-handle access by an unprivileged caller,
+    runtime exploitability, Windows loading and HVCI behavior were not tested.
+    This finding is specific to this sample and is not assigned a CVE here.
   Imphash: 4436d4c8624aa3d18203bf16ac7d1703
   Authentihash:
     MD5: 32c01a7bccc9d63b081bfb2a2d3fa3ef
@@ -5846,6 +5853,15 @@ KnownVulnerableSamples:
   MD5: bef27f1caa98ac82835ff9e038a34a1f
   SHA1: 15cf09d617a711f7d0ad58c8804b076b2026672d
   SHA256: 0ae0784538379cbccd4accd32fbe74a0c62e30ca6a9a55299cdcf0c7a6b2fa4d
+  DetectionScope: context-only
+  ContextReason: >-
+    Vulnerability of this exact 1.03.02 sample has not been established. The
+    static review documented in this submission found a bound on the copy
+    implicated in the older samples and explicit SYSTEM/administrator device
+    access controls. Family membership and application-level CVE references do
+    not establish that this hash is affected. Retained as research context,
+    excluded from active detection and blocking outputs pending sample-specific
+    evidence; this is not a claim that the entire driver is vulnerability-free.
   Imphash: f6dc4ed57d96623973dcd8090cc8b015
   Authentihash:
     MD5: 7a065d54aad287081307cbf51e741cf6

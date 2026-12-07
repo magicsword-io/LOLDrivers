@@ -1,6 +1,29 @@
 import assert from 'node:assert/strict';
-import { readFile, readdir, stat } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, readFile, readdir, rm, stat } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { resolve, join } from 'node:path';
+import { parse } from 'yaml';
+import { serializeJsonLd, truncateDescription } from '../src/lib/seo.mjs';
+
+const seoFixture = { name: 'Driver <preview> & diagnostics — v2' };
+const safeJson = serializeJsonLd(seoFixture);
+assert.doesNotMatch(safeJson, /[<>&]/);
+assert.deepEqual(JSON.parse(safeJson), seoFixture);
+assert.equal(truncateDescription('two words more', 10), 'two words');
+assert.equal(truncateDescription('diagnostics', 5), 'diagn');
+assert.equal(truncateDescription('short', 8), 'short');
+
+// Decode HTML entities for accurate character counting
+function decodeHTML(html) {
+  return html
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&apos;/g, "'");
+}
 
 const root = resolve(process.argv[2] || 'dist');
 const analytics = process.argv.includes('--analytics');
@@ -93,8 +116,24 @@ assert.ok(
 for (const id of ids) {
   const html = await read(`drivers/${id}/index.html`);
   verifySocialCard(html, id);
-  const raw = JSON.parse(await read(`data/drivers/${id}.json`));
+  const metadata = JSON.parse(await read(`data/drivers/${id}.json`));
+  assert.deepEqual(
+    Object.keys(metadata).sort(),
+    ['DetectionScope', 'ResearchEvidence'],
+    `${id}: unscoped metadata fields escaped the research envelope`,
+  );
+  assert.equal(metadata.DetectionScope, 'context-only');
+  const raw = metadata.ResearchEvidence;
   assert.equal(raw.Id, id);
+  assert.deepEqual(
+    raw,
+    JSON.parse(
+      JSON.stringify(
+        parse(await readFile(resolve('../yaml', `${id}.yaml`), 'utf8')),
+      ),
+    ),
+    `${id}: website metadata diverged from source YAML`,
+  );
   assert.equal(
     html.includes('ASTRO REVIEW PREVIEW'),
     !production,
@@ -129,6 +168,23 @@ for (const id of ids) {
     analytics ? 1 : 0,
     `${id}: analytics gating`,
   );
+
+  // Verify SEO title and description length limits
+  const titleMatch = html.match(/<title>([^<]*)<\/title>/);
+  const titleRaw = titleMatch?.[1] || '';
+  const title = decodeHTML(titleRaw);
+  assert.ok(
+    title.length > 0 && title.length <= 60,
+    `${id}: title length ${title.length} exceeds 60 chars: "${title}"`,
+  );
+
+  const descMatch = html.match(/<meta name="description" content="([^"]*)"/);
+  const descriptionRaw = descMatch?.[1] || '';
+  const description = decodeHTML(descriptionRaw);
+  assert.ok(
+    description.length > 0 && description.length <= 155,
+    `${id}: description length ${description.length} exceeds 155 chars`,
+  );
 }
 console.log(
   `Verified ${ids.length} UUID routes, all sample counts, banners, logos, search budget, and ${analytics ? 'enabled' : 'disabled'} analytics.`,
@@ -152,14 +208,41 @@ assert.ok(
 if (production) {
   const api = JSON.parse(await read('api/drivers.json'));
   assert.deepEqual(api.map((driver) => driver.Id).sort(), ids.sort());
-  for (const driver of api) {
-    assert.deepEqual(
-      // Python retains -0.0; JavaScript JSON serialization writes 0. Normalize
-      // that representation before comparing otherwise identical catalog records.
-      JSON.parse(JSON.stringify(driver)),
-      JSON.parse(await read(`data/drivers/${driver.Id}.json`)),
-      `${driver.Id}: public API diverged from website source`,
+  // Pages retain original research metadata. The public API intentionally moves
+  // that evidence outside active indicators, so verify its canonical projection.
+  const canonical = await mkdtemp(join(tmpdir(), 'loldrivers-api-'));
+  try {
+    execFileSync(
+      process.env.PYTHON || 'python3',
+      [
+        resolve('../bin/export-api.py'),
+        '--input',
+        resolve('../yaml'),
+        '--output',
+        join(canonical, 'api'),
+      ],
+      { stdio: 'inherit' },
     );
+    const records = JSON.parse(
+      await readFile(join(canonical, 'api/drivers.json'), 'utf8'),
+    );
+    const byId = new Map(records.map((driver) => [driver.Id, driver]));
+    for (const driver of api) {
+      assert.deepEqual(
+        driver,
+        byId.get(driver.Id),
+        `${driver.Id}: public API diverged from canonical indicator projection`,
+      );
+    }
+    for (const path of ['api/drivers.csv', 'drivers_table.csv']) {
+      assert.equal(
+        await read(path),
+        await readFile(join(canonical, path), 'utf8'),
+        `${path}: public API diverged from canonical indicator projection`,
+      );
+    }
+  } finally {
+    await rm(canonical, { recursive: true, force: true });
   }
   for (const path of [
     'api/drivers.csv',

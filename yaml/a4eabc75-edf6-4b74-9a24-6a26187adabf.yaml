@@ -16,6 +16,7 @@ Commands:
 Resources:
 - https://github.com/namazso/physmem_drivers
 - https://www.sentinelone.com/labs/cve-2021-21551-hundreds-of-millions-of-dell-computers-at-risk-due-to-multiple-bios-driver-privilege-escalation-flaws/
+- https://www.dell.com/support/kbdoc/en-us/000186019/dsa-2021-088-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutil-driver
 Detection: []
 Acknowledgement:
   Handle: ''
@@ -535,7 +536,6 @@ KnownVulnerableSamples:
   FileVersion: ''
   MachineType: AMD64
   OriginalFilename: ''
-  Imphash: ''
   RichPEHeaderHash:
     MD5: 0df29e332220beca9a43c8a546411803
     SHA1: fbc770f7abc1c150d19058bc52b402f0530f28bf
