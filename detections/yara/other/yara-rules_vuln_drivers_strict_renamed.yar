@@ -14403,6 +14403,16 @@ rule LOLDrivers_a845a05c_5357_4b78_9783_16b4d34b2cb0_SHA256_36505921af5a09175395
         hash.sha256(0, filesize) == "36505921af5a09175395ebaea29c72b2a69a3a9204384a767a5be8a721f31b10" and not (filename matches /aswvmm\.sys$/i)
 }
 
+rule LOLDrivers_a8739612_9387_4cda_8d44_d5ab9f406649_SHA256_ae4abb650c7df1d3654afc814617de6f6589dc2c3be434154b3be0f6521e2259 {
+    meta:
+        source = "yaml/a8739612-9387-4cda-8d44-d5ab9f406649.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "ae4abb650c7df1d3654afc814617de6f6589dc2c3be434154b3be0f6521e2259"
+    condition:
+        hash.sha256(0, filesize) == "ae4abb650c7df1d3654afc814617de6f6589dc2c3be434154b3be0f6521e2259" and not (filename matches /kvcore\.sys$/i)
+}
+
 rule LOLDrivers_a8e999ee_746f_4788_9102_c1d3d2914f56_SHA256_58c071cfe72e9ee867bba85cbd0abe72eb223d27978d6f0650d0103553839b59 {
     meta:
         source = "yaml/a8e999ee-746f-4788-9102-c1d3d2914f56.yaml"
