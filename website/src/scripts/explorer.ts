@@ -1,4 +1,5 @@
 import type { DriverSummary } from '../lib/drivers';
+import { groupDriverLabels, sampleCountLabel } from '../lib/driver-groups';
 
 const input = document.querySelector<HTMLInputElement>('#search')!;
 const hvci = document.querySelector<HTMLSelectElement>('#hvci')!;
@@ -52,6 +53,30 @@ function writeState() {
   }
   history.replaceState(null, '', url);
 }
+function renderLink(d: DriverSummary, sampleHash: string, showDate = false) {
+  const label = showDate
+    ? `${d.name} · ${d.created || 'Date not recorded'}`
+    : d.name;
+  return `<a class="filename" href="/drivers/${encodeURIComponent(d.id)}/${sampleHash ? `?hash=${sampleHash}#samples` : ''}" title="${escapeHTML(label)}">${escapeHTML(label)}</a>`;
+}
+function renderGroup(
+  label: string,
+  entries: DriverSummary[],
+  sampleHash: string,
+) {
+  if (entries.length === 1) {
+    const [d] = entries;
+    return `<tr><td>${renderLink(d, sampleHash)}<span class="publisher">${escapeHTML(d.publisher || 'Publisher not recorded')}</span></td><td><span class="badge ${d.category === 'malicious' ? 'malicious' : 'vulnerable'}">${d.category === 'malicious' ? 'Malicious' : 'Vulnerable'}</span></td><td class="cell-muted ${d.yes ? 'yes' : ''}">${d.unknown === d.samples ? 'Unknown' : `${d.yes} / ${d.samples} samples`}</td><td class="cell-muted">${d.samples}</td><td class="cell-muted">${escapeHTML(d.created)}</td></tr>`;
+  }
+  const links = entries
+    .map((d) => {
+      const hvci =
+        d.unknown === d.samples ? 'unknown' : `${d.yes} / ${d.samples} load`;
+      return `<li>${renderLink(d, sampleHash, true)}<span class="publisher">${escapeHTML(d.publisher || 'Publisher not recorded')} · ${d.category === 'malicious' ? 'Malicious' : 'Vulnerable'} · ${sampleCountLabel(d.samples)} · HVCI ${hvci} · ID ${escapeHTML(d.id.slice(0, 8))}</span></li>`;
+    })
+    .join('');
+  return `<tr><td colspan="5"><details class="driver-label-group"${sampleHash ? ' open' : ''}><summary><strong>${escapeHTML(label)}</strong> · ${entries.length} entries</summary><ul class="driver-label-entries">${links}</ul></details></td></tr>`;
+}
 function render() {
   if (!drivers) return;
   const query = input.value.trim().toLowerCase();
@@ -72,7 +97,8 @@ function render() {
         ? b.samples - a.samples || a.name.localeCompare(b.name)
         : b.created.localeCompare(a.created) || a.name.localeCompare(b.name),
   );
-  page = Math.min(page, Math.max(0, Math.ceil(results.length / pageSize) - 1));
+  const groups = groupDriverLabels(results);
+  page = Math.min(page, Math.max(0, Math.ceil(groups.length / pageSize) - 1));
   count.textContent = `${results.length.toLocaleString()} of ${drivers.length.toLocaleString()} driver entries`;
   document
     .querySelectorAll<HTMLElement>('[data-category]')
@@ -80,19 +106,18 @@ function render() {
       b.setAttribute('aria-pressed', String(b.dataset.category === category)),
     );
   rows.innerHTML =
-    results
+    groups
       .slice(page * pageSize, (page + 1) * pageSize)
-      .map(
-        (d) =>
-          `<tr><td><a class="filename" href="/drivers/${encodeURIComponent(d.id)}/${hash ? `?hash=${query}#samples` : ''}" title="${escapeHTML(d.name)}">${escapeHTML(d.name)}</a><span class="publisher">${escapeHTML(d.publisher || 'Publisher not recorded')}</span></td><td><span class="badge ${d.category === 'malicious' ? 'malicious' : 'vulnerable'}">${d.category === 'malicious' ? 'Malicious' : 'Vulnerable'}</span></td><td class="cell-muted ${d.yes ? 'yes' : ''}">${d.unknown === d.samples ? 'Unknown' : `${d.yes} / ${d.samples} samples`}</td><td class="cell-muted">${d.samples}</td><td class="cell-muted">${escapeHTML(d.created)}</td></tr>`,
+      .map(({ label, records }) =>
+        renderGroup(label, records, hash ? query : ''),
       )
       .join('') ||
     '<tr><td class="empty" colspan="5">No matching drivers. Try another hash or clear a filter.</td></tr>';
-  document.getElementById('page-label')!.textContent = results.length
-    ? `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, results.length)} of ${results.length}`
+  document.getElementById('page-label')!.textContent = groups.length
+    ? `${page * pageSize + 1}–${Math.min((page + 1) * pageSize, groups.length)} of ${groups.length} names`
     : '0 results';
   previous.disabled = page === 0;
-  next.disabled = (page + 1) * pageSize >= results.length;
+  next.disabled = (page + 1) * pageSize >= groups.length;
   writeState();
 }
 async function load() {

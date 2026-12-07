@@ -1,9 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { drivers, driverPath } from '../../lib/drivers';
+import { groupDriverLabels, sampleCountLabel } from '../../lib/driver-groups';
 import { serializeJsonLd } from '../../lib/seo.mjs';
 
 const site = 'https://www.loldrivers.io';
+const alphabetical = [...drivers].sort((a, b) => a.name.localeCompare(b.name));
+const groups = groupDriverLabels(alphabetical);
 const itemListSchema = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
@@ -11,15 +14,12 @@ const itemListSchema = {
   description:
     'Complete alphabetical directory of all vulnerable and malicious Windows drivers in the LOLDrivers catalog with sample counts and classifications.',
   numberOfItems: drivers.length,
-  itemListElement: [...drivers]
-    .sort((a, b) => a.name.localeCompare(b.name))
-    .slice(0, 100)
-    .map((d, index) => ({
-      '@type': 'ListItem',
-      position: index + 1,
-      url: `${site}${driverPath(d.id)}`,
-      name: d.name,
-    })),
+  itemListElement: alphabetical.slice(0, 100).map((d, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    url: `${site}${driverPath(d.id)}`,
+    name: d.name,
+  })),
 };
 ---
 
@@ -36,21 +36,50 @@ const itemListSchema = {
     <div class="eyebrow">The catalog</div>
     <h1>All drivers</h1>
     <p>
-      Browse every catalog entry, or{' '}
+      Entries with the same display name are grouped. Each keeps its own
+      classification and evidence. You can also{' '}
       <a href="/#explorer">search and filter the explorer</a>.
     </p>
     <ul class="driver-directory">
-      {[...drivers]
-        .sort((a, b) => a.name.localeCompare(b.name))
-        .map((d) => (
+      {groups.map(({ label, records }) => {
+        const [driver] = records;
+        return (
           <li>
-            <a href={driverPath(d.id)}>{d.name}</a>
-            <span class="small">
-              {d.category === 'malicious' ? 'Malicious' : 'Vulnerable'} ·{' '}
-              {d.samples} samples
-            </span>
+            {records.length === 1 ? (
+              <>
+                <a href={driverPath(driver.id)}>{driver.name}</a>
+                <span class="small">
+                  {driver.category === 'malicious' ? 'Malicious' : 'Vulnerable'}{' '}
+                  · {driver.samples} samples
+                </span>
+              </>
+            ) : (
+              <details class="driver-label-group">
+                <summary>
+                  <strong>{label}</strong> · {records.length} entries
+                </summary>
+                <ul class="driver-label-entries">
+                  {records.map((d) => (
+                    <li>
+                      <a href={driverPath(d.id)}>
+                        {d.name} · {d.created || 'Date not recorded'}
+                      </a>
+                      <span class="small">
+                        {d.category === 'malicious'
+                          ? 'Malicious'
+                          : 'Vulnerable'}{' '}
+                        · {sampleCountLabel(d.samples)} ·{' '}
+                        {d.publisher || 'Publisher not recorded'} · ID{' '}
+                        {d.id.slice(0, 8)}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            )}
           </li>
-        ))}
+        );
+      })}
     </ul>
   </div>
 </BaseLayout>

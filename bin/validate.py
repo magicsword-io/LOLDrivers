@@ -19,6 +19,7 @@ import argparse
 from pathlib import Path
 from os import path, walk
 from indicator_safety import validate_record, SafetyError, load_yaml
+from sample_associations import MANIFEST, validate_sample_associations
 
 # UUID regex pattern (8-4-4-4-12 hex format)
 UUID_PATTERN = re.compile(r'^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$', re.IGNORECASE)
@@ -139,11 +140,14 @@ def check_driver_filenames(drivers_dir, sample_md5s_by_sha256, verbose=False):
     return errors
 
 
-def validate_schema(yaml_dir, schema_file, verbose, drivers_dir='drivers/'):
+def validate_schema(yaml_dir, schema_file, verbose, drivers_dir='drivers/', association_file=None):
 
     error = False
     errors = []
     sample_md5s_by_sha256 = {}
+    records = {}
+    if association_file is None and Path(yaml_dir).resolve() == MANIFEST.parent / "yaml":
+        association_file = MANIFEST
 
     try:
         with open(schema_file, 'rb') as f:
@@ -192,6 +196,15 @@ def validate_schema(yaml_dir, schema_file, verbose, drivers_dir='drivers/'):
                 error = True
 
         collect_sample_hashes(yaml_data, sample_md5s_by_sha256)
+        if association_file is not None:
+            records[Path(yaml_file).stem] = yaml_data
+
+    if association_file is not None:
+        try:
+            validate_sample_associations(records, association_file)
+        except SafetyError as exc:
+            errors.extend(map(str, exc.findings))
+            error = True
 
     driver_errors = check_driver_filenames(drivers_dir, sample_md5s_by_sha256, verbose)
     if driver_errors:
@@ -201,9 +214,9 @@ def validate_schema(yaml_dir, schema_file, verbose, drivers_dir='drivers/'):
     return error, errors
 
 
-def main(yaml_dir, schema_file, verbose, drivers_dir='drivers/'):
+def main(yaml_dir, schema_file, verbose, drivers_dir='drivers/', association_file=None):
 
-    error, errors = validate_schema(yaml_dir, schema_file, verbose, drivers_dir)
+    error, errors = validate_schema(yaml_dir, schema_file, verbose, drivers_dir, association_file)
 
     for err in errors:
         print(err)
@@ -220,6 +233,7 @@ if __name__ == "__main__":
     parser.add_argument("-y", "--yaml_dir", default='yaml/', help="path to the directory containing YAML files")
     parser.add_argument("-s", "--schema_file", default='bin/spec/drivers.spec.json', help="path to the JSON schema file")
     parser.add_argument("-d", "--drivers_dir", default='drivers/', help="path to the directory containing driver binaries")
+    parser.add_argument("--sample-associations", help="sample association manifest for a custom catalog")
     parser.add_argument("-v", "--verbose", required=False, action='store_true', help="prints verbose output")
     # parse them
     args = parser.parse_args()
@@ -228,4 +242,4 @@ if __name__ == "__main__":
     drivers_dir = args.drivers_dir
     verbose = args.verbose
 
-    main(yaml_dir, schema_file, verbose, drivers_dir)
+    main(yaml_dir, schema_file, verbose, drivers_dir, args.sample_associations)

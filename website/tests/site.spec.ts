@@ -75,6 +75,65 @@ test('filters, pagination, unknown evidence, and empty results', async ({
   await expect(page.locator('#next')).toBeDisabled();
 });
 
+test('groups a shared filename without merging classifications or filter results', async ({
+  page,
+}) => {
+  const shared = catalog.filter((d) => d.name.toLowerCase() === 'csagent.sys');
+  expect(new Set(shared.map((d) => d.category)).size).toBe(2);
+  await page.goto('/search/?q=csagent.sys');
+  const group = page.locator('#rows .driver-label-group').filter({
+    has: page.locator('summary', { hasText: /csagent\.sys/i }),
+  });
+  await expect(group).toHaveCount(1);
+  await group.locator('summary').focus();
+  await page.keyboard.press('Enter');
+  await expect(group).toHaveAttribute('open', '');
+  await expect(group.locator('a')).toHaveCount(shared.length);
+  await expect(group).toContainText('Malicious');
+  await expect(group).toContainText('Vulnerable');
+  for (const driver of shared) {
+    await expect(
+      group.locator(`a[href="/drivers/${driver.id}/"]`),
+    ).toBeVisible();
+    await expect(group).toContainText(`ID ${driver.id.slice(0, 8)}`);
+  }
+
+  await page.getByRole('button', { name: `Malicious ${malicious}` }).click();
+  for (const driver of shared) {
+    await expect(
+      page.locator(`#rows a[href="/drivers/${driver.id}/"]`),
+    ).toHaveCount(driver.category === 'malicious' ? 1 : 0);
+  }
+});
+
+test('keeps each UUID and sample link for an exact hash shared by two records', async ({
+  page,
+}) => {
+  const hash =
+    '0d3790af5f8e5c945410929e31d06144a471ac82f828afe89a4758a5bbeb7f9f';
+  await page.goto(`/search/?q=${hash}`);
+  const group = page.locator('#rows .driver-label-group');
+  await expect(group).toHaveCount(1);
+  await expect(group).toHaveAttribute('open', '');
+  await expect(group.locator('summary')).toHaveText('cpuz.sys · 2 entries');
+  await expect(page.locator('#result-count')).toHaveText(
+    `2 of ${total} driver entries`,
+  );
+  for (const id of [
+    '0f59ce3b-20ac-41ba-8010-2abc74827eb8',
+    '16d8962b-cf96-432f-8a43-d41f06828f56',
+  ]) {
+    const link = group.locator(
+      `a[href="/drivers/${id}/?hash=${hash}#samples"]`,
+    );
+    await expect(link).toBeVisible();
+  }
+  await group.locator('a').first().click();
+  await expect(
+    page.locator(`details[data-hashes*="${hash}"][open]`),
+  ).toBeVisible();
+});
+
 test('search failure is recoverable', async ({ page }) => {
   await page.route('**/data/search.json', (route) => route.abort());
   await page.goto('/');
@@ -142,7 +201,19 @@ test('renders the catalog without JavaScript', async ({ browser, baseURL }) => {
     page.getByRole('button', { name: 'Next recent driver' }),
   ).toBeHidden();
   await page.goto('/drivers/');
-  await expect(page.locator('.driver-directory li')).toHaveCount(total);
+  await expect(
+    page.locator('.driver-directory a[href^="/drivers/"]'),
+  ).toHaveCount(total);
+  const shared = page.locator('.driver-directory summary').filter({
+    hasText: /cpuz\.sys/i,
+  });
+  await expect(shared).toHaveCount(1);
+  await shared.click();
+  await expect(
+    page.locator(
+      '.driver-directory a[href="/drivers/16d8962b-cf96-432f-8a43-d41f06828f56/"]',
+    ),
+  ).toBeVisible();
   await context.close();
 });
 

@@ -60,6 +60,11 @@ bundled specimen. Cite the report, label the sample as report-attributed, and
 omit digests and signing metadata the source does not establish. A shared
 filename or version alone does not establish that a different hash is affected.
 
+Check for existing records and sample hashes before adding a new observation.
+If a reviewed sample is shared across records, follow the
+[sample ownership and compatibility guide](docs/sample-associations.md).
+Keep distinct evidence even when filenames or hashes match.
+
 Do not run `git lfs track` for individual driver filenames or add per-sample rules
 to the root `.gitattributes`. Those duplicate rules cause merge conflicts when
 independent driver contributions are merged.
