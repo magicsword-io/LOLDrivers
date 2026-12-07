@@ -239,8 +239,9 @@ KnownVulnerableSamples:
   Source: https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure
   MetadataEvidence:
     DetectionScope: context-only
-    Provenance: Exact-file metadata report. The PE image hash was compared with the cited
-      affected sample.
+    Provenance: Repository static metadata extractor run on the SHA-256-verified file.
+      PE fields and Authenticode SHA-256 were cross-checked with the file report.
+    EmbeddedLeafThumbprintMatchesSigningReport: true
     MatchingSampleSHA256: b16e217cdca19e00c1b68bdfb28ead53b20adeabd6edcd91542f9fbf48942877
     AuthenticodeSHA256: 80c6fe45459a08cb5ac7485c23ee3b015fade4c580923baf69e3d5f704cde258
     AdditionalRawDigests:

@@ -481,8 +481,9 @@ KnownVulnerableSamples:
   Source: https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver
   MetadataEvidence:
     DetectionScope: context-only
-    Provenance: Exact-file metadata report. The PE image hash was compared with the cited
-      affected sample.
+    Provenance: Repository static metadata extractor run on the SHA-256-verified file.
+      PE fields and Authenticode SHA-256 were cross-checked with the file report.
+    EmbeddedLeafThumbprintMatchesSigningReport: true
     MatchingSampleSHA256: 2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68
     AuthenticodeSHA256: e9c738810c8ac58c3dbdd81a9624ac79b8caf0dcd0d43d69e7c01310164915d1
     AdditionalRawDigests:
