@@ -1,0 +1,63 @@
+Id: dc07ccb1-584d-427a-a998-203205fa7458
+Tags:
+- DLCrypt.sys
+Verified: 'TRUE'
+Author: Ege Balcı
+Created: '2026-12-07'
+MitreID: T1068
+Category: vulnerable driver
+Commands:
+  Command: sc.exe create DLCrypt binPath=C:\windows\temp\DLCrypt.sys type=kernel
+    && sc.exe start DLCrypt
+  Description: DLCrypt.sys is the DriveLock SE encryption (encrypted container)
+    driver. Its control device \\.\DLCrypt is created with IoCreateDevice and no
+    security descriptor, and IRP_MJ_CREATE performs no caller check, so any standard
+    user can send IOCTLs. The mount IOCTL 0x72000 can run its worker thread inside
+    the calling process, where it opens a caller-supplied path with ZwCreateFile
+    (GENERIC_READ | GENERIC_WRITE) from kernel mode without OBJ_FORCE_ACCESS_CHECK
+    or OBJ_KERNEL_HANDLE. The file DACL is never checked and the read/write handle
+    lands in the caller's handle table, where it can be duplicated during the key
+    derivation window. This gives a standard user read/write access to protected
+    files (for example TrustedInstaller-owned System32 images) and leads to code
+    execution as SYSTEM. The same IOCTL also writes 14 bytes at offset 0x209 of any
+    file of at least 0x800 bytes, and the dismount IOCTLs 0x7200c and 0x73fe8 let
+    any user dismount other users' volumes.
+  Usecase: Elevate privileges
+  Privileges: kernel
+  OperatingSystem: Windows 10, Windows 11
+Resources:
+- https://github.com/EgeBalci/DriveLock-DiskProtection-LPE-PoC
+Detection: []
+Acknowledgement:
+  Person: Ege Balcı
+  Handle: '@EgeBalci'
+KnownVulnerableSamples:
+- Filename: DLCrypt.sys
+  MD5: c02d13301a2c9194726f25ac04c012ce
+  SHA1: cec766c1fd01b08e69265283781a840f79388760
+  SHA256: 3828cf5e2991a5511b6a2085794284d614a0acb5b63ef7d79f7c351afb49b3e1
+  Signature:
+  - Microsoft Windows Hardware Compatibility Publisher
+  - Microsoft Windows Third Party Component CA 2014
+  - Microsoft Root Certificate Authority 2010
+  Date: ''
+  Publisher: Microsoft Windows Hardware Compatibility Publisher
+  Company: DriveLock SE
+  Description: Encryption driver
+  Product: DriveLock
+  ProductVersion: 26.2.2.19868
+  FileVersion: 26.2.2.19868
+  MachineType: AMD64
+  OriginalFilename: DLCrypt.sys
+  Imphash: d7dd6e4917ed1328abf0e8c478485e67
+  Authentihash:
+    MD5: 351cee3dada10cc77d09b909c1851705
+    SHA1: 930a14b6d3246ac644b98211f9b26634b326a5c4
+    SHA256: 153e97689e8607181aa4e77f2d42ae9a192f108687279b628767998edfb399eb
+  InternalName: DLCrypt.sys
+  Copyright: (C) Copyright 2004-2026 DriveLock SE.
+  Imports:
+  - ntoskrnl.exe
+  - cng.sys
+  ExportedFunctions: ''
+  PDBPath: C:\BuildAgent\work\7d9e636c399c4e4c\bin\amd64\DLCrypt.pdb
