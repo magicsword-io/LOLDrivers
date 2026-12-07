@@ -3,6 +3,9 @@ on:
   push:
     tags:
       - 'v*.*.*'
+permissions:
+  contents: read
+
 jobs:
   validate-yaml:
     runs-on: ubuntu-latest
@@ -27,9 +30,6 @@ jobs:
   create_release:
     needs: validate-yaml
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      actions: write
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
@@ -40,14 +40,15 @@ jobs:
         lfs: false
 
     - name: Cache and fetch every Git LFS object
-      # Full corpus. The cache key is the Git LFS inventory, so a repeat of
-      # the same drivers does not spend LFS bandwidth again.
+      # A matching cache from main or this tag can avoid redownloading LFS
+      # data. Caches created by other tags are not visible to this run.
       uses: ./.github/actions/git-lfs
       with:
         fetch: all
 
     - name: Build drivers.zip
       run: |
+        set -euo pipefail
         mkdir -p build/metadata
         mkdir -p build/drivers
         cp -r yaml/ build/metadata

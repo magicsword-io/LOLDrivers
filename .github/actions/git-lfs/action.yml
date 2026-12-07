@@ -1,6 +1,6 @@
 name: Cache and fetch Git LFS
 description: >
-  Cache .git/lfs on a hash of `git lfs ls-files -l`, then fetch either every
+  Cache .git/lfs/objects on a hash of `git lfs ls-files -l`, then fetch either every
   object or an include list. Checkout must use lfs:false so the download
   happens after the cache restore and repeat runs do not hit Git LFS bandwidth.
 
@@ -51,7 +51,7 @@ runs:
       if: inputs.fetch != 'none'
       uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
-        path: .git/lfs
+        path: .git/lfs/objects
         key: ${{ steps.inventory.outputs.primary }}
         # Prefer the complete store for this inventory, then a partial store
         # for it, then any earlier complete store. `git lfs pull` still runs
@@ -74,16 +74,18 @@ runs:
         git lfs install --local
         if [ "$LFS_FETCH" = "all" ]; then
           # Release archives and full native scans need every drivers/*.bin.
-          git lfs pull
+          git lfs pull --include='' --exclude=''
           left="$(git lfs ls-files -l | awk '$2 != "*" { c++ } END { print c + 0 }')"
           if [ "$left" != "0" ]; then
             echo "::error::Full Git LFS pull left ${left} pointer(s)." >&2
             exit 1
           fi
+          # Do not trust restored bytes on the full scan or release path.
+          git -c lfs.fetchexclude= lfs fsck --objects --pointers HEAD
         elif [ -z "$LFS_INCLUDE" ]; then
           echo "No LFS include paths."
         else
-          git lfs pull --include="$LFS_INCLUDE"
+          git lfs pull --include="$LFS_INCLUDE" --exclude=''
           left="$(git lfs ls-files -l -I "$LFS_INCLUDE" | awk '$2 != "*" { c++ } END { print c + 0 }')"
           if [ "$left" != "0" ]; then
             echo "::error::Selective Git LFS pull left ${left} requested pointer(s)." >&2
@@ -102,5 +104,5 @@ runs:
         (inputs.fetch == 'all' || steps.cache.outputs.cache-matched-key == '')
       uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
       with:
-        path: .git/lfs
+        path: .git/lfs/objects
         key: ${{ steps.inventory.outputs.primary }}
