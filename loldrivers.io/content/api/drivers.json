@@ -410483,6 +410483,16 @@
                     "LoadsDespiteHVCI": "TRUE",
                     "DetectionScope": "context-only"
                 }
+            },
+            {
+                "SHA256": "4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7",
+                "ResearchEvidence": {
+                    "Filename": "DBUtilDrv2.sys",
+                    "FileVersion": "2.6",
+                    "Description": "Dell identifies this exact affected file in DSA-2021-152 (CVE-2021-36276). Report-attributed raw hash only. No specimen or Authenticode digest was independently verified.",
+                    "Source": "https://www.dell.com/support/kbdoc/en-us/000190106/additional-information-regarding-dsa-2021-152-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutildrv2-sys-driver",
+                    "DetectionScope": "context-only"
+                }
             }
         ],
         "Tags": [
@@ -410535,20 +410545,7 @@
                     "type": "sysmon_hash_block",
                     "value": "https://github.com/magicsword-io/LOLDrivers/blob/main/detections/sysmon/sysmon_config_vulnerable_hashes_block.xml"
                 }
-            ],
-            "AdditionalEvidence": {
-                "ReportedSamples": [
-                    {
-                        "DetectionScope": "context-only",
-                        "ContextReason": "Dell publishes this exact affected file identity; no specimen or Authenticode digests were verified for this contribution.",
-                        "Filename": "DBUtilDrv2.sys",
-                        "FileVersion": "2.6",
-                        "SHA256": "4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7",
-                        "Advisory": "DSA-2021-152",
-                        "CVE": "CVE-2021-36276"
-                    }
-                ]
-            }
+            ]
         }
     },
     {
@@ -423303,6 +423300,16 @@
                     ],
                     "DetectionScope": "context-only"
                 }
+            },
+            {
+                "SHA256": "2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68",
+                "ResearchEvidence": {
+                    "Filename": "pskmad_64.sys",
+                    "FileVersion": "1.1.0.21",
+                    "Description": "Sophos X-Ops identifies this exact affected file in its disclosure. Report-attributed raw hash only. No specimen or Authenticode digest was independently verified.",
+                    "Source": "https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver",
+                    "DetectionScope": "context-only"
+                }
             }
         ],
         "Tags": [
@@ -423319,14 +423326,6 @@
             "Detection": [],
             "AdditionalEvidence": {
                 "ReportedSamples": [
-                    {
-                        "DetectionScope": "context-only",
-                        "ContextReason": "Sophos X-Ops identifies this exact affected file in its report; no specimen or Authenticode digests were verified for this contribution.",
-                        "Filename": "pskmad_64.sys",
-                        "FileVersion": "1.1.0.21",
-                        "SHA256": "2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68",
-                        "Source": "https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver"
-                    },
                     {
                         "DetectionScope": "context-only",
                         "ContextReason": "The submitter reports this SHA-256 separately. Public file metadata matches the reported driver family and file version, but the Sophos report does not identify this digest and matching version metadata does not establish the same behavior.",

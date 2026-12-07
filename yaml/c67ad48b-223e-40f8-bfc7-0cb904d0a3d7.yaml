@@ -38,12 +38,6 @@ Acknowledgement:
 ResearchEvidence:
   ReportedSamples:
   - DetectionScope: context-only
-    ContextReason: Sophos X-Ops identifies this exact affected file in its report; no specimen or Authenticode digests were verified for this contribution.
-    Filename: pskmad_64.sys
-    FileVersion: 1.1.0.21
-    SHA256: 2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68
-    Source: https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver
-  - DetectionScope: context-only
     ContextReason: The submitter reports this SHA-256 separately. Public file metadata matches the reported driver family and file version, but the Sophos report does not identify this digest and matching version metadata does not establish the same behavior.
     OriginalFilename: PSKMAD_64
     FileVersion: 1.1.0.21
@@ -474,3 +468,9 @@ KnownVulnerableSamples:
       Issuer: C=US, ST=Washington, L=Redmond, O=Microsoft Corporation, CN=Microsoft
         Windows Third Party Component CA 2014
       Version: 1
+- Filename: pskmad_64.sys
+  FileVersion: 1.1.0.21
+  SHA256: 2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68
+  Description: Sophos X-Ops identifies this exact affected file in its disclosure.
+    Report-attributed raw hash only. No specimen or Authenticode digest was independently verified.
+  Source: https://www.sophos.com/en-us/blog/multiple-vulnerabilities-discovered-in-widely-used-security-driver

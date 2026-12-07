@@ -15353,6 +15353,16 @@ rule LOLDrivers_bb808089_5857_4df2_8998_753a7106cb44_SHA256_71fe5af0f1564dc187ee
         hash.sha256(0, filesize) == "71fe5af0f1564dc187eea8d59c0fbc897712afa07d18316d2080330ba17cf009"
 }
 
+rule LOLDrivers_bb808089_5857_4df2_8998_753a7106cb44_SHA256_4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7 {
+    meta:
+        source = "yaml/bb808089-5857-4df2-8998-753a7106cb44.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7"
+    condition:
+        hash.sha256(0, filesize) == "4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7"
+}
+
 rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_SHA256_1aaf4c1e3cb6774857e2eef27c17e68dc1ae577112e4769665f516c2e8c4e27b {
     meta:
         source = "yaml/bc5e020a-ecff-43c8-b57b-ee17b5f65b21.yaml"
@@ -15741,6 +15751,16 @@ rule LOLDrivers_c67ad48b_223e_40f8_bfc7_0cb904d0a3d7_SHA256_db6ffb4100bd35d491ff
         hash = "db6ffb4100bd35d491ff1c61fb3073049c2c18038d004a6d1e279a95ab8ba2ec"
     condition:
         hash.sha256(0, filesize) == "db6ffb4100bd35d491ff1c61fb3073049c2c18038d004a6d1e279a95ab8ba2ec"
+}
+
+rule LOLDrivers_c67ad48b_223e_40f8_bfc7_0cb904d0a3d7_SHA256_2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68 {
+    meta:
+        source = "yaml/c67ad48b-223e-40f8-bfc7-0cb904d0a3d7.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68"
+    condition:
+        hash.sha256(0, filesize) == "2dd05470567e6d101505a834f52d5f46e0d0a0b57d05b9126bbe5b39ccb6af68"
 }
 
 rule LOLDrivers_c7789f3c_b638_4f66_a890_7605682306e7_SHA256_b6a17c3a1ca599b9865889b3bc1780e566c6cd05c8c5c6a05d2a29fef7089880 {
