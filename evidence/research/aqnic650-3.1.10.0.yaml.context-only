@@ -1,5 +1,5 @@
 DetectionScope: context-only
-ContextReason: The exact submitted file's version metadata identifies aqnic650.sys 3.1.10.0. OEM sources corroborate the package version, not the submitted file digest or an affected-build determination. The checksums on the package pages are for installers.
+ContextReason: The exact submitted file's version metadata identifies aqnic650.sys 3.1.10.0. OEM sources corroborate the package version, not the submitted file digest or an affected-build determination. Published installer checksums do not identify the submitted driver.
 Issue: https://github.com/magicsword-io/LOLDrivers/issues/492
 PackageReferences:
 - https://www.dell.com/support/home/en-us/drivers/driversdetails?driverid=07w3f
