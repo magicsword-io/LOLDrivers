@@ -18,12 +18,16 @@ Resources:
 - https://github.com/magicsword-io/LOLDrivers/issues/325
 - https://github.com/KeServiceDescriptorTable/vulnerable-drivers
 - https://www.cve.org/CVERecord?id=CVE-2024-26507
+- https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules
 Detection: []
 Acknowledgement:
   Person: ''
   Handle: '@rainbowdynamix, @DbgPrint'
 ResearchEvidence:
-  CVEContext: MITRE references this catalog record in CVE-2024-26507. The CNA describes affected AIDA64 product releases through 7.00.6742 but does not establish the affected driver-file version or coverage for the two additional hashes proposed in issue 461.
+  CVEContext: The CVE-2024-26507 CNA record references this catalog entry and
+    describes affected AIDA64 product releases through 7.00.6742. The sample
+    notes distinguish product release information from driver-file version
+    and report-attributed identity.
 KnownVulnerableSamples:
 - Filename: AIDA64Driver.sys
   MD5: 3f053c140e788ae8c230be5b741dc260
@@ -215,3 +219,21 @@ KnownVulnerableSamples:
       Version: 1
   LoadsDespiteHVCI: 'FALSE'
   Imphash: fd295cdeb4c0d5d8f45aaa5c66357108
+- Filename: aida64.sys
+  SHA256: 27375351b4a723465f937866f0ffc86e8e612b093673ee25ccf0b7ea803f888f
+  Description: The submitter identifies this file as aida64.sys. Microsoft
+    independently lists the exact reported digest in the display names of
+    deny rules ID_DENY_KERNELD_24 and ID_DENY_KERNELD_25 in policy 10.0.29545.0.
+    This is a report-attributed raw hash, not either rule's PE hash.
+    No specimen, Authenticode digest, or affected product version was independently verified.
+  Source: https://learn.microsoft.com/en-us/windows/security/threat-protection/windows-defender-application-control/microsoft-recommended-driver-block-rules
+- Filename: kerneld.x64
+  Product: AIDA64 Extreme
+  ProductVersion: '7.00.6742 Beta'
+  SHA256: eba3233869c744271d5c22e4c1011ce866987d444a00bb78e4089637b7ed794b
+  Description: Original research cited by CVE-2024-26507 identifies this exact
+    kerneld.x64 digest in AIDA64 Extreme 7.00.6742 Beta. The submitter also
+    reports it as aida64x.sys. The version identifies the product release,
+    not an independently verified driver-file version. Report-attributed
+    raw hash only. No specimen or Authenticode digest was independently verified.
+  Source: https://www.cve.org/CVERecord?id=CVE-2024-26507
