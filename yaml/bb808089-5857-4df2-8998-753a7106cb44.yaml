@@ -50,15 +50,6 @@ Detection:
 Acknowledgement:
   Handle: ''
   Person: ''
-ResearchEvidence:
-  ReportedSamples:
-  - DetectionScope: context-only
-    ContextReason: Dell publishes this exact affected file identity; no specimen or Authenticode digests were verified for this contribution.
-    Filename: DBUtilDrv2.sys
-    FileVersion: '2.6'
-    SHA256: 4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7
-    Advisory: DSA-2021-152
-    CVE: CVE-2021-36276
 KnownVulnerableSamples:
 - Authentihash:
     MD5: 3736439958e5533142648f0d278fe7df
@@ -301,3 +292,9 @@ KnownVulnerableSamples:
       Version: 1
   Imphash: 506a31d768aec26b297c45b50026c820
   LoadsDespiteHVCI: 'TRUE'
+- Filename: DBUtilDrv2.sys
+  FileVersion: '2.6'
+  SHA256: 4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7
+  Description: Dell identifies this exact affected file in DSA-2021-152 (CVE-2021-36276).
+    Report-attributed raw hash only. No specimen or Authenticode digest was independently verified.
+  Source: https://www.dell.com/support/kbdoc/en-us/000190106/additional-information-regarding-dsa-2021-152-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutildrv2-sys-driver
