@@ -233,3 +233,39 @@ older path-filtered malicious-YARA workflow is supplementary, not a replacement.
 Workflow files alone do **not** enforce branch protection. Requiring the check
 is a separate repository administration operation; verify the live branch rules
 after installing or migrating the workflow.
+
+
+## Git LFS cache and release contract (A3)
+
+The cache is an optimization, never proof of sample integrity. The composite
+`.github/actions/git-lfs/action.yml` and tag-only `release.yml` must satisfy:
+
+- **LFS-CACHE-001:** a cold store fetches all requested bytes; a complete restored
+  store hydrates the same checkout without requiring remote object downloads.
+- **LFS-CACHE-002:** include-only keys remain distinct from complete-store keys.
+  A partial restored store must fetch missing bytes before a full scan/archive.
+- **LFS-CACHE-003:** missing objects and corrupted restored bytes fail the full
+  fetch before an archive is built; `git lfs fsck` remains required on that path.
+- **LFS-CACHE-004:** a detached release tag archives the exact hydrated sample
+  and metadata bytes. Validation/cache jobs retain `contents: read`; publishing
+  continues to use the existing release credential only at the upload step.
+
+Run `python -m unittest discover -s bin/tests -p test_lfs_action.py -v` with Git,
+Git LFS, Bash, zip and the pinned safety dependencies installed. These regression
+controls extract and execute the actual workflow shell bodies in disposable
+repositories with harmless text fixtures and filesystem-only remotes. They
+exercise cold fetch, warm hydration with the remote object store removed,
+partial-to-full fetch, distinct scope keys, corrupt/missing object rejection,
+and detached-tag ZIP contents. Fixtures never execute sample bytes. Archive
+assertions permit BSD/GNU `cp` directory nesting differences while checking exact
+sample and metadata content.
+
+Local fixtures do not exercise GitHub cache-service authorization, ref-scoped
+cache visibility, runner images, or release upload credentials. PR review pairs
+these controls with exact-revision CI and independent review; report hosted
+cache hit rates and upload behavior as unverified when no authorized release
+has exercised them. No tag or release is required just to run these tests.
+Observe the cache restore/save and archive results during the next authorized
+release. Rollback is to revert this optimization and restore the prior
+`checkout` LFS hydration path; never disable integrity or native scan gates to
+recover bandwidth.
