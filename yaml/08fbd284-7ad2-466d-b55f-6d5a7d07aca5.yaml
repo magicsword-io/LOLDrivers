@@ -22,23 +22,20 @@ Commands:
     accepts a user-chosen 0x200-byte XOR keypad (sending all zeros effectively disables
     the XOR layer). WHQL attestation signed with an active Microsoft certificate.
     KASLR bypass confirmed via physical memory PE header scan. Loads on any x64 Windows
-    without ArgusMonitor software. The vendor states that driver version 4.10.0, shipped
-    with Argus Monitor 7.5.01, removes the primitives described above for the tracked
-    2.40.2 build. The device object is created with IoCreateDeviceSecure and an explicit
-    DACL, IRP_MJ_CREATE checks the caller image and binds all handles to one process,
-    and the XOR keypad is derived inside the driver while weak or all-zero handshake
-    challenges are rejected. Physical memory is reachable only through fixed, driver-selected
-    mapping targets with 32-bit reads, and there is no physical memory write IOCTL. Port
-    I/O and PCI configuration space write IOCTLs are not compiled into release builds.
-    The generic MSR write IOCTL is removed; the only MSR change a caller can request
-    sets fixed performance-counter enable bits, and IA32_MISC_ENABLE is read-only. The tracked
-    2.40.2 sample remains vulnerable.
+    without ArgusMonitor software.
+    Argotronic describes kernel-driver hardening in the Argus Monitor 7.5.01
+    release notes and recommends updating to 7.5.01 or later. The linked
+    VirusTotal report identifies the vendor-provided SHA-256 as ArgusMonitor.sys
+    4.10.0; it does not verify the fixes or establish that the driver is benign.
+    The tracked 2.40.2 sample remains vulnerable.
   Usecase: Elevate privileges
   Privileges: kernel
   OperatingSystem: Windows 10
 Resources:
 - https://github.com/magicsword-io/LOLDrivers/issues/297
 - https://www.argusmonitor.com/
+- https://www.argusmonitor.com/history.php?language=en
+- https://www.virustotal.com/gui/file/c63d50a1839c3f7778111565666cf2fc404f5f79f53d0969aad9e3adf4ae8167/details
 Detection: []
 Acknowledgement:
   Person: Patrick Saif
