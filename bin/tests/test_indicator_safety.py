@@ -119,6 +119,79 @@ class SourceSafetyTests(unittest.TestCase):
         self.assertIn(AUTH["SHA256"].upper(), {n.get("Hash") for n in root.iter()})
         self.assertNotIn(file_hashes(SAMPLE_BYTES)["SHA256"].upper(), {n.get("Hash") for n in root.iter()})
 
+    def test_repeated_authenticode_only_sample_is_rejected_independent_of_key_order(self):
+        d = record()
+        sample = {"Filename": "AcmeDriver.sys", "Authentihash": AUTH}
+        reordered = {"Authentihash": dict(reversed(list(AUTH.items()))), "Filename": "AcmeDriver.sys"}
+        d["KnownVulnerableSamples"] = [sample, reordered]
+        with self.assertRaisesRegex(SafetyError, r"KnownVulnerableSamples\[1\].*duplicate-sample"):
+            validate_record(d)
+
+    def test_shared_hashes_preserve_distinct_sample_observations_in_public_projection(self):
+        d = record()
+        sample = d["KnownVulnerableSamples"][0]
+        d["KnownVulnerableSamples"].append({**sample, "Filename": "AcmeAlias.sys"})
+        validate_record(d)
+        exported = public_record(d)["KnownVulnerableSamples"]
+        self.assertEqual([s["SHA256"] for s in exported], [sample["SHA256"]] * 2)
+        self.assertEqual([s["Authentihash"]["SHA256"] for s in exported], [AUTH["SHA256"]] * 2)
+        self.assertEqual([s["ResearchEvidence"]["Filename"] for s in exported],
+                         ["AcmeDriver.sys", "AcmeAlias.sys"])
+
+    def test_repeated_sample_with_different_yaml_anchor_layout_is_rejected(self):
+        d = record()
+        samples = load_yaml("""
+        - Observation:
+            first: &details {verified: true}
+            second: *details
+        - Observation:
+            first: {verified: true}
+            second: {verified: true}
+        """)
+        self.assertIs(samples[0]["Observation"]["first"], samples[0]["Observation"]["second"])
+        self.assertIsNot(samples[1]["Observation"]["first"], samples[1]["Observation"]["second"])
+        d["KnownVulnerableSamples"] = [{**s, "Authentihash": AUTH} for s in samples]
+        with self.assertRaisesRegex(SafetyError, "duplicate-sample"):
+            validate_record(d)
+
+    def test_repeated_sample_with_reordered_mixed_type_nested_keys_is_rejected(self):
+        d = record()
+        samples = load_yaml("""
+        - Observation: {label: [1, 2], 7: true}
+        - Observation: {7: true, label: [1, 2]}
+        """)
+        d["KnownVulnerableSamples"] = [{**s, "Authentihash": AUTH} for s in samples]
+        with self.assertRaisesRegex(SafetyError, "duplicate-sample"):
+            validate_record(d)
+
+    def test_distinct_yaml_scalar_types_are_not_duplicate_samples(self):
+        d = record()
+        sample = d["KnownVulnerableSamples"][0]
+        observations = [{**sample, "ObservedValue": value} for value in (True, 1)]
+        self.assertEqual(observations[0], observations[1])
+        d["KnownVulnerableSamples"] = observations
+        validate_record(d)
+        evidence = public_record(d)["KnownVulnerableSamples"]
+        self.assertIs(evidence[0]["ResearchEvidence"]["ObservedValue"], True)
+        self.assertIs(type(evidence[1]["ResearchEvidence"]["ObservedValue"]), int)
+
+    def test_equal_python_scalars_with_distinct_json_evidence_are_not_duplicates(self):
+        cases = (
+            "[2026-01-01T00:00:00Z, 2025-12-31T17:00:00-07:00]",
+            "[-0.0, 0.0]",
+            "[{-0.0: note}, {0.0: note}]",
+        )
+        for source in cases:
+            with self.subTest(source=source):
+                left, right = load_yaml(source)
+                self.assertEqual(left, right)
+                d = record()
+                sample = d["KnownVulnerableSamples"][0]
+                d["KnownVulnerableSamples"] = [{**sample, "ObservedValue": v} for v in (left, right)]
+                validate_record(d)
+                evidence = public_record(d)["KnownVulnerableSamples"]
+                self.assertNotEqual(*(json.dumps(s["ResearchEvidence"]["ObservedValue"]) for s in evidence))
+
     def test_hashless_and_import_or_page_or_cert_only_records_fail(self):
         for extra in ({}, {"Imphash": file_hashes(b"imports")["MD5"]},
                       {"PageHash": {"SHA256": file_hashes(b"page")["SHA256"]}},

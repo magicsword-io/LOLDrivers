@@ -58,6 +58,11 @@ digests fail. Omit unavailable optional hashes. An active sample needs a raw
 file or Authenticode digest; names, import/page hashes and certificates alone do
 not satisfy that requirement. Authenticode-only historical records remain active.
 
+Do not repeat an identical complete sample mapping within one record. Mapping
+key order does not make a separate observation. Shared names or digests are
+not themselves duplicates, so keep distinct sample evidence and cross-record
+observations.
+
 Filename checks examine the basename a consumer would extract, after quote,
 slash, case and trailing-dot normalization. `*`, `*.*`, `*.sys`, `*.dll`, `*.exe`,
 wildcard-only stems and their directory-qualified variants fail. Variable and
