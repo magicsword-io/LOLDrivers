@@ -989,7 +989,8 @@
             "Usecase": "Elevate privileges"
         },
         "Resources": [
-            "https://github.com/namazso/physmem_drivers"
+            "https://github.com/namazso/physmem_drivers",
+            "https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/design/microsoft-recommended-driver-block-rules"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -113755,7 +113756,8 @@
             "OperatingSystem": "Windows 10"
         },
         "Resources": [
-            "Internal Research"
+            "Internal Research",
+            "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=VulnerableDriver%3AWin32%2FRtcore64"
         ],
         "Acknowledgement": {
             "Person": "",
@@ -129457,7 +129459,8 @@
             "https://www.secureauth.com/labs/advisories/gigabyte-drivers-elevation-privilege-vulnerabilities",
             "https://medium.com/@fsx30/weaponizing-vulnerable-driver-for-privilege-escalation-gigabyte-edition-e73ee523598b",
             "https://github.com/namazso/physmem_drivers",
-            "https://github.com/hmnthabit/CVE-2018-19320-LPE"
+            "https://github.com/hmnthabit/CVE-2018-19320-LPE",
+            "https://www.gigabyte.com/us/security/security-advisory/1801"
         ],
         "Acknowledgement": {
             "Handle": "@mattnotmax",
@@ -376296,7 +376299,8 @@
         },
         "Resources": [
             "https://github.com/namazso/physmem_drivers",
-            "https://www.sentinelone.com/labs/cve-2021-21551-hundreds-of-millions-of-dell-computers-at-risk-due-to-multiple-bios-driver-privilege-escalation-flaws/"
+            "https://www.sentinelone.com/labs/cve-2021-21551-hundreds-of-millions-of-dell-computers-at-risk-due-to-multiple-bios-driver-privilege-escalation-flaws/",
+            "https://www.dell.com/support/kbdoc/en-us/000186019/dsa-2021-088-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutil-driver"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -402503,7 +402507,8 @@
             "Usecase": "Elevate privileges"
         },
         "Resources": [
-            "https://github.com/elastic/protections-artifacts/search?q=VulnDriver"
+            "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
+            "https://steamcommunity.com/games/310950/announcements/detail/834680518441056080"
         ],
         "Acknowledgement": {
             "Handle": "",
@@ -496874,7 +496879,8 @@
             "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
             "https://news.sophos.com/en-us/2022/10/04/blackbyte-ransomware-returns/",
             "https://github.com/elastic/protections-artifacts/search?q=VulnDriver",
-            "https://github.com/VoidSec/Exploit-Development/tree/b82b6d3ac1cce66221101d3e0f4634aa64cb4ca7/windows/x64/kernel/RTCore64_MSI_Afterburner_v.4.6.4.16117"
+            "https://github.com/VoidSec/Exploit-Development/tree/b82b6d3ac1cce66221101d3e0f4634aa64cb4ca7/windows/x64/kernel/RTCore64_MSI_Afterburner_v.4.6.4.16117",
+            "https://www.microsoft.com/en-us/wdsi/threats/malware-encyclopedia-description?Name=VulnerableDriver%3AWin32%2FRtcore64"
         ],
         "Acknowledgement": {
             "Handle": "",
