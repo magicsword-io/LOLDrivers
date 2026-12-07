@@ -4073,6 +4073,16 @@ rule LOLDrivers_23f11e19_0776_4dd4_9c9c_7f6b60f8553f_SHA256_ecb4b15a847e888d36ca
         hash.sha256(0, filesize) == "ecb4b15a847e888d36ca4e317a5d1d8963a305cc9705896a7a6d3769697d9f2d" and not (filename matches /atszio\.sys$/i)
 }
 
+rule LOLDrivers_24a64171_3bde_4c59_bf3d_4b2a1a42f180_SHA256_b8228fa1995bef013cf4686f1cb25c02a3d5b5e82110d86b47f46755472d1db7 {
+    meta:
+        source = "yaml/24a64171-3bde-4c59-bf3d-4b2a1a42f180.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "b8228fa1995bef013cf4686f1cb25c02a3d5b5e82110d86b47f46755472d1db7"
+    condition:
+        hash.sha256(0, filesize) == "b8228fa1995bef013cf4686f1cb25c02a3d5b5e82110d86b47f46755472d1db7" and not (filename matches /acfilter64\.sys$/i)
+}
+
 rule LOLDrivers_24cc4f8d_a88d_4b2d_a912_bc773d12a524_SHA256_2ccd04383dc2f1f777b7712c6f8ee6d05afac98d22cad8e96f5172ba9c5c53b0 {
     meta:
         source = "yaml/24cc4f8d-a88d-4b2d-a912-bc773d12a524.yaml"
