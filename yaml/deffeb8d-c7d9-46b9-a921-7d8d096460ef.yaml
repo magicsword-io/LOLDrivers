@@ -17,10 +17,13 @@ Commands:
 Resources:
 - https://github.com/magicsword-io/LOLDrivers/issues/325
 - https://github.com/KeServiceDescriptorTable/vulnerable-drivers
+- https://www.cve.org/CVERecord?id=CVE-2024-26507
 Detection: []
 Acknowledgement:
   Person: ''
   Handle: '@rainbowdynamix, @DbgPrint'
+ResearchEvidence:
+  CVEContext: MITRE references this catalog record in CVE-2024-26507. The CNA describes affected AIDA64 product releases through 7.00.6742 but does not establish the affected driver-file version or coverage for the two additional hashes proposed in issue 461.
 KnownVulnerableSamples:
 - Filename: AIDA64Driver.sys
   MD5: 3f053c140e788ae8c230be5b741dc260

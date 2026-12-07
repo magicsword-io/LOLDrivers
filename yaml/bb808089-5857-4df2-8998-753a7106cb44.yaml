@@ -24,6 +24,8 @@ Resources:
 - https://www.rapid7.com/blog/post/2021/12/13/driver-based-attacks-past-and-present/
 - https://www.bleepingcomputer.com/news/security/dell-driver-fix-still-allows-windows-kernel-level-attacks/
 - https://www.rapid7.com/db/modules/post/windows/manage/dell_memory_protect/
+- https://www.dell.com/support/kbdoc/en-us/000190105/dsa-2021-152-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutildrv2-sys-driver
+- https://www.dell.com/support/kbdoc/en-us/000190106/additional-information-regarding-dsa-2021-152-dell-client-platform-security-update-for-an-insufficient-access-control-vulnerability-in-the-dell-dbutildrv2-sys-driver
 Detection:
 - type: yara_signature
   value: https://github.com/magicsword-io/LOLDrivers/blob/main/detections/yara/71fe5af0f1564dc187eea8d59c0fbc897712afa07d18316d2080330ba17cf009.yara
@@ -48,6 +50,15 @@ Detection:
 Acknowledgement:
   Handle: ''
   Person: ''
+ResearchEvidence:
+  ReportedSamples:
+  - DetectionScope: context-only
+    ContextReason: Dell publishes this exact affected file identity; no specimen or Authenticode digests were verified for this contribution.
+    Filename: DBUtilDrv2.sys
+    FileVersion: '2.6'
+    SHA256: 4720b202c4e6dd919222fe7b1f458705c0ed1ccc17ec4ba72a31eef8559b87c7
+    Advisory: DSA-2021-152
+    CVE: CVE-2021-36276
 KnownVulnerableSamples:
 - Authentihash:
     MD5: 3736439958e5533142648f0d278fe7df

@@ -1,0 +1,11 @@
+DetectionScope: context-only
+ContextReason: The incident report does not identify the driver. The exact file's embedded version metadata is consistent with K7RKScan, but does not establish code equivalence or the vulnerability of this sample.
+Campaign: Warlock ransomware
+Report: https://www.security.com/threat-intelligence/warlock-ransomware-critical-infrastructure
+ReportedClassification: Symantec lists this digest as a vulnerable driver without naming it.
+SampleIdentity:
+  SHA256: ae9f7fce57c7b928e659dccf0e00fa79cd9cd61a106f18d4e03f92dc3a03c295
+  ReportedOriginalFilename: K7RKScan
+  ReportedFileVersion: 15.1.0.6
+  ReportedProduct: K7RKScan
+  Size: 27936

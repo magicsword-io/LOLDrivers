@@ -1,0 +1,15 @@
+DetectionScope: context-only
+ContextReason: The source reports two driver hashes without linking either hash to a specific driver or version. The specimens were not obtained or independently verified.
+Campaign: The Gentlemen ransomware
+Source: https://www.acronis.com/en/tru/posts/the-gentlemen-a-closer-look-at-a-not-so-gentle-ransomware-as-a-service-operation/
+ReportedDriverFamilies:
+- Name: Safetica ProcessMonitorDriver
+  ReportedVersion: 11.26.18
+  CatalogId: 0712c54c-69fd-41f2-950a-da678ac51246
+- Name: Lenovo BootRepair.sys
+  ReportedVersion: 2.5.30.11281
+  CatalogId: 7cc0a40d-7902-4400-9fc4-0070053991cb
+# An unordered pair of reported campaign indicators; do not map by list order.
+UnassignedReportedDriverSHA256:
+- a974a9f097bc2e26f285560f1454c70710c88c30c0ae1edfa2977ad862c56716
+- dfdc8313921c0f594ee1cd41ff7ef73d973c667438c2dfe5c38cafdbba10defb
