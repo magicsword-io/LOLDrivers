@@ -83891,6 +83891,78 @@
         }
     },
     {
+        "Id": "1b169424-8871-43a6-bff1-d87209a6271f",
+        "Author": "Ege Balcı",
+        "Created": "2026-11-27",
+        "MitreID": "T1068",
+        "Category": "vulnerable driver",
+        "Verified": "FALSE",
+        "Commands": {
+            "Command": "",
+            "Description": "Ege Balci reports an access-control vulnerability and local privilege escalation in ESAFENET SmartSec FileLock.sys V1.0.240, identifying this exact sample hash. The report describes standard-user access to kernel-context file operations. Runtime exploitability and loading behavior have not been independently reproduced here.",
+            "Usecase": "Identify exposure to the reported access-control vulnerability and prioritize remediation.",
+            "Privileges": "The cited report describes standard-user access after installation; installation requirements are not established here.",
+            "OperatingSystem": "Windows 10, Windows 11"
+        },
+        "Resources": [
+            "https://github.com/EgeBalci/ESAFNET-SmartSec-LPE-PoC"
+        ],
+        "Acknowledgement": {
+            "Person": "Ege Balcı",
+            "Handle": "@EgeBalci"
+        },
+        "KnownVulnerableSamples": [
+            {
+                "MD5": "b7e232130a7430f3d3fbf1508af81ca7",
+                "SHA1": "5ac81c088554f9be50b842efa40b326a50b223c3",
+                "SHA256": "3f4c8f8ddcf2838071ff38099dac9af81935d88b7d62d94b1628b81626b8a353",
+                "Authentihash": {
+                    "MD5": "f60787c1c6e24244c0528809c96c988b",
+                    "SHA1": "a53d92ca5bf90f97945698be24bb0a03a3ab86ee",
+                    "SHA256": "0849e3fa9e384d7f796fcfb53b058c574c2a0802a4a4d22716278c15fec0d2fa"
+                },
+                "ResearchEvidence": {
+                    "Filename": "FileLock.sys",
+                    "Signature": [
+                        "北京亿赛通科技发展有限责任公司",
+                        "GlobalSign GCC R45 EV CodeSigning CA 2020",
+                        "GlobalSign Code Signing Root R45"
+                    ],
+                    "Company": "ESAFENET S&T CO.,LTD",
+                    "Description": "Windows x64 Driver for SmartSec",
+                    "Product": "SmartSec for Windows",
+                    "ProductVersion": "V1.0.240",
+                    "FileVersion": "V1.0.240",
+                    "MachineType": "AMD64",
+                    "OriginalFilename": "FileLock.sys",
+                    "InternalName": "FileLock.sys",
+                    "Copyright": "ESAFENET Corporation. All rights reserved.",
+                    "Imports": [
+                        "ntoskrnl.exe",
+                        "ksecdd.sys",
+                        "FLTMGR.SYS",
+                        "fwpkclnt.sys",
+                        "NETIO.SYS"
+                    ],
+                    "ExportedFunctions": "",
+                    "PDBPath": "d:\\drv-project\\00.code\\trunk\\FileLock\\bin\\fre\\amd64\\FilelockW764.pdb",
+                    "DetectionScope": "context-only"
+                }
+            }
+        ],
+        "Tags": [
+            "filelock.sys"
+        ],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "FileLock.sys"
+            ],
+            "Detection": []
+        }
+    },
+    {
         "Id": "1b916d35-f62b-41ef-8454-3aed20299cb0",
         "Verified": "TRUE",
         "Author": "Michael Haag",
