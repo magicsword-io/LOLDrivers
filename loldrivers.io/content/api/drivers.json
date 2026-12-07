@@ -408875,6 +408875,56 @@
         }
     },
     {
+        "Id": "b84a695b-0469-4959-b82e-3671bfbb0a09",
+        "Verified": "FALSE",
+        "DetectionScope": "context-only",
+        "ContextReason": "The exact hash is linked to the reported toolkit, but per-sample vulnerable behavior is not established.",
+        "Author": "Jose Enrique Hernandez",
+        "Created": "2026-11-29",
+        "MitreID": "T1562.001",
+        "Category": "vulnerable driver",
+        "Commands": {
+            "Command": "",
+            "Description": "Atos Threat Research Center identifies this exact HNOs2Ec.sys hash in the Hyadana GodDamn EDR-killer arsenal. Inclusion in the reported toolkit establishes attribution, not demonstrated vulnerable behavior or a successful per-sample exploitation primitive. This unverified record is retained entirely as context-only research.",
+            "Usecase": "Retain toolkit-attribution evidence for defensive investigation; do not use as an active blocking indicator.",
+            "Privileges": "Not established for this sample.",
+            "OperatingSystem": "Windows"
+        },
+        "Resources": [
+            "https://atos.ai/sites/default/files/2026-11/atos-trc-hyadana-goddamn-research.pdf",
+            "https://www.atos.ai/en/news-insights/blog/trc-hyadanas-new-edr-killer-61-driver-arsenal-built-ransomware-operations",
+            "https://www.cybermaxx.com/resources/when-trusted-tools-turn-hostile/",
+            "https://drivershield.io/DS-18CFCD915AFD/ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf"
+        ],
+        "KnownVulnerableSamples": [],
+        "Tags": [],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "HNOs2Ec.sys"
+            ],
+            "Detection": [],
+            "ExcludedSamples": [
+                {
+                    "Filename": "HNOs2Ec.sys",
+                    "MD5": "61b266601cd36709085ed7bfdd7e0e31",
+                    "SHA1": "bc0e0d6174f8c2330337313fbfc90fbff6de771f",
+                    "SHA256": "ebcb856723bd023c7ecb40fc71b3ff2ed3795fa08313f397569866167655dadf",
+                    "DetectionScope": "context-only",
+                    "ContextReason": "The exact hash is linked to the reported toolkit, but per-sample vulnerable behavior is not established.",
+                    "Description": "HNOs2Ec",
+                    "Company": "Honor Device Co., Ltd.",
+                    "InternalName": "HNOs2Ec",
+                    "OriginalFilename": "HNOs2Ec.sys",
+                    "FileVersion": "1.0.0.1",
+                    "Product": "Honor",
+                    "Copyright": "Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved."
+                }
+            ]
+        }
+    },
+    {
         "Id": "b898cc81-1736-45c7-ab41-c104ab17f05d",
         "Verified": "TRUE",
         "Author": "Michael Haag",
