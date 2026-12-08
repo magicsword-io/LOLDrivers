@@ -209,3 +209,27 @@ KnownVulnerableSamples:
         CA
       Version: 1
   LoadsDespiteHVCI: 'FALSE'
+- Company: NVidia Corp.
+  Date: ''
+  Description: NVidia System Utility Driver
+  FileVersion: 7.00.00
+  Filename: ''
+  MD5: 2a13408a9972e9fd987f6cfc422d36d5
+  MachineType: AMD64
+  OriginalFilename: nvoclock.sys
+  Product: NVidia System Utility Driver
+  ProductVersion: 7.00.00
+  Publisher: ''
+  SHA1: 257fe0a49fb96721a5ac8341e3bb656fd4322ac3
+  SHA256: 9982ec95902abf9f6c9b63432d97079bdd98623a9fa8a2767e52fdf960b27864
+  Signature: ''
+  Imphash: f475387e3959dbea86854d61602db136
+  Authentihash:
+    MD5: 8b46a9553a2d586084c114be70b5367f
+    SHA1: 0fb1d0ef14ab73fcb4c62043859064cc5f9f88c2
+    SHA256: 6b3196a346973837242d92f3a0ff7bdc2485075d51de0b53650e4ef7348c7a83
+  RichPEHeaderHash:
+    MD5: 467ab399e8e2dbd4eadb35a620251e79
+    SHA1: 0a8aa46f42c40afd85a5efd219c4c2e8af6f95f9
+    SHA256: 107c7240faa51c5bf254f4f1adeefb93f49fa233a36c38cb5406a5c3a1cdbabe
+  InternalName: nvoclock.sys
