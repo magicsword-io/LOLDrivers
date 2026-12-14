@@ -1,0 +1,22 @@
+DetectionScope: context-only
+ContextReason: This exact file was reported in the wild. The observation
+  establishes a file of interest. It does not establish a vulnerability, malicious
+  code, successful loading, or an affected version range.
+CategoryStatus: unestablished
+SampleIdentity:
+  SHA256: fb43a64453283d1b236aff73f010b8f6106b971047313b9b4ebe925c4dd325a2
+  SHA1: df75c230705ba8be99eacafc334baff493d6003b
+  MD5: 66c365b542195c1f6e2ff4a7d8f3827c
+  Size: 20832
+  Architecture: AMD64
+  AuthenticodeSHA256: 10c4b9334166073e37a99173b9b87eca31313e9400782c21078fd2ef65a4e236
+  ImportTableMD5: 47f4dd1e749df3f5a601d3714c8d9125
+  Provenance: Static extraction with bin/metadata-extractor.py. The three file
+    digests, byte count and Authenticode SHA-256 match the VirusTotal file report.
+FileReport:
+  Source: https://www.virustotal.com/gui/file/fb43a64453283d1b236aff73f010b8f6106b971047313b9b4ebe925c4dd325a2
+  ReportedOriginalFilename: ddcdrv.sys
+  ReportedProduct: WINI2C-DDC
+  ReportedFileVersion: '2, 3, 2, 0'
+  ReportedSigner: PC Micro Systems Inc.
+  Scope: File identity only. The signing label does not establish current trust.
