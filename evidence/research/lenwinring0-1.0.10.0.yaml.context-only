@@ -1,0 +1,47 @@
+DetectionScope: context-only
+ContextReason: The exact SHA-256 submitted in the linked issue matches a gzip-compressed driver image embedded in LibreHardwareMonitorLib.dll inside Lenovo Universal Device Client, Microsoft Update Catalog package "Lenovo - System - 24.11.1.4" (2024-11-26). This ties the file to a vendor package only. Driver behavior, classification, the first package that shipped it, and whether a normal installation writes or loads the driver have not been established here.
+Issue: https://github.com/magicsword-io/LOLDrivers/issues/501
+SubmittedCategory: vulnerable driver
+CategoryStatus: unestablished
+Reporter: 10fax01
+Report: https://github.com/10fax01/LenWinRing0
+ReportedImpact: The submitter reports a WinRing0-derived hardware-access driver exposing MSR read and write, I/O port read and write, PCI configuration access, and physical memory read limited to the legacy BIOS range 0xC0000-0xFFFFF. These are the submitter's static-analysis findings. This note does not establish runtime behavior, loadability, or an affected version range.
+PackageReferences:
+- https://www.catalog.update.microsoft.com/Search.aspx?q=Root%5CUdsUdcDriver
+PackageProvenance:
+  CatalogTitle: Lenovo - System - 24.11.1.4
+  CatalogDate: '2024-11-26'
+  CatalogSearchHardwareId: 'Root\UdsUdcDriver'
+  Product: Lenovo Universal Device Client (UDC)
+  PackageSBOMVersion: 24.11.1.0
+  CabFilename: 41eb38a5-f9f3-422f-863e-6704a0734ad6_e7eb820d0e38aa7ac7fcccc64ffe6355e3f23702.cab
+  CabSHA256: 8063cab21c26056cf46be9c1214da54f6b8f0c9d6f4883a5132e2f7695e70adc
+  CabSize: 14782684
+  ContainerPath: EmbeddedPlugins/fd9955eb-4fa6-4653-82d6-8c9785a95427/Release/x64/LibreHardwareMonitorLib.dll
+  ContainerPluginName: CoreTelemetryPlugin
+  ContainerSHA256: 0fc70540e670d1a140832e56f25671603a7e4ee2ca20f57a91d851d417d347d1
+  ContainerSize: 638280
+  Embedding: The package has no standalone .sys file. The driver is stored as a gzip stream inside the container DLL and was extracted statically, without execution.
+  OtherEmbeddedImages:
+  - Architecture: ARM64
+    SHA256: 4f3476c482cc9ea9badf40f1a7072c5a644e22fd411c29abc398b3759c838c1b
+    Size: 39696
+    Note: Only size and architecture were checked.
+  NotFoundIn:
+  - Lenovo Commercial Vantage 20.2608.19.0
+SampleIdentity:
+  SHA256: 61aa8d59f557ef708d6e7b86c9be879cd6841c1a871a6c215967f09b535c2239
+  SHA1: ac33f5b19c4d82d6e7ea9989799e2732fd3b11de
+  MD5: 4b3f368f059065d33f466149ed0fa5a7
+  ReportedFilename: LenWinRing0.sys
+  ReportedAlternateFilename: CoreTelemetryPlugin.sys
+  ReportedFileVersion: 1.0.10.0
+  ReportedSigner: Lenovo
+  ReportedSigningDate: '2024-10-16'
+  Architecture: x64
+  Size: 44360
+Acknowledgement:
+- Handle: '@10fax01'
+  Contribution: Driver discovery and capability analysis, reported in the linked issue
+- Handle: '@sudoanthony'
+  Contribution: Package location, static extraction and hash match
