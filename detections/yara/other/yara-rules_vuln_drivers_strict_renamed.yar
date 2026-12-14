@@ -10293,6 +10293,16 @@ rule LOLDrivers_837ad058_65f4_4b75_8f21_b842e48db8a5_SHA256_b0dcdbdc62949c981c4f
         hash.sha256(0, filesize) == "b0dcdbdc62949c981c4fc04ccea64be008676d23506fc05637d9686151a4b77f" and not (filename matches /nvaudio\.sys$/i)
 }
 
+rule LOLDrivers_837ad058_65f4_4b75_8f21_b842e48db8a5_SHA256_9982ec95902abf9f6c9b63432d97079bdd98623a9fa8a2767e52fdf960b27864 {
+    meta:
+        source = "yaml/837ad058-65f4-4b75-8f21-b842e48db8a5.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "9982ec95902abf9f6c9b63432d97079bdd98623a9fa8a2767e52fdf960b27864"
+    condition:
+        hash.sha256(0, filesize) == "9982ec95902abf9f6c9b63432d97079bdd98623a9fa8a2767e52fdf960b27864" and not (filename matches /nvaudio\.sys$/i)
+}
+
 rule LOLDrivers_83b78b88_3b43_41cc_a60f_cab1a7b96978_SHA256_d8ce0a5866178495a66d23c9587822164966111fcd34764011e907951c599711 {
     meta:
         source = "yaml/83b78b88-3b43-41cc-a60f-cab1a7b96978.yaml"

@@ -261497,6 +261497,27 @@
                     "LoadsDespiteHVCI": "FALSE",
                     "DetectionScope": "context-only"
                 }
+            },
+            {
+                "SHA256": "9982ec95902abf9f6c9b63432d97079bdd98623a9fa8a2767e52fdf960b27864",
+                "ResearchEvidence": {
+                    "Filename": "nvoclock.sys",
+                    "Description": "The reported file shares the Authenticode SHA-256 of the catalogued nvoclock.sys image. This match does not establish signature trust or loadability.",
+                    "Source": "https://github.com/magicsword-io/LOLDrivers/pull/525",
+                    "MetadataEvidence": {
+                        "DetectionScope": "context-only",
+                        "Provenance": "VirusTotal file report for this exact SHA-256.",
+                        "MatchingSampleSHA256": "b0dcdbdc62949c981c4fc04ccea64be008676d23506fc05637d9686151a4b77f",
+                        "AuthenticodeSHA256": "6b3196a346973837242d92f3a0ff7bdc2485075d51de0b53650e4ef7348c7a83",
+                        "FileVersion": "7.00.00",
+                        "Size": 41632,
+                        "AdditionalRawDigests": {
+                            "MD5": "2a13408a9972e9fd987f6cfc422d36d5",
+                            "SHA1": "257fe0a49fb96721a5ac8341e3bb656fd4322ac3"
+                        }
+                    },
+                    "DetectionScope": "context-only"
+                }
             }
         ],
         "Tags": [
