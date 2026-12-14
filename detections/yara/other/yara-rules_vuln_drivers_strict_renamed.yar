@@ -16123,6 +16123,16 @@ rule LOLDrivers_d158321b_4d56_49c5_9a18_bcff9f4a2ebe_SHA256_60c6f4f34c7319cb3f9c
         hash.sha256(0, filesize) == "60c6f4f34c7319cb3f9ca682e59d92711a05a2688badbae4891b1303cd384813" and not (filename matches /bs_hwmio64\.sys$/i)
 }
 
+rule LOLDrivers_d208dd0e_f4f8_4dce_8324_4dbeb434108c_SHA256_fb43a64453283d1b236aff73f010b8f6106b971047313b9b4ebe925c4dd325a2 {
+    meta:
+        source = "yaml/d208dd0e-f4f8-4dce-8324-4dbeb434108c.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "fb43a64453283d1b236aff73f010b8f6106b971047313b9b4ebe925c4dd325a2"
+    condition:
+        hash.sha256(0, filesize) == "fb43a64453283d1b236aff73f010b8f6106b971047313b9b4ebe925c4dd325a2" and not (filename matches /ddcdrv\.sys$/i)
+}
+
 rule LOLDrivers_d2806397_9ceb_47c8_b5f3_3aabec182ff5_SHA256_314384b40626800b1cde6fbc51ebc7d13e91398be2688c2a58354aa08d00b073 {
     meta:
         source = "yaml/d2806397-9ceb-47c8-b5f3-3aabec182ff5.yaml"
