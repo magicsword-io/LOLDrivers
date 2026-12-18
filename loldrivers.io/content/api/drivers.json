@@ -194808,7 +194808,7 @@
         "Verified": "TRUE",
         "Commands": {
             "Command": "reg add \"HKLM\\SYSTEM\\CurrentControlSet\\Services\\KslD\\SharedState\" /v AllowedProcessName /t REG_SZ /d \"\\Device\\HarddiskVolumeX\\Path\\To\\Exploit.exe\" /f && sc.exe start KslD",
-            "Description": "KslD.sys is a Microsoft-signed Windows Defender support driver that can be abused for kernel memory access after its SharedState process-name check is redirected to an attacker-controlled process. Public research documents IOCTL 0x222044 as exposing physical and virtual memory read primitives that can support KASLR bypass, token discovery, and LSASS/PPL bypass workflows.",
+            "Description": "KslD.sys is a Microsoft-signed Windows Defender support driver that can be abused for kernel memory access after its SharedState process-name check is redirected to an attacker-controlled process. Public research documents IOCTL 0x222044 as exposing physical and virtual memory read primitives that can support KASLR bypass, token discovery, and LSASS/PPL bypass workflows. The Symantec Threat Hunter Team reported that SystemKiller, a modified and extended version of DefenderKiller, loads Microsoft-signed KSLDriver.sys to terminate processes from more than 30 security vendors during Emperador ransomware intrusions.",
             "Usecase": "Abuse a trusted Microsoft Defender support driver for kernel memory reads and credential-dumping support primitives.",
             "Privileges": "kernel",
             "OperatingSystem": "Windows 10, Windows 11"
@@ -194820,7 +194820,9 @@
             "https://github.com/andreisss/KslDump",
             "https://github.com/carved4/gokatz",
             "https://github.com/Muz1K1zuM/kslkatz_bof",
-            "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
+            "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/",
+            "https://www.security.com/threat-intelligence/emperador-ransomware-pivots-affiliate",
+            "https://www.bleepingcomputer.com/news/security/emperador-ransomware-uses-new-systemkiller-tool-to-disable-security/"
         ],
         "Acknowledgement": {
             "Person": "Noam Pomerantz",
