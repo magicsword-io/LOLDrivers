@@ -1,7 +1,7 @@
 Id: 12ccb16e-f304-4752-817d-be79a41236b5
 Tags:
 - PSINKNC.sys
-Author: abyy
+Author: aby860
 Created: '2026-12-20'
 MitreID: T1068
 CVE:
@@ -19,8 +19,8 @@ Resources:
 - https://www.watchguard.com/support/release-notes/Cloud/Content/en-US/Endpoint-Security/WatchGuard-EDR-resolved_issues.html
 - https://repository.pandasecurity.com/Panda/FREEAV/193309/FREEAV.exe
 Acknowledgement:
-  Person: abyy
-  Handle: '@abyy'
+  Person: aby860 (Aikido Security)
+  Handle: '@aby860'
 Detection: []
 KnownVulnerableSamples:
 - Filename: PSINKNC.sys
