@@ -1,0 +1,304 @@
+Id: 25e3f73e-2dc4-428b-b489-c076bbdec13b
+Tags:
+- lvalarmk.sys
+Author: aby860
+Created: '2026-12-21'
+MitreID: T1068
+CVE:
+- CVE-2026-112711
+Category: vulnerable driver
+Verified: 'TRUE'
+Commands:
+  Command: 'palModuleMgr.exe -i -f -tkernelDriver -sdemand -owinnt:packageType=legacy lvalarmk.sys'
+  Description: A standard user can pass a kernel pointer through the NI-PAL dispatcher
+    and make lvalarmk.sys write 0x196 to that address.
+  Usecase: Enable SeDebugPrivilege in a standard-user token and execute commands as
+    SYSTEM.
+  Privileges: User after the driver is installed; Administrator is required to install
+    it.
+  OperatingSystem: Windows Server 2022 x64
+Resources:
+- https://www.ni.com/en/support/security/available-critical-and-security-updates-for-ni-software/2026/local-privilege-escalation-in-ni-daqmx-driver.html
+- https://download.ni.com/support/nipkg/products/ni-d/ni-daqmx/26.8/released/Packages/ni-daqmx-runtime-nimxefi_26.8.0.49604-0+f452_windows_x64.nipkg
+- https://download.ni.com/support/nipkg/products/ni-d/ni-daqmx/26.8/released/Packages/ni-daqmx-runtime-nimxefi_26.8.1.49158-0+f6_windows_x64.nipkg
+Acknowledgement:
+  Person: aby860 (Aikido Security), Taewoo Kim
+  Handle: '@aby860, @caterpii'
+Detection: []
+KnownVulnerableSamples:
+- Filename: lvalarmk.sys
+  MD5: fbd0d24e31718c7cfb48a56e1832c132
+  SHA1: 19f95373971d2aa9dbc64448b979b76686fd914e
+  SHA256: ef926b0bf1c608d3830b1910191939ce3fc9ecc0c7e3e3f4ffa19808d2f29577
+  DetectionScope: active
+  Imphash: f90bc2fbdce6662e7a3c19260e03fd0c
+  Authentihash:
+    MD5: d0b80d8a5b3a540742983f6f6f741fa0
+    SHA1: 5af8e090660fceaf255386237b9429e2b0daf1bc
+    SHA256: 0a3466cba6ccbb091b2d8d641849dc7eed6ec909bb8a56189c45f47eea11280c
+  RichPEHeaderHash:
+    MD5: 20a13dd2f9c90c06132dee385ab090ab
+    SHA1: b378647446d171668b7e9a33035a57ea0486f520
+    SHA256: 83042e172d0c3d2bf589e6a2344014dd1e6245d7f767b0aea4b83ed010475713
+  Sections:
+    .text:
+      Entropy: 5.881546329140491
+      Virtual Size: '0x2667'
+    .rdata:
+      Entropy: 4.234819616828118
+      Virtual Size: '0x78c'
+    .data:
+      Entropy: 0.2524952653472159
+      Virtual Size: '0x3f0'
+    .pdata:
+      Entropy: 3.992662584479997
+      Virtual Size: '0x2dc'
+    INIT:
+      Entropy: 5.117386905704686
+      Virtual Size: '0x5fe'
+    .rsrc:
+      Entropy: 3.4310232887798597
+      Virtual Size: '0x490'
+    .reloc:
+      Entropy: 4.31561113675454
+      Virtual Size: '0x98'
+  MagicHeader: 50 45 0 0
+  CreationTimestamp: '2026-07-03 12:19:04'
+  Description: LabVIEW Timed Loop Scheduler's Kernel/User Mode Pipe
+  Company: National Instruments Corporation
+  InternalName: LVALARM 26.3.0f545
+  OriginalFilename: lvalarmk.sys
+  FileVersion: 26.3.0f545
+  Product: LVALARM
+  ProductVersion: 26.3.0f545
+  Copyright: "Copyright \xA9 2000-2026 National Instruments Corporation. All Rights\
+    \ Reserved."
+  MachineType: AMD64
+  Imports:
+  - ntoskrnl.exe
+  - nipalk.sys
+  - HAL.dll
+  ExportedFunctions: ''
+  ImportedFunctions:
+  - IoDeleteDevice
+  - IoCreateDevice
+  - IofCompleteRequest
+  - RtlAppendUnicodeToString
+  - RtlInitUnicodeString
+  - _purecall
+  - RtlCopyUnicodeString
+  - ?_memNewUsingCRT@@YAPEAX_KW4tMemAllocationFlags@@PEAJ@Z
+  - ?_memDelete@@YAXPEAX@Z
+  - ?syncClose@@YAXPEAViSync@@PEAJ@Z
+  - ??1iDispatcher@iLib@@UEAA@XZ
+  - ?palCompareVersion@@YAJVtSSVersion@@0@Z
+  - ?unexportDispatcher@iLib@@SAXPEAViDispatcher@1@PEAJ@Z
+  - ?exportDispatcher@iLib@@SAXPEAViDispatcher@1@PEAJ@Z
+  - ?free@tMemBlockReferenceBase@@QEAAXPEAJ@Z
+  - ?syncOpen@@YAPEAViSync@@AEBVtParam@1@PEAJ@Z
+  - ?libRegisterModuleWithNIPAL@@YAXPEAU_tLibModuleInfo@@PEAJ@Z
+  - ?getPhysicalAddress@tMemBlockReferenceBase@@QEBA_K_KPEAJ@Z
+  - ?getPageLockedPointer@tMemBlockReferenceBase@@QEBAPEAXPEAJ@Z
+  - ?allocate@tMemBlockReferenceBase@@QEAAX_KPEAJW4tMemAllocationFlags@@K@Z
+  - ?processGetID@@YA_KPEAJ@Z
+  - ?unmapMemoryFromUserMode@tMemBlockReferenceBase@@QEAAXAEAPEAXPEAJ@Z
+  - pkgIsNipalkInitialized
+  - ?libUnregisterModuleWithNIPAL@@YAXPEAU_tLibModuleInfo@@PEAJ@Z
+  - pkgModulePackageEventLog
+  - ssprintf
+  - ??0iDispatcher@iLib@@QEAA@PEBDPEAJ@Z
+  - ?mapMemoryToUserMode@tMemBlockReferenceBase@@QEAAPEAX_K0PEAJ@Z
+  - KeQueryPerformanceCounter
+  Signatures:
+  - CertificatesInfo: ''
+    SignerInfo: ''
+    Certificates:
+    - Subject: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+        Inc.,C=US
+      Issuer: CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US
+      DER: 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
+      Thumbprint:
+        SHA1: 7b0f360b775f76c94a12ca48445aa2d2a875701c
+        SHA256: 46011ede1c147eb2bc731a539b7c047b7ee93e48b9d3c3ba710ce132bbdfac6b
+      ValidFrom: '2021-04-29 00:00:00'
+      ValidTo: '2036-04-28 23:59:59'
+      Signature: 3a23443d8d0876ee8fbc3a99d356e0021aa5f84834f32cb6e67466f79472b100caaf6c302713129e90449f4bfd9ea37c26d537bc3a5d486d95d53f49f427bb16814550fd9cbdb685e0767e3771cb22f75aaa90cff5936ae3eb20d1d55079889a8a8ac1b6bda148187edcd8801a111918cd61998156f6c9e376e7c4e41b5f43f83e94ff76393d9ed499cf4add28eb5f26a1955848d51afed7273ffd90d17686dd1cb0605cf30da8eee089a1bd39e1384eda6ebb369dfbe521535ac3cae96af1a23edb43b833c84f38149299f5ddce546dd95d02141f40337c03e295b2c221757352cb46d8c4341ca2a54b8dcd6f76372c853f1ace26e918be9007b0437f9588208270f0cccaeffd29355c1f893855f7378a8b09a1cb0be9311aff2e195c3971e1be9ca70a06d62667b792e64e5fde7aac49cf2ea47492addb3ca49c861fe3c1561b2b23ff8fb5ea887b706be6a0bafd3a3f45a6c4e81691528b41c048844b964dab4440e38df01528ceedf11856072a2f10c40c08643c338fae288c3ccb8f880b0dbf3bf4ce1e7b8eefb5ebcbb7f07713e6e7283fac12aea52f226c41f9825c1566cc6c0ecac586c3f626330c074ba0d307026a6a4030484b34a85120bbad1b8508e2590d6dca05502bea4a1c9ea5fda0a71f0674e7f2d65290fdaf854821f9573bb49c03ed8645f4b4616ebf68e2266086eac8afa9fe941de7631b3a8656784e
+      SignatureAlgorithmOID: 1.2.840.113549.1.1.12
+      IsCertificateAuthority: true
+      SerialNumber: 08ad40b260d29c4c9f5ecda9bd93aed9
+      Version: 3
+      CertificateType: CA
+      IsCodeSigning: true
+      IsCA: true
+      TBS:
+        MD5: 5d8003a64dfa5a4d88365da1566038cb
+        SHA1: 79465b56bc7ad55a37bdf633943da8bfc84db228
+        SHA256: 84bdc82e2f2a7f7aaa782667dac556ffcb2b33240c1f9c0a00a3264526a98332
+        SHA384: 65b1d4076a89ae273f57e6eeedecb3eae129b4168f76fa7671914cdf461d542255c59d9b85b916ae0ca6fc0fcf7a8e64
+    - Subject: CN=National Instruments Corporation,OU=National Instruments Corporation,O=National
+        Instruments Corporation,L=Austin,ST=Texas,C=US,2.5.4.5=2398688,2.5.4.15=Private
+        Organization,1.3.6.1.4.1.311.60.2.1.2=Delaware,1.3.6.1.4.1.311.60.2.1.3=US
+      Issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+        Inc.,C=US
+      DER: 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
+      Thumbprint:
+        SHA1: d8906a8d21a9ebc202c0a33de2ad29f1b2b9d886
+        SHA256: 6f44455c276fc9bd8aae631332733ec4a5b39b72b98de25ff92076c08004744f
+      ValidFrom: '2024-08-05 00:00:00'
+      ValidTo: '2027-07-28 23:59:59'
+      Signature: 27c944f0c0cc562ef73df0da2e6b4942d61ae1ea1f3676b69f6acd645f8351a6d600eee8446cae0cdca7bc8d96ccff0315072bf1db36227cdcdc082b5e0a7097954cc6f1743d01c4aa5ef0256d14d4d51882492d969913c56da1e16fc00d67842a061ebeff9e4464b271df004efde29f8ecfbd6072e3b3987ddb6275bdb63ce5844a04bbccd4f020fb9136c77d54b79bf48d7f61d70c47a1e745434624f44b7630483466095aa57fb25dd313c6b9a751006b8dec7689d94a8e18aadfc0b5c17a573e81f46b9093b476b3cd6733e055ae29aaa50eca020c6d9407c558b0a256842917ded47653ec9ddb1330267e306ef8703b4107e3a374a7b25629bbc1f84ba02c46da1feb4ade5d0c26a8930afe96700585c4a41bdfe814f6a20819495b8f4abcf379654528b963667907f70100fc06ceb95573e755c1d6c96758065dd8cce1014ff3befb2b345e828cdd9eec707deec5caffde93cf983f21045730370067128a582f909b761ebb4ea63bbc3a68983d79bf227c8f9194a086c162e2dc870f9b397d2eb5d7ea865de0e9fc13e64860b6da469ab1cf74859334f8c3274383c4ce8c7f426c70e52e14508461d59da8d6ba5e30b68c2cc3e650ee51faa10f935d0e06ab3156e2c3814a6da248b9a1ea6f2ee260b91fa764b9f341dd2a5d0a3220bf58610df0bbd21d795ba44cd9ec0123b03738f653b829f9c177969f6703cd8230
+      SignatureAlgorithmOID: 1.2.840.113549.1.1.11
+      IsCertificateAuthority: false
+      SerialNumber: 073c39b2553ffd10dae6fb443fdc2eb8
+      Version: 3
+      CertificateType: Leaf (Code Signing)
+      IsCodeSigning: true
+      IsCA: false
+      TBS:
+        MD5: 9b65c5dc62a7a38f6b713de1a16f90b4
+        SHA1: 00058dc09b999e1272443e09e54d739cc74000f2
+        SHA256: edd0e077c4b9199515e4e691b87abf17b20c180f72ff02cdf4fe1800b861dedd
+        SHA384: 27902aca30ff7f7394efa95f6f8469afb65bf02c89965bae70d9d7470584374e00890e3c27a8487996a6f488a40029b1
+    Signer:
+    - SerialNumber: 073c39b2553ffd10dae6fb443fdc2eb8
+      Issuer: C=US, O=DigiCert\, Inc., CN=DigiCert Trusted G4 Code Signing RSA4096
+        SHA384 2021 CA1
+      Version: 1
+- Filename: lvalarmk.sys
+  MD5: f83fadd07997a5522dc8a95890348341
+  SHA1: 673d90a084bcfb980782cd95130827afd86e1072
+  SHA256: 284bb5b4e9e5d69ee775f067c66e94c87255c2f5f301bd97a88e91d011884f8b
+  DetectionScope: active
+  Imphash: f90bc2fbdce6662e7a3c19260e03fd0c
+  Authentihash:
+    MD5: d0b80d8a5b3a540742983f6f6f741fa0
+    SHA1: 5af8e090660fceaf255386237b9429e2b0daf1bc
+    SHA256: 0a3466cba6ccbb091b2d8d641849dc7eed6ec909bb8a56189c45f47eea11280c
+  RichPEHeaderHash:
+    MD5: 20a13dd2f9c90c06132dee385ab090ab
+    SHA1: b378647446d171668b7e9a33035a57ea0486f520
+    SHA256: 83042e172d0c3d2bf589e6a2344014dd1e6245d7f767b0aea4b83ed010475713
+  Sections:
+    .text:
+      Entropy: 5.881546329140491
+      Virtual Size: '0x2667'
+    .rdata:
+      Entropy: 4.234819616828118
+      Virtual Size: '0x78c'
+    .data:
+      Entropy: 0.2524952653472159
+      Virtual Size: '0x3f0'
+    .pdata:
+      Entropy: 3.992662584479997
+      Virtual Size: '0x2dc'
+    INIT:
+      Entropy: 5.117386905704686
+      Virtual Size: '0x5fe'
+    .rsrc:
+      Entropy: 3.4310232887798597
+      Virtual Size: '0x490'
+    .reloc:
+      Entropy: 4.31561113675454
+      Virtual Size: '0x98'
+  MagicHeader: 50 45 0 0
+  CreationTimestamp: '2026-07-03 12:19:04'
+  Description: LabVIEW Timed Loop Scheduler's Kernel/User Mode Pipe
+  Company: National Instruments Corporation
+  InternalName: LVALARM 26.3.0f545
+  OriginalFilename: lvalarmk.sys
+  FileVersion: 26.3.0f545
+  Product: LVALARM
+  ProductVersion: 26.3.0f545
+  Copyright: "Copyright \xA9 2000-2026 National Instruments Corporation. All Rights\
+    \ Reserved."
+  MachineType: AMD64
+  Imports:
+  - ntoskrnl.exe
+  - nipalk.sys
+  - HAL.dll
+  ExportedFunctions: ''
+  ImportedFunctions:
+  - IoDeleteDevice
+  - IoCreateDevice
+  - IofCompleteRequest
+  - RtlAppendUnicodeToString
+  - RtlInitUnicodeString
+  - _purecall
+  - RtlCopyUnicodeString
+  - ?_memNewUsingCRT@@YAPEAX_KW4tMemAllocationFlags@@PEAJ@Z
+  - ?_memDelete@@YAXPEAX@Z
+  - ?syncClose@@YAXPEAViSync@@PEAJ@Z
+  - ??1iDispatcher@iLib@@UEAA@XZ
+  - ?palCompareVersion@@YAJVtSSVersion@@0@Z
+  - ?unexportDispatcher@iLib@@SAXPEAViDispatcher@1@PEAJ@Z
+  - ?exportDispatcher@iLib@@SAXPEAViDispatcher@1@PEAJ@Z
+  - ?free@tMemBlockReferenceBase@@QEAAXPEAJ@Z
+  - ?syncOpen@@YAPEAViSync@@AEBVtParam@1@PEAJ@Z
+  - ?libRegisterModuleWithNIPAL@@YAXPEAU_tLibModuleInfo@@PEAJ@Z
+  - ?getPhysicalAddress@tMemBlockReferenceBase@@QEBA_K_KPEAJ@Z
+  - ?getPageLockedPointer@tMemBlockReferenceBase@@QEBAPEAXPEAJ@Z
+  - ?allocate@tMemBlockReferenceBase@@QEAAX_KPEAJW4tMemAllocationFlags@@K@Z
+  - ?processGetID@@YA_KPEAJ@Z
+  - ?unmapMemoryFromUserMode@tMemBlockReferenceBase@@QEAAXAEAPEAXPEAJ@Z
+  - pkgIsNipalkInitialized
+  - ?libUnregisterModuleWithNIPAL@@YAXPEAU_tLibModuleInfo@@PEAJ@Z
+  - pkgModulePackageEventLog
+  - ssprintf
+  - ??0iDispatcher@iLib@@QEAA@PEBDPEAJ@Z
+  - ?mapMemoryToUserMode@tMemBlockReferenceBase@@QEAAPEAX_K0PEAJ@Z
+  - KeQueryPerformanceCounter
+  Signatures:
+  - CertificatesInfo: ''
+    SignerInfo: ''
+    Certificates:
+    - Subject: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+        Inc.,C=US
+      Issuer: CN=DigiCert Trusted Root G4,OU=www.digicert.com,O=DigiCert Inc,C=US
+      DER: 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
+      Thumbprint:
+        SHA1: 7b0f360b775f76c94a12ca48445aa2d2a875701c
+        SHA256: 46011ede1c147eb2bc731a539b7c047b7ee93e48b9d3c3ba710ce132bbdfac6b
+      ValidFrom: '2021-04-29 00:00:00'
+      ValidTo: '2036-04-28 23:59:59'
+      Signature: 3a23443d8d0876ee8fbc3a99d356e0021aa5f84834f32cb6e67466f79472b100caaf6c302713129e90449f4bfd9ea37c26d537bc3a5d486d95d53f49f427bb16814550fd9cbdb685e0767e3771cb22f75aaa90cff5936ae3eb20d1d55079889a8a8ac1b6bda148187edcd8801a111918cd61998156f6c9e376e7c4e41b5f43f83e94ff76393d9ed499cf4add28eb5f26a1955848d51afed7273ffd90d17686dd1cb0605cf30da8eee089a1bd39e1384eda6ebb369dfbe521535ac3cae96af1a23edb43b833c84f38149299f5ddce546dd95d02141f40337c03e295b2c221757352cb46d8c4341ca2a54b8dcd6f76372c853f1ace26e918be9007b0437f9588208270f0cccaeffd29355c1f893855f7378a8b09a1cb0be9311aff2e195c3971e1be9ca70a06d62667b792e64e5fde7aac49cf2ea47492addb3ca49c861fe3c1561b2b23ff8fb5ea887b706be6a0bafd3a3f45a6c4e81691528b41c048844b964dab4440e38df01528ceedf11856072a2f10c40c08643c338fae288c3ccb8f880b0dbf3bf4ce1e7b8eefb5ebcbb7f07713e6e7283fac12aea52f226c41f9825c1566cc6c0ecac586c3f626330c074ba0d307026a6a4030484b34a85120bbad1b8508e2590d6dca05502bea4a1c9ea5fda0a71f0674e7f2d65290fdaf854821f9573bb49c03ed8645f4b4616ebf68e2266086eac8afa9fe941de7631b3a8656784e
+      SignatureAlgorithmOID: 1.2.840.113549.1.1.12
+      IsCertificateAuthority: true
+      SerialNumber: 08ad40b260d29c4c9f5ecda9bd93aed9
+      Version: 3
+      CertificateType: CA
+      IsCodeSigning: true
+      IsCA: true
+      TBS:
+        MD5: 5d8003a64dfa5a4d88365da1566038cb
+        SHA1: 79465b56bc7ad55a37bdf633943da8bfc84db228
+        SHA256: 84bdc82e2f2a7f7aaa782667dac556ffcb2b33240c1f9c0a00a3264526a98332
+        SHA384: 65b1d4076a89ae273f57e6eeedecb3eae129b4168f76fa7671914cdf461d542255c59d9b85b916ae0ca6fc0fcf7a8e64
+    - Subject: CN=National Instruments Corporation,OU=National Instruments Corporation,O=National
+        Instruments Corporation,L=Austin,ST=Texas,C=US,2.5.4.5=2398688,2.5.4.15=Private
+        Organization,1.3.6.1.4.1.311.60.2.1.2=Delaware,1.3.6.1.4.1.311.60.2.1.3=US
+      Issuer: CN=DigiCert Trusted G4 Code Signing RSA4096 SHA384 2021 CA1,O=DigiCert\,
+        Inc.,C=US
+      DER: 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
+      Thumbprint:
+        SHA1: d8906a8d21a9ebc202c0a33de2ad29f1b2b9d886
+        SHA256: 6f44455c276fc9bd8aae631332733ec4a5b39b72b98de25ff92076c08004744f
+      ValidFrom: '2024-08-05 00:00:00'
+      ValidTo: '2027-07-28 23:59:59'
+      Signature: 27c944f0c0cc562ef73df0da2e6b4942d61ae1ea1f3676b69f6acd645f8351a6d600eee8446cae0cdca7bc8d96ccff0315072bf1db36227cdcdc082b5e0a7097954cc6f1743d01c4aa5ef0256d14d4d51882492d969913c56da1e16fc00d67842a061ebeff9e4464b271df004efde29f8ecfbd6072e3b3987ddb6275bdb63ce5844a04bbccd4f020fb9136c77d54b79bf48d7f61d70c47a1e745434624f44b7630483466095aa57fb25dd313c6b9a751006b8dec7689d94a8e18aadfc0b5c17a573e81f46b9093b476b3cd6733e055ae29aaa50eca020c6d9407c558b0a256842917ded47653ec9ddb1330267e306ef8703b4107e3a374a7b25629bbc1f84ba02c46da1feb4ade5d0c26a8930afe96700585c4a41bdfe814f6a20819495b8f4abcf379654528b963667907f70100fc06ceb95573e755c1d6c96758065dd8cce1014ff3befb2b345e828cdd9eec707deec5caffde93cf983f21045730370067128a582f909b761ebb4ea63bbc3a68983d79bf227c8f9194a086c162e2dc870f9b397d2eb5d7ea865de0e9fc13e64860b6da469ab1cf74859334f8c3274383c4ce8c7f426c70e52e14508461d59da8d6ba5e30b68c2cc3e650ee51faa10f935d0e06ab3156e2c3814a6da248b9a1ea6f2ee260b91fa764b9f341dd2a5d0a3220bf58610df0bbd21d795ba44cd9ec0123b03738f653b829f9c177969f6703cd8230
+      SignatureAlgorithmOID: 1.2.840.113549.1.1.11
+      IsCertificateAuthority: false
+      SerialNumber: 073c39b2553ffd10dae6fb443fdc2eb8
+      Version: 3
+      CertificateType: Leaf (Code Signing)
+      IsCodeSigning: true
+      IsCA: false
+      TBS:
+        MD5: 9b65c5dc62a7a38f6b713de1a16f90b4
+        SHA1: 00058dc09b999e1272443e09e54d739cc74000f2
+        SHA256: edd0e077c4b9199515e4e691b87abf17b20c180f72ff02cdf4fe1800b861dedd
+        SHA384: 27902aca30ff7f7394efa95f6f8469afb65bf02c89965bae70d9d7470584374e00890e3c27a8487996a6f488a40029b1
+    Signer:
+    - SerialNumber: 073c39b2553ffd10dae6fb443fdc2eb8
+      Issuer: C=US, O=DigiCert\, Inc., CN=DigiCert Trusted G4 Code Signing RSA4096
+        SHA384 2021 CA1
+      Version: 1
