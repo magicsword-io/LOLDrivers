@@ -1,0 +1,39 @@
+Id: 12ccb16e-f304-4752-817d-be79a41236b5
+Tags:
+- PSINKNC.sys
+Author: abyy
+Created: '2026-12-20'
+MitreID: T1068
+CVE:
+- CVE-2026-137823
+Category: vulnerable driver
+Verified: 'TRUE'
+Commands:
+  Command: sc.exe create PSINKNC type= kernel start= demand binPath= C:\Windows\Temp\PSINKNC.sys && sc.exe start PSINKNC
+  Description: PSINKNC.sys 4.0.16.0 exposes FKNC operations 4 and 5 to low-privileged users and accepts a negative 64-bit offset. The resulting out-of-bounds pool read and write can be chained to arbitrary kernel access and SYSTEM token theft.
+  Usecase: Elevate a local standard user to SYSTEM.
+  Privileges: User after the driver is loaded; Administrator is required to install it.
+  OperatingSystem: Windows 11 ARM64
+Resources:
+- https://psirt.watchguard.com/CVE-2026-137823
+- https://www.watchguard.com/support/release-notes/Cloud/Content/en-US/Endpoint-Security/WatchGuard-EDR-resolved_issues.html
+- https://repository.pandasecurity.com/Panda/FREEAV/193309/FREEAV.exe
+Acknowledgement:
+  Person: abyy
+  Handle: '@abyy'
+Detection: []
+KnownVulnerableSamples:
+- Filename: PSINKNC.sys
+  MD5: ad1c20cc4929e3fd189fe27c60523f0d
+  SHA1: 7bc5953b0427660bb128e56aee9c2551e9a3acba
+  SHA256: 45bbf5d76f5dce76ae2b79f8bd498beeb88dc2bc22a2d9d2a9658ca1b7301010
+  DetectionScope: active
+  Signature:
+  - WatchGuard Technologies, Inc.
+  Publisher: WatchGuard Technologies, Inc.
+  Company: WatchGuard Technologies, Inc.
+  Description: PSINKNC Driver
+  ProductVersion: 4.0.16.0
+  FileVersion: 4.0.16.0
+  MachineType: ARM64
+  OriginalFilename: PSINKNC.sys
