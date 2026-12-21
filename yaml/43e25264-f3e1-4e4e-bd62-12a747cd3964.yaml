@@ -1,0 +1,51 @@
+Id: 43e25264-f3e1-4e4e-bd62-12a747cd3964
+Tags:
+- EuDskAcs.sys
+Author: aby860
+Created: '2026-12-21'
+MitreID: T1068
+CVE:
+- CVE-2025-50892
+Category: vulnerable driver
+Verified: 'TRUE'
+Commands:
+  Command: sc.exe create EUDSKACS type= kernel start= demand binPath= C:\Windows\Temp\EuDskAcs.sys && sc.exe start EUDSKACS
+  Description: Standard users can open \\.\EUDSKACS\0 and perform raw disk reads and writes.
+  Usecase: Elevate a local standard user to SYSTEM by replacing a protected service DLL on disk.
+  Privileges: User after the driver is installed; Administrator is required to install it.
+  OperatingSystem: Windows 11 ARM64
+Resources:
+- https://www.cve.org/CVERecord?id=CVE-2025-50892
+- https://gist.github.com/christopher-ellis-workday/756c998f9f59dd2c437d83e60c7ed220
+- https://www.easeus.com/backup-software/version-update-history.html
+Acknowledgement:
+  Person: aby860 (Aikido Security), Christopher Ellis (Workday)
+  Handle: '@aby860, @christopher-ellis-workday'
+Detection: []
+KnownVulnerableSamples:
+- Filename: EuDskAcs.sys
+  MD5: 444d5de960993acba5c5b49630cce49c
+  SHA1: 04517128e47cd1b51f58dad111b86627643c5c06
+  SHA256: d35e34be70c479605b074924405aad65d062f5b2b9a69f582904c7fa4c6cbe73
+  DetectionScope: active
+  Signature:
+  - Microsoft Windows Hardware Compatibility Publisher
+  - CHENGDU YIWO Tech Development Co., Ltd.
+  Company: CHENGDU YIWO Tech Development Co., Ltd
+  Description: Disk Access Driver
+  Product: EaseUS Todo Backup
+  ProductVersion: 5.8.0.0
+  FileVersion: 5.8.0.0
+  MachineType: ARM64
+  OriginalFilename: EuDskAcs.sys
+  InternalName: EuDskAcs.sys
+  Copyright: Copyright (C) 2005-2011 CHENGDU YIWO Tech Development Co., Ltd. All rights reserved.
+  CreationTimestamp: '2024-12-10 07:11:16'
+  Imphash: 3a44611783b291438a29bbfd6cd7eb34
+  Authentihash:
+    MD5: 127f87dc5041afd10472ddcd165546a8
+    SHA1: 3f5d4565fe4b717271d6c592e4def08b28469adc
+    SHA256: 83b42fa1a6dcecd709d460dbc88b2244571651b9d9e0a3920af234b9fd0e2d8f
+  Imports:
+  - ntoskrnl.exe
+  ExportedFunctions: ''
