@@ -13,8 +13,11 @@ logsource:
 detection:
   selection:
     Hashes|contains:
+    - MD5=89bde4e492025ec6da0188e71ecf1efa
     - MD5=e2b86d1430fbb4cdc6d88ad929713d7a
+    - SHA1=80f1da291b71048ed5278b47c860f3cb5bd4718c
     - SHA1=f7a69dbb449ca5b965a4ca79f0714b1f4727c527
+    - SHA256=4467ad5f9992ae8fb67923edbd20b37f13f8b0909c2804e78a0b3b8a8921b6bf
     - SHA256=6f131b58dfe47cb7fc721f1023e55242a6f2043fa337467338844fdf338f010f
   condition: selection
 falsepositives:
