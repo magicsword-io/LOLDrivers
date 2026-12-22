@@ -4133,6 +4133,26 @@ rule LOLDrivers_257d425f_f660_466c_8bee_c24cccf06daa_SHA256_e4658d93544f69f5cb9a
         hash.sha256(0, filesize) == "e4658d93544f69f5cb9aa6d9fec420fecc8750cb57e1e9798da38c139d44f2eb" and not (filename matches /asmio64\.sys$/i)
 }
 
+rule LOLDrivers_25e3f73e_2dc4_428b_b489_c076bbdec13b_SHA256_ef926b0bf1c608d3830b1910191939ce3fc9ecc0c7e3e3f4ffa19808d2f29577 {
+    meta:
+        source = "yaml/25e3f73e-2dc4-428b-b489-c076bbdec13b.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "ef926b0bf1c608d3830b1910191939ce3fc9ecc0c7e3e3f4ffa19808d2f29577"
+    condition:
+        hash.sha256(0, filesize) == "ef926b0bf1c608d3830b1910191939ce3fc9ecc0c7e3e3f4ffa19808d2f29577" and not (filename matches /lvalarmk\.sys$/i)
+}
+
+rule LOLDrivers_25e3f73e_2dc4_428b_b489_c076bbdec13b_SHA256_284bb5b4e9e5d69ee775f067c66e94c87255c2f5f301bd97a88e91d011884f8b {
+    meta:
+        source = "yaml/25e3f73e-2dc4-428b-b489-c076bbdec13b.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "284bb5b4e9e5d69ee775f067c66e94c87255c2f5f301bd97a88e91d011884f8b"
+    condition:
+        hash.sha256(0, filesize) == "284bb5b4e9e5d69ee775f067c66e94c87255c2f5f301bd97a88e91d011884f8b" and not (filename matches /lvalarmk\.sys$/i)
+}
+
 rule LOLDrivers_2651f5c4_d9e1_4b06_92be_e9e7313f87c4_SHA256_0ee5067ce48883701824c5b1ad91695998916a3702cf8086962fbe58af74b2d6 {
     meta:
         source = "yaml/2651f5c4-d9e1-4b06-92be-e9e7313f87c4.yaml"
