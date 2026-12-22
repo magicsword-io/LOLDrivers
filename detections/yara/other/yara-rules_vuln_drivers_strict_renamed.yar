@@ -1193,6 +1193,16 @@ rule LOLDrivers_0f50f568_bd09_4d8a_a73d_d37bdd0a1cb6_SHA256_04fda396f42384d9295f
         hash.sha256(0, filesize) == "04fda396f42384d9295fe306336ee4a685a0c341debdc27ddf9169f0336b46a6" and not (filename matches /libwasys\.sys$/i)
 }
 
+rule LOLDrivers_0f50f568_bd09_4d8a_a73d_d37bdd0a1cb6_SHA256_1ac0dca5ce20a6f6007e409232a727559234f3faf3d9deadfdd64de7e3d73020 {
+    meta:
+        source = "yaml/0f50f568-bd09-4d8a-a73d-d37bdd0a1cb6.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "1ac0dca5ce20a6f6007e409232a727559234f3faf3d9deadfdd64de7e3d73020"
+    condition:
+        hash.sha256(0, filesize) == "1ac0dca5ce20a6f6007e409232a727559234f3faf3d9deadfdd64de7e3d73020" and not (filename matches /libwasys\.sys$/i)
+}
+
 rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_SHA256_58cb5439e34be4ede6d93c463cb0433c99a100a1c06fca777eda751fd72c07bf {
     meta:
         source = "yaml/0f59ce3b-20ac-41ba-8010-2abc74827eb8.yaml"
