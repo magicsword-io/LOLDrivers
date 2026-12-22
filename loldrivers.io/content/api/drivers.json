@@ -33903,11 +33903,13 @@
             "https://github.com/redteamfortress/KillerLand",
             "https://github.com/redteamfortress/KillerLand/blob/efb10e494ecabfc42fe1a41ecf2ba79964cb8a91/README.md",
             "https://github.com/redteamfortress/KillerLand/blob/efb10e494ecabfc42fe1a41ecf2ba79964cb8a91/1.%20Libwasys/libwasys_poc.c",
-            "https://github.com/redteamfortress/KillerLand/blob/efb10e494ecabfc42fe1a41ecf2ba79964cb8a91/1.%20Libwasys/libwasys.sys"
+            "https://github.com/redteamfortress/KillerLand/blob/efb10e494ecabfc42fe1a41ecf2ba79964cb8a91/1.%20Libwasys/libwasys.sys",
+            "https://www.opswat.com/blog/security-update-addressing-the-opswat-legacy-appremover-driver-and-cve-2026-36425",
+            "https://opswat-gears-cloud-clients.s3.us-west-2.amazonaws.com/windows_installer/arm64/7.6.2605.999/OPSWAT_GEARS_Client_3445-licensekeyhere-0.msi"
         ],
         "Acknowledgement": {
-            "Person": "Jehad Abudagga",
-            "Handle": "@j3h4ck"
+            "Person": "aby860 (Aikido Security); Jehad Abudagga",
+            "Handle": "@aby860, @j3h4ck"
         },
         "KnownVulnerableSamples": [
             {
@@ -34393,6 +34395,40 @@
                         }
                     ],
                     "DetectionScope": "context-only"
+                }
+            },
+            {
+                "MD5": "6b2c990f975c5e031eb938dd0a3ec636",
+                "SHA1": "88b10f454600b5457b39cdc6d0a84dd1bca3abfe",
+                "SHA256": "1ac0dca5ce20a6f6007e409232a727559234f3faf3d9deadfdd64de7e3d73020",
+                "Authentihash": {
+                    "MD5": "1c8acf255214c31af7c3dbee47c89508",
+                    "SHA1": "ac6d94bfa665529947509ab7b013cf874afd87cd",
+                    "SHA256": "503eaefcdf63df92d70e191f3fce802d922c34d3c4a62ab4b20e70a32c49090c"
+                },
+                "ResearchEvidence": {
+                    "Filename": "libwasys.sys",
+                    "DetectionScope": "context-only",
+                    "Signature": [
+                        "Microsoft Windows Hardware Compatibility Publisher",
+                        "OPSWAT, Inc."
+                    ],
+                    "Company": "OPSWAT, Inc.",
+                    "Description": "OESIS Framework V4 Helper Driver (Unknown)",
+                    "Product": "OESIS Framework V4 Kernel Driver",
+                    "ProductVersion": "10.3.5429.0",
+                    "FileVersion": "10.3.5429.0",
+                    "MachineType": "ARM64",
+                    "OriginalFilename": "libwasys.sys",
+                    "InternalName": "libwasys.sys",
+                    "Copyright": "© OPSWAT, Inc. All rights reserved.",
+                    "CreationTimestamp": "2025-12-29 08:04:33",
+                    "Imphash": "97fdb912292b5d7e7d0a80c01d3745e4",
+                    "Imports": [
+                        "ntoskrnl.exe",
+                        "HAL.dll"
+                    ],
+                    "ExportedFunctions": ""
                 }
             }
         ],
