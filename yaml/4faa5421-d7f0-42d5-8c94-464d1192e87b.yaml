@@ -1,0 +1,56 @@
+Id: 4faa5421-d7f0-42d5-8c94-464d1192e87b
+Tags:
+- SbieDrv.sys
+Author: aby860
+Created: '2026-12-22'
+MitreID: T1068
+CVE:
+- CVE-2025-46715
+- CVE-2025-46716
+Category: vulnerable driver
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: API_SET_SECURE_PARAM and API_GET_SECURE_PARAM allow a Sandboxie client to copy data between caller-controlled buffers and kernel addresses, providing arbitrary kernel read and write.
+  Usecase: Elevate a local standard user to SYSTEM by replacing its process token.
+  Privileges: User after the driver is installed; Administrator is required to install it.
+  OperatingSystem: Windows 11 ARM64
+Resources:
+- https://github.com/sandboxie-plus/Sandboxie/security/advisories/GHSA-67p9-6h73-ff7x
+- https://github.com/sandboxie-plus/Sandboxie/security/advisories/GHSA-3984-r877-q7xp
+- https://github.com/sandboxie-plus/Sandboxie/blob/master/SECURITY.md#security-issue-id-26-thanks-sgayou
+- https://github.com/sandboxie-plus/Sandboxie/releases/download/v1.15.11/Sandboxie-Plus-ARM64-v1.15.11.exe
+Acknowledgement:
+  Person: aby860 (Aikido Security), sgayou
+  Handle: '@aby860, @sgayou'
+Detection: []
+KnownVulnerableSamples:
+- Filename: SbieDrv.sys
+  MD5: 66f3857e846cb6971311a8bcff70b99e
+  SHA1: b34b8760c55549d37497b4bced0880d14c5423ef
+  SHA256: 1fdb8f89a1d62ea694a9ebed4fd75fd48785021cd4661d40c0411971c9b0b835
+  DetectionScope: active
+  Signature:
+  - Microsoft Windows Hardware Compatibility Publisher
+  Company: Sandboxie-Plus.com
+  Description: Sandboxie Kernel Mode Driver
+  Product: Sandboxie
+  ProductVersion: 5.70.11
+  FileVersion: 5.70.11
+  MachineType: ARM64
+  OriginalFilename: SbieDrv.sys
+  InternalName: SbieDrv
+  Copyright: Copyright © 2020-2025 by David Xanatos (xanasoft.com)
+  CreationTimestamp: '2025-04-15 15:16:08'
+  Imphash: b9f49efcbe31c41b452464dcf8438a5e
+  Authentihash:
+    MD5: c06bee06af47ada35048c7b1d5c5d8b7
+    SHA1: cb68fc12684d5d1b778fc79a19376eaa3c6ec1d0
+    SHA256: 61a36991cfbbe33fbe9f1bc75f16f6924c703e5668c5a3beec6bb5abcf90784e
+  Imports:
+  - ntoskrnl.exe
+  - HAL.dll
+  - FLTMGR.SYS
+  - ksecdd.sys
+  - fwpkclnt.sys
+  ExportedFunctions: ''
