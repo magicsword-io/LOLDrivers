@@ -137748,6 +137748,81 @@
         }
     },
     {
+        "Id": "300b2a74-4c3e-4e58-a64d-776120520f35",
+        "Author": "aby860",
+        "Created": "2026-12-22",
+        "MitreID": "T1068",
+        "CVE": [
+            "CVE-2026-23763"
+        ],
+        "Category": "vulnerable driver",
+        "Verified": "TRUE",
+        "Commands": {
+            "Command": "",
+            "Description": "The driver maps a 128-byte nonpaged allocation as a writable 4096-byte user page, exposing adjacent kernel allocations and enabling arbitrary kernel read and write.",
+            "Usecase": "Elevate a local standard user to SYSTEM by replacing its process token.",
+            "Privileges": "User after the driver is installed; Administrator is required to install it.",
+            "OperatingSystem": "Windows 11 ARM64"
+        },
+        "Resources": [
+            "https://github.com/emkaix/security-research/tree/main/CVE-2026-23763",
+            "https://www.cve.org/CVERecord?id=CVE-2026-23763",
+            "https://web.archive.org/web/20251119123419/https://download.vb-audio.com/Download_Mixer/VBAudioMatrix_Setup_v1022.zip"
+        ],
+        "Acknowledgement": {
+            "Person": "aby860 (Aikido Security), Klaus Hahnenkamp",
+            "Handle": "@aby860, @emkaix"
+        },
+        "KnownVulnerableSamples": [
+            {
+                "MD5": "a33f5c083dad81028a6926ab76961b82",
+                "SHA1": "8830d97f7a9b05eb93867edeebce4ffd898502be",
+                "SHA256": "fa3dc36f8f67552af7b265417599a0be631e6b1684a42aad88a11a3a7deb6f8e",
+                "Authentihash": {
+                    "MD5": "a00e314b944b82b9f956c84708b20dde",
+                    "SHA1": "ec608b40b2338bab007b6d463eaa903199e71f17",
+                    "SHA256": "d0493ce3074551725cfd1e4cfca62fdf1f66b295b41b10cdf82386276b355476"
+                },
+                "ResearchEvidence": {
+                    "Filename": "vbmatrixvaio64arm_win10.sys",
+                    "DetectionScope": "context-only",
+                    "Signature": [
+                        "BUREL VINCENT Entrepreneur individuel"
+                    ],
+                    "Company": "VB-Audio Software",
+                    "Description": "Virtual Audio Driver for Matrix",
+                    "Product": "VB-Audio Matrix VAIO",
+                    "ProductVersion": "3.4.1.3",
+                    "FileVersion": "3.4.1.3",
+                    "MachineType": "ARM64",
+                    "OriginalFilename": "vbmatrixvaio.sys",
+                    "InternalName": "vbmatrixvaio.sys",
+                    "Copyright": "Copyright (C)Vincent Burel.2010-2025",
+                    "CreationTimestamp": "2025-09-24 10:03:36",
+                    "Imphash": "20ba27ee14df515d39e692c37557418c",
+                    "Imports": [
+                        "portcls.sys",
+                        "ntoskrnl.exe",
+                        "HAL.dll",
+                        "WDFLDR.SYS"
+                    ],
+                    "ExportedFunctions": ""
+                }
+            }
+        ],
+        "Tags": [
+            "vbmatrixvaio64arm_win10.sys"
+        ],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "vbmatrixvaio64arm_win10.sys"
+            ],
+            "Detection": []
+        }
+    },
+    {
         "Id": "300cdb55-6e01-4365-83e5-5783be2f9262",
         "Verified": "TRUE",
         "Author": "Michael Haag",
