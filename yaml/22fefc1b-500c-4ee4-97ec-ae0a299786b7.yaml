@@ -1,0 +1,50 @@
+Id: 22fefc1b-500c-4ee4-97ec-ae0a299786b7
+Tags:
+- TcnPeripheral64.sys
+Author: aby860
+Created: '2026-12-21'
+MitreID: T1068
+CVE:
+- CVE-2026-58583
+Category: vulnerable driver
+Verified: 'TRUE'
+Commands:
+  Command: pnputil /add-driver C:\Windows\Temp\TcnPeripheral64.inf /install
+  Description: Standard users can open \\.\SPBTESTTOOL and use IOCTL 0x4002848 to map caller-selected physical memory with read/write access.
+  Usecase: Elevate a local standard user to SYSTEM by replacing its process token in physical memory.
+  Privileges: User after the driver is installed; Administrator is required to install it.
+  OperatingSystem: Windows 11 x64, Windows Server 2022 x64
+Resources:
+- https://support.lenovo.com/gb/en/product_security/ps500843
+- https://github.com/b3s3da/TcnPeripheral64_PoC
+- https://dl.driverpack.io/driverpacks/repack/Chipset/Sunia/10x64/1.0.7.5/Sunia-10x64-1.0.7.5-drp.zip
+Acknowledgement:
+  Person: aby860 (Aikido Security), Julian Horoszkiewicz (Atos Threat Research Center)
+  Handle: '@aby860, @b3s3da'
+Detection: []
+KnownVulnerableSamples:
+- Filename: TcnPeripheral64.sys
+  MD5: 15fb41a92447e2e7720e0ae8ad907826
+  SHA1: 93cee75e8a3f426312a08e04a6d07f0df8a93ab6
+  SHA256: d3acd5979542269418bc3ecd5b199ec387202b0abff74d2fb2bc8404997f121a
+  DetectionScope: active
+  Signature:
+  - 深圳市泓宇星科技有限公司
+  Company: Sunia Electronics Technology Limited
+  Description: Windows SPB Peripheral Driver
+  Product: SPB Peripheral Driver for Windows 11 or above
+  ProductVersion: 1.0.7.2
+  FileVersion: 1.0.7.2
+  MachineType: AMD64
+  OriginalFilename: TcnPeripheral64.sys
+  CreationTimestamp: '2024-03-21 02:26:32'
+  Imphash: a6595e9aa140d14c2f56e1dd86e5239c
+  Authentihash:
+    MD5: f05bc73d25914a2e4e21f5c7231b8c78
+    SHA1: 14b0a946ee820172cf8d23950365eb6923e772e7
+    SHA256: 10b73794476e533e10eded0136d109a87e49b14ac74bff32d37f448f0389ea86
+  Imports:
+  - ntoskrnl.exe
+  - HAL.dll
+  - WDFLDR.SYS
+  ExportedFunctions: ''
