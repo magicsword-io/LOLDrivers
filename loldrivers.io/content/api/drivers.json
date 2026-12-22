@@ -26755,6 +26755,81 @@
         }
     },
     {
+        "Id": "0bd0e3c2-5719-4e36-aed1-60cf262f190f",
+        "Author": "aby860",
+        "Created": "2026-12-20",
+        "MitreID": "T1068",
+        "CVE": [
+            "CVE-2026-90493"
+        ],
+        "Category": "vulnerable driver",
+        "Verified": "TRUE",
+        "Commands": {
+            "Command": "sc.exe create IDMWFP type= filesys start= demand binPath= C:\\Windows\\Temp\\idmwfp.sys && sc.exe start IDMWFP",
+            "Description": "Authenticated users can send registry subcommands 0x0C through 0x0F with IOCTL 0x12C028. The driver performs arbitrary HKLM and HKU operations without checking the caller's registry permissions.",
+            "Usecase": "Elevate a local standard user to SYSTEM through a protected service registry value.",
+            "Privileges": "User after the driver is installed; Administrator is required to install it.",
+            "OperatingSystem": "Windows Server 2022 x64"
+        },
+        "Resources": [
+            "https://github.com/advisories/GHSA-h6w4-32pj-q5p4",
+            "https://github.com/KnCRJVirX/IDM_LPE_PoC/blob/main/report_en.md",
+            "https://github.com/KnCRJVirX/IDM_LPE_PoC/tree/main/poc"
+        ],
+        "Acknowledgement": {
+            "Person": "aby860 (Aikido Security), KnCRJNET",
+            "Handle": "@aby860, @KnCRJVirX"
+        },
+        "KnownVulnerableSamples": [
+            {
+                "MD5": "7d55ad6b428320f191ed8529701ac2fa",
+                "SHA1": "515c36115e6eba2699afbf196ae929f56dc8fe4c",
+                "SHA256": "753a1386e7b37ee313db908183afe7238f1a2aec5e6c1e59e9c11d471b6aaa8d",
+                "Authentihash": {
+                    "MD5": "964b9f9808aa5f654ee5193e7e5fca4a",
+                    "SHA1": "de58e930476763941b93da425ab33efd50934b9f",
+                    "SHA256": "1a26d919db400c15cadd4cddfd20675e04da5316d6bd6d4f86ccc261b90b9419"
+                },
+                "ResearchEvidence": {
+                    "Filename": "idmwfp.sys",
+                    "DetectionScope": "context-only",
+                    "Signature": [
+                        "Microsoft Windows Hardware Compatibility Publisher"
+                    ],
+                    "Company": "Tonec Inc.",
+                    "Description": "Internet Download Manager WFP Driver",
+                    "Product": "Internet Download Manager",
+                    "ProductVersion": "6.41.23.1",
+                    "FileVersion": "6.41.23.87",
+                    "MachineType": "AMD64",
+                    "OriginalFilename": "idmwfp.sys",
+                    "InternalName": "idmwfp.sys",
+                    "Copyright": "Tonec FZE, Copyright © 1999 - 2023",
+                    "CreationTimestamp": "2023-11-19 09:24:45",
+                    "Imphash": "1319ef79e87919dc5f3835ec43b30569",
+                    "Imports": [
+                        "ntoskrnl.exe",
+                        "NDIS.SYS",
+                        "fwpkclnt.sys",
+                        "NETIO.SYS"
+                    ],
+                    "ExportedFunctions": ""
+                }
+            }
+        ],
+        "Tags": [
+            "idmwfp.sys"
+        ],
+        "IndicatorSemantics": "Exact file/Authenticode hashes only for blocking; Tags are hunting names. ResearchEvidence is context-only.",
+        "ResearchEvidence": {
+            "DetectionScope": "context-only",
+            "Tags": [
+                "idmwfp.sys"
+            ],
+            "Detection": []
+        }
+    },
+    {
         "Id": "0c0198a3-5c63-4a9b-abe9-88a810602329",
         "Verified": "TRUE",
         "Author": "Michael Haag",
