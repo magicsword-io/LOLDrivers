@@ -26,11 +26,12 @@ Resources:
 - https://fortiguard.fortinet.com/psirt/FG-IR-26-165
 - https://www.cve.org/CVERecord?id=CVE-2026-84386
 - https://github.com/mein-0/forti-research
+- https://docs.fortinet.com/document/forticlient/7.4.5/windows-release-notes/503596/installation-information
 - https://learn.microsoft.com/en-us/windows-hardware/drivers/ddi/fltkernel/nf-fltkernel-fltbuilddefaultsecuritydescriptor
 - https://halcyon.ai
 Acknowledgement:
-  Person: Robel Campbell, Halcyon; Mirae Yim
-  Handle: '@RobelCampbell, @mein-0'
+  Person: aby860 (Aikido Security); Robel Campbell, Halcyon; Mirae Yim
+  Handle: '@aby860, @RobelCampbell, @mein-0'
 Detection:
 - type: sigma
   value: https://github.com/magicsword-io/LOLDrivers/tree/main/detections
@@ -354,3 +355,31 @@ KnownVulnerableSamples:
       Version: 1
   Signature:
   - Fortinet, Inc.
+- Filename: fortimon3.sys
+  MD5: 89bde4e492025ec6da0188e71ecf1efa
+  SHA1: 80f1da291b71048ed5278b47c860f3cb5bd4718c
+  SHA256: 4467ad5f9992ae8fb67923edbd20b37f13f8b0909c2804e78a0b3b8a8921b6bf
+  DetectionScope: active
+  Signature:
+  - Fortinet, Inc.
+  - Microsoft Windows Hardware Compatibility Publisher
+  Company: Fortinet Inc
+  Description: FortiClient File System Filter Driver
+  Product: Fortinet FortiClient
+  ProductVersion: 2025.5.8.0
+  FileVersion: 2025.5.8.0
+  MachineType: ARM64
+  OriginalFilename: Fortimon3.sys
+  InternalName: fortimon3.sys
+  Copyright: 2022 Fortinet Inc. All rights reserved.
+  CreationTimestamp: '2025-05-08 21:11:04'
+  Imphash: 1d26aa91bc979631d4702258d51597f0
+  Authentihash:
+    MD5: 814ab7c3f3a918127d10577a60dc9cf9
+    SHA1: 20db9b3f2f6857385f44695adb5a19147ebceb41
+    SHA256: bcf4b9e0091ea394d0576ef0a6839c7ef75df8ee4b479227277171d05cf2c6d0
+  Imports:
+  - FLTMGR.SYS
+  - ntoskrnl.exe
+  - HAL.dll
+  ExportedFunctions: ''
