@@ -2293,6 +2293,16 @@ rule LOLDrivers_12998ebb_8c74_4e44_89a2_2a71c0f6e92b_SHA256_d89938a469e8e4b42950
         hash.sha256(0, filesize) == "d89938a469e8e4b429507522b5a52cb6f87c50f559f22f3042921631b768e59a" and not (filename matches /tcio\.sys$/i)
 }
 
+rule LOLDrivers_12ccb16e_f304_4752_817d_be79a41236b5_SHA256_45bbf5d76f5dce76ae2b79f8bd498beeb88dc2bc22a2d9d2a9658ca1b7301010 {
+    meta:
+        source = "yaml/12ccb16e-f304-4752-817d-be79a41236b5.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "45bbf5d76f5dce76ae2b79f8bd498beeb88dc2bc22a2d9d2a9658ca1b7301010"
+    condition:
+        hash.sha256(0, filesize) == "45bbf5d76f5dce76ae2b79f8bd498beeb88dc2bc22a2d9d2a9658ca1b7301010" and not (filename matches /psinknc\.sys$/i)
+}
+
 rule LOLDrivers_12ccd18a_11da_495a_b4b4_98a2f2bff180_SHA256_dcd026fd2ff8d517e2779d67b3d2d5f9a7aa39f19c66fa8ff2cab66d5c6461c6 {
     meta:
         source = "yaml/12ccd18a-11da-495a-b4b4-98a2f2bff180.yaml"
