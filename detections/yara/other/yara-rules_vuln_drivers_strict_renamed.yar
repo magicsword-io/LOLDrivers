@@ -15603,6 +15603,16 @@ rule LOLDrivers_c2feb6de_46fe_44ab_93c2_634ea6ab83a2_SHA256_d86b9b20788b6bff70a1
         hash.sha256(0, filesize) == "d86b9b20788b6bff70a1a4c4111b2ea33b9ec705cc6b8fe869362fc3899820a3" and not (filename matches /mbamchameleon\.sys$/i)
 }
 
+rule LOLDrivers_c2feb6de_46fe_44ab_93c2_634ea6ab83a2_SHA256_748052ba76375970dd1e70f54594fdabaeb99edd1d59951d99150be1f356b4b4 {
+    meta:
+        source = "yaml/c2feb6de-46fe-44ab-93c2-634ea6ab83a2.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "748052ba76375970dd1e70f54594fdabaeb99edd1d59951d99150be1f356b4b4"
+    condition:
+        hash.sha256(0, filesize) == "748052ba76375970dd1e70f54594fdabaeb99edd1d59951d99150be1f356b4b4" and not (filename matches /mbamchameleon\.sys$/i)
+}
+
 rule LOLDrivers_c33648d7_6473_4e2b_92f6_93f195bc183f_SHA256_4710acca9c4a61e2fc6daafb09d72e11b603ef8cd732e12a84274ea9ad6d43be {
     meta:
         source = "yaml/c33648d7-6473-4e2b-92f6-93f195bc183f.yaml"
