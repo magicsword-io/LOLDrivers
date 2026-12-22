@@ -7753,6 +7753,16 @@ rule LOLDrivers_4f47c65e_2e73_4855_813a_5a823ae845a8_SHA256_13ae4d9dcacba8133d81
         hash.sha256(0, filesize) == "13ae4d9dcacba8133d8189e59d9352272e15629e6bca580c32aff9810bd96e44" and not (filename matches /tdeio64\.sys$/i)
 }
 
+rule LOLDrivers_4faa5421_d7f0_42d5_8c94_464d1192e87b_SHA256_1fdb8f89a1d62ea694a9ebed4fd75fd48785021cd4661d40c0411971c9b0b835 {
+    meta:
+        source = "yaml/4faa5421-d7f0-42d5-8c94-464d1192e87b.yaml"
+        category = "vulnerable driver"
+        digest_type = "raw-file-SHA256"
+        hash = "1fdb8f89a1d62ea694a9ebed4fd75fd48785021cd4661d40c0411971c9b0b835"
+    condition:
+        hash.sha256(0, filesize) == "1fdb8f89a1d62ea694a9ebed4fd75fd48785021cd4661d40c0411971c9b0b835" and not (filename matches /sbiedrv\.sys$/i)
+}
+
 rule LOLDrivers_500e07cb_77c6_4e83_ae3f_73f70f1c10b5_SHA256_0897935ff2e0e7cc23a036ec0791d587b4799a299c8d6d65f364a8bdff645760 {
     meta:
         source = "yaml/500e07cb-77c6-4e83-ae3f-73f70f1c10b5.yaml"
