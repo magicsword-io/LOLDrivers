@@ -14,7 +14,10 @@ detection:
   selection:
     Hashes|contains:
     - MD5=1258a8e1beab105aa96c93aa34dd9ef8
+    - MD5=1d85dcf71b981019d4edb0eff213c9a5
+    - SHA1=6a1b5bd684047031a673cc56b5d3baf9e5f22c0e
     - SHA1=a435a462a0976135e2257b46e52b576fabac3d34
+    - SHA256=748052ba76375970dd1e70f54594fdabaeb99edd1d59951d99150be1f356b4b4
     - SHA256=d86b9b20788b6bff70a1a4c4111b2ea33b9ec705cc6b8fe869362fc3899820a3
   condition: selection
 falsepositives:

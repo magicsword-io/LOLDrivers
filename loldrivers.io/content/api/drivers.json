@@ -418930,11 +418930,13 @@
         },
         "Resources": [
             "https://github.com/magicsword-io/LOLDrivers/issues/435",
-            "https://xusheng.dev/posts/byotc/main/"
+            "https://xusheng.dev/posts/byotc/main/",
+            "https://www.malwarebytes.com/blog/personal/2025/02/malwarebytes-introduces-native-arm-support-for-windows-devices",
+            "https://data-cdn.mbamupdates.com/web/mb5-setup-consumer/offline/mb5-setup-consumer-5.2.7.167-1.0.5160-1.0.96170.exe"
         ],
         "Acknowledgement": {
-            "Person": "Xusheng Li",
-            "Handle": "@xusheng6"
+            "Person": "aby860 (Aikido Security), Xusheng Li",
+            "Handle": "@aby860, @xusheng6"
         },
         "KnownVulnerableSamples": [
             {
@@ -419289,6 +419291,43 @@
                         "Microsoft Windows Hardware Compatibility Publisher"
                     ],
                     "DetectionScope": "context-only"
+                }
+            },
+            {
+                "MD5": "1d85dcf71b981019d4edb0eff213c9a5",
+                "SHA1": "6a1b5bd684047031a673cc56b5d3baf9e5f22c0e",
+                "SHA256": "748052ba76375970dd1e70f54594fdabaeb99edd1d59951d99150be1f356b4b4",
+                "Authentihash": {
+                    "MD5": "6b44ff0cdb16c6cf53b4325b69b0380d",
+                    "SHA1": "fa28447234bb8bd9a275b2bdb5b08988bd214201",
+                    "SHA256": "015f68aa6e55fee76c2a0545dd263397cd1aa1afee204d65d9d6d20525a1dcc4"
+                },
+                "ResearchEvidence": {
+                    "Filename": "mbamchameleon.sys",
+                    "DetectionScope": "context-only",
+                    "Signature": [
+                        "Microsoft Windows Hardware Compatibility Publisher",
+                        "Malwarebytes Inc."
+                    ],
+                    "Company": "Malwarebytes",
+                    "Description": "Malwarebytes Chameleon",
+                    "Product": "Malwarebytes Chameleon",
+                    "ProductVersion": "3.2.0.456",
+                    "FileVersion": "3.2.0.456",
+                    "MachineType": "ARM64",
+                    "OriginalFilename": "mbamchameleon.sys",
+                    "InternalName": "mbamchameleon.sys",
+                    "Copyright": "(C) Malwarebytes. All rights reserved.",
+                    "CreationTimestamp": "2025-01-23 19:43:56",
+                    "Imphash": "62dc23ed6bac716fbad5134ee90f6f27",
+                    "Imports": [
+                        "fwpkclnt.sys",
+                        "ntoskrnl.exe",
+                        "cng.sys",
+                        "FLTMGR.SYS",
+                        "HAL.dll"
+                    ],
+                    "ExportedFunctions": ""
                 }
             }
         ],
