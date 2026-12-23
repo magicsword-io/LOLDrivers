@@ -1,6 +1,6 @@
 [driver_090d409f.sys](drivers/00561455-9da1-4f0c-8564-e4c99b716a74/),[090d409f86430e078694e621ad0bd5e458d32aa727f0eb99bda3961577df8d49](drivers/00561455-9da1-4f0c-8564-e4c99b716a74/),Malicious,2024-09-10
 [iobios64.sys](drivers/00755879-eeb3-4a70-9df6-c4e8ff561cdc/),[314a51fcf6e37eb8550a826df085d5c88c43eb1438682f3a6c33632d36956136](drivers/00755879-eeb3-4a70-9df6-c4e8ff561cdc/),Vulnerable driver,2026-04-17
-[isodrivep64.sys](drivers/0144dbef-1da8-406c-8e35-7afee57dc471/),[1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef](drivers/0144dbef-1da8-406c-8e35-7afee57dc471/),Vulnerable driver,2025-03-26
+[isodrivep64.sys](drivers/0144dbef-1da8-406c-8e35-7afee57dc471/),[1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef](drivers/0144dbef-1da8-406c-8e35-7afee57dc471/),Malicious,2025-03-26
 [driver_5d61e4ea.sys](drivers/0215d6d6-e0c4-4a11-bd3a-40511f89d736/),[5d61e4ea1b1294d5a042feb152dc5f9aa1397c45c3ed583621279dd4e69be418](drivers/0215d6d6-e0c4-4a11-bd3a-40511f89d736/),Malicious,2024-09-10
 [asrdrv10.sys](drivers/0258df5c-c3c1-4ed5-ba8f-846d91526ffe/),[ece0a900ea089e730741499614c0917432246ceb5e11599ee3a1bb679e24fd2c](drivers/0258df5c-c3c1-4ed5-ba8f-846d91526ffe/),Vulnerable driver,2023-01-09
 [signeddrv.sys](drivers/028aecb5-70d0-4423-87d7-f037a11ef1c9/),[4dc3a03a046c210a7c6cd37db8d6bd34bf3760a612232cc82acf941a9e508e0f](drivers/028aecb5-70d0-4423-87d7-f037a11ef1c9/),Vulnerable driver,2026-04-17
@@ -375,7 +375,7 @@
 [portwell.sys](drivers/84f92ac1-1e72-420d-9cc0-65c838b90a4d/),[2f0b16ed90b8c15bf52a7c32699dbe0dbcd38fc02ed2ddb4e1ba35487177b6c5](drivers/84f92ac1-1e72-420d-9cc0-65c838b90a4d/),Vulnerable driver,2026-04-17
 [driver_4fc254af.sys](drivers/85335187-dae0-4f06-acea-209efaf74973/),[4fc254af8ebfa6fc1050f65c17015b39b36693b58f029c2fa1873976cbca52df](drivers/85335187-dae0-4f06-acea-209efaf74973/),Malicious,2024-09-10
 [elbycdio.sys](drivers/855ade1f-8a9e-4c9d-ab8e-d7e409609852/),[eea53103e7a5a55dc1df79797395a2a3e96123ebd71cdd2db4b1be80e7b3f02b](drivers/855ade1f-8a9e-4c9d-ab8e-d7e409609852/),Vulnerable driver,2023-01-09
-[cyvrlpc.sys](drivers/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724/),[05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527](drivers/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724/),Vulnerable driver,2025-08-08
+[cyvrlpc.sys](drivers/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724/),[05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527](drivers/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724/),Malicious,2025-08-08
 [glckio2.sys](drivers/868c6920-f6cb-4088-8277-095a1358abe1/),[3a5ec83fe670e5e23aef3afa0a7241053f5b6be5e6ca01766d6b5f9177183c25](drivers/868c6920-f6cb-4088-8277-095a1358abe1/),Vulnerable driver,2023-01-09
 [driver_d1ea9e16.sys](drivers/8697785a-d088-42a7-ac25-b5c8a3b22664/),[d1ea9e16cefbec53a65a290bb42ee9d6e31218b9d4dfca676b66373cece9a54a](drivers/8697785a-d088-42a7-ac25-b5c8a3b22664/),Malicious,2024-09-10
 [gameink.sys](drivers/86b520f6-cc90-4488-b343-168cad88010d/),not available ,Vulnerable driver,2023-01-09
@@ -403,7 +403,7 @@
 [rtkio.sys](drivers/8d3f27bd-c3fd-48d0-913a-e2caa6fbd025/),[074ae477c8c7ae76c6f2b0bf77ac17935a8e8ee51b52155d2821d93ab30f3761](drivers/8d3f27bd-c3fd-48d0-913a-e2caa6fbd025/),Vulnerable driver,2023-01-09
 [asupio.sys](drivers/8d97bb7f-e009-4dc7-ab9d-fde293e679dc/),[8f23313adb35782adb0ba97fefbfbb8bbc5fc40ae272e07f6d4629a5305a3fa2](drivers/8d97bb7f-e009-4dc7-ab9d-fde293e679dc/),Vulnerable driver,2023-05-06
 [amd_rpmc_biostoolcommondriver.sys](drivers/8dbd8d1c-aa4a-418c-9bbe-0730d37d9bb5/),[4e913a99b38abea038202c95c6bc5d8d866a6e2869101a14a05079235346d9a1](drivers/8dbd8d1c-aa4a-418c-9bbe-0730d37d9bb5/),Vulnerable driver,2026-04-17
-[csagent.sys](drivers/8e673a36-4f16-4f4c-acf7-ca95bc586384/),[efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136](drivers/8e673a36-4f16-4f4c-acf7-ca95bc586384/),Vulnerable driver,2025-08-08
+[csagent.sys](drivers/8e673a36-4f16-4f4c-acf7-ca95bc586384/),[efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136](drivers/8e673a36-4f16-4f4c-acf7-ca95bc586384/),Malicious,2025-08-08
 [rtport.sys](drivers/8ecc8439-0554-40d0-9130-c02941deadbe/),[3c0a36990f7eef89b2d5f454b6452b6df1304609903f31f475502e4050241dd8](drivers/8ecc8439-0554-40d0-9130-c02941deadbe/),Vulnerable driver,2023-11-02
 [pctcore64.sys](drivers/8f2d3be4-3e25-490f-82bc-0aca16aee101/),[c76dd87891e3e30db2aed057e7b04c19ca264f434c21f68a7a2d9b17a97aff39](drivers/8f2d3be4-3e25-490f-82bc-0aca16aee101/),Vulnerable driver,2026-06-16
 [zntport.sys](drivers/8fcec30c-f5ca-4aae-b2d8-77af60b78d42/),[c653fe66aeb6170899ad8b405b7550e247490a2366bda828bfa3b2a2dc18fa91](drivers/8fcec30c-f5ca-4aae-b2d8-77af60b78d42/),Vulnerable driver,2026-08-11
@@ -441,7 +441,7 @@
 [chinese_cheat_driver.sys](drivers/98b064c4-c9ff-4cac-a6b6-a24964b70923/),[4f412f9aa89994cda45422d23d6d961809225de9a4f5a8bfbfb9ac0e8725917e](drivers/98b064c4-c9ff-4cac-a6b6-a24964b70923/),Vulnerable driver,2026-04-17
 [bsitf.sys](drivers/9905c737-83ad-4801-a573-8267f3aea924/),[c82377f2c1b75afd1503bb494e1b23fc45a4a6b81c7678e4e6cf391ce023ccbb](drivers/9905c737-83ad-4801-a573-8267f3aea924/),Vulnerable driver,2026-04-17
 [protects.sys](drivers/99668140-a8f6-48f8-86d1-cf3bf693600c/),not available ,Vulnerable driver,2023-01-09
-[csagent.sys](drivers/9974b134-7fee-4c7a-9b0d-38b3b2d7e957/),[6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050](drivers/9974b134-7fee-4c7a-9b0d-38b3b2d7e957/),Vulnerable driver,2025-03-26
+[csagent.sys](drivers/9974b134-7fee-4c7a-9b0d-38b3b2d7e957/),[6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050](drivers/9974b134-7fee-4c7a-9b0d-38b3b2d7e957/),Malicious,2025-03-26
 [rtkiow8x64.sys](drivers/998ed67c-9c20-46ef-a6ba-abc606b540b9/),[b205835b818d8a50903cf76936fcf8160060762725bd74a523320cfbd091c038](drivers/998ed67c-9c20-46ef-a6ba-abc606b540b9/),Vulnerable driver,2023-07-22
 [amdpowerprofiler.sys](drivers/9a4fb66e-9084-4b21-9d76-a7afbe330606/),[5f7bf4e385cd44014f389058411374172ecd79d9066abcbbbc59dd84f89b85fb](drivers/9a4fb66e-9084-4b21-9d76-a7afbe330606/),Vulnerable driver,2023-01-09
 [eneio64.sys](drivers/9b65dba4-81a0-48cc-8ff0-a4f353881062/),[9fc29480407e5179aa8ea41682409b4ea33f1a42026277613d6484e5419de374](drivers/9b65dba4-81a0-48cc-8ff0-a4f353881062/),Vulnerable driver,2023-01-09
@@ -584,7 +584,7 @@
 [cupfixerx64.sys](drivers/c98af16e-197f-4e66-bf94-14646bde32dd/),[8c748ae5dcc10614cc134064c99367d28f3131d1f1dda0c9c29e99279dc1bdd9](drivers/c98af16e-197f-4e66-bf94-14646bde32dd/),Vulnerable driver,2023-05-06
 [ndislan.sys](drivers/ca1e8664-841f-4e4b-9e67-3f515cc249c6/),[b0eb4d999e4e0e7c2e33ff081e847c87b49940eb24a9e0794c6aa9516832c427](drivers/ca1e8664-841f-4e4b-9e67-3f515cc249c6/),Malicious,2023-02-28
 [monitor_win10_x64.sys](drivers/ca415ed5-b611-4840-bfb2-6e1eacac33d1/),[e4a7da2cf59a4a21fc42b611df1d59cae75051925a7ddf42bf216cc1a026eadb](drivers/ca415ed5-b611-4840-bfb2-6e1eacac33d1/),Vulnerable driver,2023-01-09
-[csagent.sys](drivers/ca6455d1-b06e-496c-be33-f89c41b27540/),[b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049](drivers/ca6455d1-b06e-496c-be33-f89c41b27540/),Vulnerable driver,2025-03-26
+[csagent.sys](drivers/ca6455d1-b06e-496c-be33-f89c41b27540/),[b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049](drivers/ca6455d1-b06e-496c-be33-f89c41b27540/),Malicious,2025-03-26
 [amp.sys](drivers/ca768fc5-9b5c-4ced-90ab-fd6be9a70199/),[cbb8239a765bf5b2c1b6a5c8832d2cab8fef5deacadfb65d8ed43ef56d291ab6](drivers/ca768fc5-9b5c-4ced-90ab-fd6be9a70199/),Vulnerable driver,2023-01-09
 [nt2.sys](drivers/cacc48e6-6ed8-431c-abee-88ee6c2dc3c1/),not available ,Vulnerable driver,2023-01-09
 [bs_rcio64.sys](drivers/cacf18a5-6d7d-4a63-92d4-bda386a3da18/),[73327429c505d8c5fd690a8ec019ed4fd5a726b607cabe71509111c7bfe9fc7e](drivers/cacf18a5-6d7d-4a63-92d4-bda386a3da18/),Vulnerable driver,2023-07-22

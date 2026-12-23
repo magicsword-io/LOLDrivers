@@ -13,6 +13,16 @@ rule LOLDrivers_00561455_9da1_4f0c_8564_e4c99b716a74_SHA256_090d409f86430e078694
         hash.sha256(0, filesize) == "090d409f86430e078694e621ad0bd5e458d32aa727f0eb99bda3961577df8d49"
 }
 
+rule LOLDrivers_0144dbef_1da8_406c_8e35_7afee57dc471_SHA256_1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef {
+    meta:
+        source = "yaml/0144dbef-1da8-406c-8e35-7afee57dc471.yaml"
+        category = "malicious"
+        digest_type = "raw-file-SHA256"
+        hash = "1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef"
+    condition:
+        hash.sha256(0, filesize) == "1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef"
+}
+
 rule LOLDrivers_0215d6d6_e0c4_4a11_bd3a_40511f89d736_SHA256_5d61e4ea1b1294d5a042feb152dc5f9aa1397c45c3ed583621279dd4e69be418 {
     meta:
         source = "yaml/0215d6d6-e0c4-4a11-bd3a-40511f89d736.yaml"
@@ -921,6 +931,16 @@ rule LOLDrivers_85335187_dae0_4f06_acea_209efaf74973_SHA256_4fc254af8ebfa6fc1050
         hash = "4fc254af8ebfa6fc1050f65c17015b39b36693b58f029c2fa1873976cbca52df"
     condition:
         hash.sha256(0, filesize) == "4fc254af8ebfa6fc1050f65c17015b39b36693b58f029c2fa1873976cbca52df"
+}
+
+rule LOLDrivers_85f8ad5b_c5aa_468b_99f3_4b0aacfaa724_SHA256_05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527 {
+    meta:
+        source = "yaml/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724.yaml"
+        category = "malicious"
+        digest_type = "raw-file-SHA256"
+        hash = "05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527"
+    condition:
+        hash.sha256(0, filesize) == "05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527"
 }
 
 rule LOLDrivers_8697785a_d088_42a7_ac25_b5c8a3b22664_SHA256_d1ea9e16cefbec53a65a290bb42ee9d6e31218b9d4dfca676b66373cece9a54a {
@@ -2503,6 +2523,16 @@ rule LOLDrivers_8c2df58f_1e02_4911_ad40_3fa4ed1f4333_SHA256_f0474e76cfd36e37e32c
         hash.sha256(0, filesize) == "f0474e76cfd36e37e32cfe5c0a9e05ddee17dd5014d7aa8817ea3634a3540a3f"
 }
 
+rule LOLDrivers_8e673a36_4f16_4f4c_acf7_ca95bc586384_SHA256_efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136 {
+    meta:
+        source = "yaml/8e673a36-4f16-4f4c-acf7-ca95bc586384.yaml"
+        category = "malicious"
+        digest_type = "raw-file-SHA256"
+        hash = "efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136"
+    condition:
+        hash.sha256(0, filesize) == "efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136"
+}
+
 rule LOLDrivers_93740202_930c_4ab4_8603_8ec9532c5415_SHA256_8578bff36e3b02cc71495b647db88c67c3c5ca710b5a2bd539148550595d0330 {
     meta:
         source = "yaml/93740202-930c-4ab4-8603-8ec9532c5415.yaml"
@@ -2551,6 +2581,16 @@ rule LOLDrivers_9748d5c8_62dd_474b_a336_0aadb49e5ff9_SHA256_7a7e8df7173387aec593
         hash = "7a7e8df7173387aec593e4fe2b45520ea3156c5f810d2bb1b2784efd1c922376"
     condition:
         hash.sha256(0, filesize) == "7a7e8df7173387aec593e4fe2b45520ea3156c5f810d2bb1b2784efd1c922376"
+}
+
+rule LOLDrivers_9974b134_7fee_4c7a_9b0d_38b3b2d7e957_SHA256_6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050 {
+    meta:
+        source = "yaml/9974b134-7fee-4c7a-9b0d-38b3b2d7e957.yaml"
+        category = "malicious"
+        digest_type = "raw-file-SHA256"
+        hash = "6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050"
+    condition:
+        hash.sha256(0, filesize) == "6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050"
 }
 
 rule LOLDrivers_9c3c6e89_3916_498f_81e5_da057ab3ed42_SHA256_e1cb86386757b947b39086cc8639da988f6e8018ca9995dd669bdc03c8d39d7d {
@@ -3061,6 +3101,16 @@ rule LOLDrivers_ca1e8664_841f_4e4b_9e67_3f515cc249c6_SHA256_b0eb4d999e4e0e7c2e33
         hash = "b0eb4d999e4e0e7c2e33ff081e847c87b49940eb24a9e0794c6aa9516832c427"
     condition:
         hash.sha256(0, filesize) == "b0eb4d999e4e0e7c2e33ff081e847c87b49940eb24a9e0794c6aa9516832c427"
+}
+
+rule LOLDrivers_ca6455d1_b06e_496c_be33_f89c41b27540_SHA256_b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049 {
+    meta:
+        source = "yaml/ca6455d1-b06e-496c-be33-f89c41b27540.yaml"
+        category = "malicious"
+        digest_type = "raw-file-SHA256"
+        hash = "b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049"
+    condition:
+        hash.sha256(0, filesize) == "b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049"
 }
 
 rule LOLDrivers_cea8bd08_a3c5_4ae1_a568_387b909ada67_SHA256_146b8f4fc91a4915e8f6aa6e0d871f7161a809c46760ef602bab534836142436 {

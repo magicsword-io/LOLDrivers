@@ -2,7 +2,7 @@ Id: 0144dbef-1da8-406c-8e35-7afee57dc471
 Author: Michael Haag
 Created: '2025-03-26'
 MitreID: T1068
-Category: vulnerable driver
+Category: malicious
 Verified: 'TRUE'
 Commands:
   Command: sc.exe create isodrivep64.sys binPath=C:\windows\temp\isodrivep64.sys type=kernel

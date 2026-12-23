@@ -566,7 +566,7 @@
         "Author": "Michael Haag",
         "Created": "2025-03-26",
         "MitreID": "T1068",
-        "Category": "vulnerable driver",
+        "Category": "malicious",
         "Verified": "TRUE",
         "Commands": {
             "Command": "sc.exe create isodrivep64.sys binPath=C:\\windows\\temp\\isodrivep64.sys type=kernel && sc.exe start isodrivep64.sys",
@@ -270110,7 +270110,7 @@
         "Author": "Michael Haag",
         "Created": "2025-08-08",
         "MitreID": "T1068",
-        "Category": "vulnerable driver",
+        "Category": "malicious",
         "Verified": "TRUE",
         "Commands": {
             "Command": "sc.exe create cyvrlpc.sys binPath=C:\\windows\\temp\\cyvrlpc.sys type=kernel && sc.exe start cyvrlpc.sys",
@@ -315866,7 +315866,7 @@
         "Author": "Michael Haag",
         "Created": "2025-08-08",
         "MitreID": "T1068",
-        "Category": "vulnerable driver",
+        "Category": "malicious",
         "Verified": "TRUE",
         "Commands": {
             "Command": "sc.exe create CSAgent.sys binPath=C:\\windows\\temp\\CSAgent.sys type=kernel && sc.exe start CSAgent.sys",
@@ -342510,7 +342510,7 @@
         "Author": "Michael Haag",
         "Created": "2025-03-26",
         "MitreID": "T1068",
-        "Category": "vulnerable driver",
+        "Category": "malicious",
         "Verified": "TRUE",
         "Commands": {
             "Command": "sc.exe create CSAgent.sys binPath=C:\\windows\\temp\\CSAgent.sys type=kernel && sc.exe start CSAgent.sys",
@@ -425477,7 +425477,7 @@
         "Author": "Michael Haag",
         "Created": "2025-03-26",
         "MitreID": "T1068",
-        "Category": "vulnerable driver",
+        "Category": "malicious",
         "Verified": "TRUE",
         "Commands": {
             "Command": "sc.exe create 8492937_2_Driver.sys binPath=C:\\windows\\temp\\8492937_2_Driver.sys type=kernel && sc.exe start 8492937_2_Driver.sys",

@@ -2,7 +2,7 @@ Id: 8e673a36-4f16-4f4c-acf7-ca95bc586384
 Author: Michael Haag
 Created: '2025-08-08'
 MitreID: T1068
-Category: vulnerable driver
+Category: malicious
 Verified: 'TRUE'
 Commands:
   Command: sc.exe create CSAgent.sys

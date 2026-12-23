@@ -13,16 +13,6 @@ rule LOLDrivers_00755879_eeb3_4a70_9df6_c4e8ff561cdc_SHA256_314a51fcf6e37eb8550a
         hash.sha256(0, filesize) == "314a51fcf6e37eb8550a826df085d5c88c43eb1438682f3a6c33632d36956136" and not (filename matches /iobios64\.sys$/i)
 }
 
-rule LOLDrivers_0144dbef_1da8_406c_8e35_7afee57dc471_SHA256_1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef {
-    meta:
-        source = "yaml/0144dbef-1da8-406c-8e35-7afee57dc471.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef"
-    condition:
-        hash.sha256(0, filesize) == "1e42c8cb410a7ed653cfe62bbd8cf191f31a47337fe1ffcc35232d03f2da05ef" and not (filename matches /isodrivep64\.sys$/i)
-}
-
 rule LOLDrivers_0258df5c_c3c1_4ed5_ba8f_846d91526ffe_SHA256_ece0a900ea089e730741499614c0917432246ceb5e11599ee3a1bb679e24fd2c {
     meta:
         source = "yaml/0258df5c-c3c1-4ed5-ba8f-846d91526ffe.yaml"
@@ -10683,16 +10673,6 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_SHA256_3e85cf32562a47d51827
         hash.sha256(0, filesize) == "3e85cf32562a47d51827b21ab1e7f8c26c0dbd1cd86272f3cc64caae61a7e5fb" and not (filename matches /elbycdio\.sys$/i)
 }
 
-rule LOLDrivers_85f8ad5b_c5aa_468b_99f3_4b0aacfaa724_SHA256_05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527 {
-    meta:
-        source = "yaml/85f8ad5b-c5aa-468b-99f3-4b0aacfaa724.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527"
-    condition:
-        hash.sha256(0, filesize) == "05f8f514d1367aca856564af5443a75f47d22a30ce63f0b024a41e6b9553a527" and not (filename matches /cyvrlpc\.sys$/i)
-}
-
 rule LOLDrivers_868c6920_f6cb_4088_8277_095a1358abe1_SHA256_3a5ec83fe670e5e23aef3afa0a7241053f5b6be5e6ca01766d6b5f9177183c25 {
     meta:
         source = "yaml/868c6920-f6cb-4088-8277-095a1358abe1.yaml"
@@ -11341,16 +11321,6 @@ rule LOLDrivers_8dbd8d1c_aa4a_418c_9bbe_0730d37d9bb5_SHA256_4e913a99b38abea03820
         hash = "4e913a99b38abea038202c95c6bc5d8d866a6e2869101a14a05079235346d9a1"
     condition:
         hash.sha256(0, filesize) == "4e913a99b38abea038202c95c6bc5d8d866a6e2869101a14a05079235346d9a1" and not (filename matches /amd_rpmc_biostoolcommondriver\.sys$/i)
-}
-
-rule LOLDrivers_8e673a36_4f16_4f4c_acf7_ca95bc586384_SHA256_efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136 {
-    meta:
-        source = "yaml/8e673a36-4f16-4f4c-acf7-ca95bc586384.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136"
-    condition:
-        hash.sha256(0, filesize) == "efb642ad3fab4a2e6cb4de829b60e04dd0d9ae7c2b4cf544de28c38f978b4136" and not (filename matches /csagent\.sys$/i)
 }
 
 rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_SHA256_3c0a36990f7eef89b2d5f454b6452b6df1304609903f31f475502e4050241dd8 {
@@ -12621,16 +12591,6 @@ rule LOLDrivers_99668140_a8f6_48f8_86d1_cf3bf693600c_SHA256_082d4d4d4ba1bda5e159
         hash = "082d4d4d4ba1bda5e1599bd24e930ae9f000e7d12b00f7021cca90a4600ea470"
     condition:
         hash.sha256(0, filesize) == "082d4d4d4ba1bda5e1599bd24e930ae9f000e7d12b00f7021cca90a4600ea470" and not (filename matches /protects\.sys$/i)
-}
-
-rule LOLDrivers_9974b134_7fee_4c7a_9b0d_38b3b2d7e957_SHA256_6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050 {
-    meta:
-        source = "yaml/9974b134-7fee-4c7a-9b0d-38b3b2d7e957.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050"
-    condition:
-        hash.sha256(0, filesize) == "6a2a0f9c56ee9bf7b62e1d4e1929d13046cd78a93d8c607fe4728cc5b1e8d050" and not (filename matches /csagent\.sys$/i)
 }
 
 rule LOLDrivers_998ed67c_9c20_46ef_a6ba_abc606b540b9_SHA256_b205835b818d8a50903cf76936fcf8160060762725bd74a523320cfbd091c038 {
@@ -15861,16 +15821,6 @@ rule LOLDrivers_ca415ed5_b611_4840_bfb2_6e1eacac33d1_SHA256_e4a7da2cf59a4a21fc42
         hash = "e4a7da2cf59a4a21fc42b611df1d59cae75051925a7ddf42bf216cc1a026eadb"
     condition:
         hash.sha256(0, filesize) == "e4a7da2cf59a4a21fc42b611df1d59cae75051925a7ddf42bf216cc1a026eadb" and not (filename matches /monitor_win10_x64\.sys$/i)
-}
-
-rule LOLDrivers_ca6455d1_b06e_496c_be33_f89c41b27540_SHA256_b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049 {
-    meta:
-        source = "yaml/ca6455d1-b06e-496c-be33-f89c41b27540.yaml"
-        category = "vulnerable driver"
-        digest_type = "raw-file-SHA256"
-        hash = "b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049"
-    condition:
-        hash.sha256(0, filesize) == "b2ff9ef50ae037bb003d7157ea8da008a48f715a78c644b5f027b070bf5eb049" and not (filename matches /csagent\.sys$/i)
 }
 
 rule LOLDrivers_ca768fc5_9b5c_4ced_90ab_fd6be9a70199_SHA256_cbb8239a765bf5b2c1b6a5c8832d2cab8fef5deacadfb65d8ed43ef56d291ab6 {
