@@ -45,7 +45,7 @@ in this workspace or its ancestor directories at implementation time.
 | `AuthentihashMD5`, `AuthentihashSHA1`, `AuthentihashSHA256` | Legacy Authenticode aliases, normalized into `Authentihash`. Conflicting aliases fail; they never become raw file digests. |
 | `PageHash.{MD5,SHA1,SHA256}`, `PageHashMD5/SHA1/SHA256` | Explicitly typed page evidence, checked if present, retained in research only. No current catalog records supply page hashes. The active WDAC exporter does not guess page-hash semantics or derive them from other digests. |
 | `Imphash`, `RichPEHeaderHash.{MD5,SHA1,SHA256}`, legacy `RichPEHeaderMD5/SHA1/SHA256` | Format-checked research evidence. Import/Rich hashes can be shared by unrelated files and are excluded from standalone rules and flat blocking feeds. Legacy generator-owned `.imphash` feeds were removed. |
-| `Filename`, `OriginalFilename`, `InternalName`, `FileVersion`, `ProductVersion`, `Company`, `CompanyName`, `Description`, `FileDescription`, `Product`, `ProductName` | PE/sample evidence under each exported sample's `ResearchEvidence`. Never an automatic blocking selector or fallback when a hash is invalid/missing. Human website pages can still show the original catalog evidence. |
+| `Filename`, `OriginalFilename`, `InternalName`, `FileVersion`, `ProductVersion`, `Company`, `CompanyName`, `Description`, `FileDescription`, `Product`, `ProductName` | PE/sample evidence under each exported sample's `ResearchEvidence`. Never an automatic blocking selector or fallback when a hash is invalid/missing. Human website pages can still show the original catalog evidence. The VersionInfo YARA rules read these values from the sample bytes in `drivers/`, not from these fields (see YARA below). |
 | `Publisher`, `Signature`, `Signatures[].Certificates`, `Signatures[].Signer` | Signing evidence only, moved out of active exported sample fields. No signing identity generates a WDAC deny. A signer, including an exact certificate, may cover unrelated products. |
 | Certificate `TBS.{MD5,SHA1,SHA256,SHA384,SHA512}`, `Thumbprint`/`Fingerprint` | Distinct TBS and whole-certificate digest namespaces. Scalar thumbprints mean SHA1; mappings name their algorithm explicitly. Validate lengths, hex and placeholders. |
 | Certificate `DER`/`Base64`/`PEM`, `Subject`, `Issuer`, `ValidFrom`, `ValidTo` | Embedded certificates, when supplied, are parsed with cryptography. Check canonical subject/issuer, DER fingerprints, TBS digests and validity consistency. YAML binary DER and wrapped base64 are supported. Expired historical certificates are retained. |
@@ -127,12 +127,24 @@ Source YAML bytes are fingerprinted before/after and must remain unchanged.
   selectors, exact hashes, scoped names, and path boundaries. Only the current
   single-selection contract is supported; extending conditions requires extending
   validation first.
-- YARA uses plyara and the native libyara compiler. Every rule requires a complete
-  raw-file hash. Renamed-driver exclusions remain joined with **AND**. The five
-  established filenames are retained as compatibility aliases; the former
-  VersionInfo/string heuristics no longer independently match unrelated files,
-  embedded driver fragments or memory images. Authenticode-only samples have no
-  raw-file YARA rule; WDAC and Authenticode feeds cover them instead.
+- YARA uses plyara and the native libyara compiler. The five established files
+  hold VersionInfo rules built from the cataloged samples' bytes (strict: whole PE
+  files; non-strict: any data, for embedded drivers and memory images). Each rule
+  lists the cataloged samples it was built from in `hash` meta fields; only the
+  generated string forms (UTF-16 VersionInfo pairs, one `wide` anchor string) and
+  conditions (`all of them`, MZ/size guard, VersionInfo checks, a signer exclusion for
+  VersionInfo values copied from a genuine product, filename exclusions joined with
+  **AND**) are accepted. The anchor must be one complete VersionInfo value that names the
+  driver; a fragment, a version number, a bare copyright line or generic words fail, and a
+  sample without such a value gets no VersionInfo rule. `detections/yara/sample-versioninfo.json` is generator input for
+  samples that are Git LFS pointers, not a detection; it lists active samples only. They detect other builds of a driver with the
+  same VersionInfo values, which can include fixed versions; the native scans list
+  such cross matches on repository files for review. Exact-hash rules (the complete
+  raw-file hash as the mandatory condition) are in `detections/yara/hash-only/`:
+  YARA's hash module hashes every scanned file, so they are kept apart from the
+  general rule sets, and hash scanners should use `detections/hashes/`.
+  Authenticode-only samples have no raw-file YARA rule; WDAC and Authenticode feeds
+  cover them instead.
 - Sysmon XML is parsed and every emitted event filter must contain exact raw
   file hashes. Empty event selectors and import-hash-only selectors fail.
 - WDAC XML is parsed with exact digest lengths/namespaces, unique IDs, valid
@@ -159,7 +171,8 @@ removes only previously owned artifacts that the current generator no longer
 emits. Unowned files are preserved and still validated; a generator refuses to
 overwrite an existing unowned path. Symlink escapes are rejected. Initial
 ownership covers the exact hash/Sigma/Sysmon/ClamAV/Lacework output paths from the
-previous scripts and the five documented YARA sets. Previously the per-driver
+previous scripts and the five documented YARA sets, plus the two exact-hash YARA files and the YARA
+sample table. Previously the per-driver
 Sigma script deleted the whole output directory, and YARA preserved disappeared
 rules indefinitely; neither behavior remains.
 
@@ -228,8 +241,8 @@ generated WDAC policy uses exact image hashes instead of inferring version range
 Configure branch rules/rulesets on `main` to require the **`indicator-safety`**
 status from the **Indicator safety** workflow for the current revision. That job
 has no path filter and runs on every PR and merge-queue group, with source checks,
-adversarial controls, and isolated regeneration. Native scans of all five YARA
-sets run on push to `main`, in the merge queue, and on pull requests that change
+adversarial controls, and isolated regeneration. Native scans of all YARA sets
+run on push to `main`, in the merge queue, and on pull requests that change
 YARA rules or `bin/yara-generator`. Pull requests that only change driver
 binaries scan those hydrated files. YAML-only pull requests do not download the
 driver corpus. Existing YAML/website checks may remain required separately. The

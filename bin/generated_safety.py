@@ -12,6 +12,21 @@ import yaml
 from detection_generation import NS, auth_hashes, raw_hashes
 from indicator_safety import (LENGTHS, RAW, digest, detection_names, fail,
                               filename, specific_name, load_yaml)
+from yara_rules import ANCHOR_TIERS, SAMPLE_TABLE, VERSION_INFO_KEYS, names_driver
+
+
+YARA_TEXT = r'"(?:[^"\\]|\\.)*"'
+YARA_EXCLUSION = r'and not \( filename matches /(?:\\.|[^/])+/i(?: or filename matches /(?:\\.|[^/])+/i)* \)'
+_VALUE = r'vi\.value startswith ' + YARA_TEXT
+_CHECK = (r'and for any vi in pe\.version_info_list : \( vi\.key == ' + YARA_TEXT
+          + r' and (?:' + _VALUE + r'|\( ' + _VALUE + r' or ' + _VALUE + r' \)) \)')
+_SIGNER = r'sig\.subject contains ' + YARA_TEXT
+YARA_SIGNER_EXCLUSION = r'and not for any sig in pe\.signatures : \( ' + _SIGNER + r' or ' + _SIGNER + r' \)'
+YARA_VERSIONINFO_CONDITION = (r'all of them|uint16 \( 0 \) == 0x5a4d and filesize < [1-9][0-9]*KB and all of them'
+                              r'(?: ' + _CHECK + r')*(?: ' + YARA_SIGNER_EXCLUSION + r')?(?: ' + YARA_EXCLUSION + r')?')
+
+# VersionInfo keys whose value can name the driver a rule is for (not the version numbers)
+NAME_KEYS = {key for keys, _length, _specific in ANCHOR_TIERS for key in keys}
 
 
 def version(value, source, field):
@@ -208,8 +223,8 @@ class OutputValidator:
         parser = plyara.Plyara()
         rules = parser.parse_string(text)
         if not rules:
-            # A category can legitimately have no raw-file indicators.
-            if re.sub(r'(?m)^\s*(?://.*|import "hash")\s*$', '', text).strip():
+            # A category can legitimately have no indicators.
+            if re.sub(r'(?m)^\s*(?://.*|import "(?:hash|pe)")\s*$', '', text).strip():
                 fail(path, "$", text, "yara-empty", "Require a valid rule or an empty generated category.")
             return
         if self.engines:
@@ -218,15 +233,75 @@ class OutputValidator:
         for rule in rules:
             tokens = rule.get("condition_terms", [])
             condition = " ".join(tokens)
-            # Constrain the *entire* condition. A hash anywhere in an OR is not a guard.
-            match = re.fullmatch(r'hash\s*\.\s*(md5|sha1|sha256)\s*\(\s*0\s*,\s*filesize\s*\)\s*==\s*"([a-fA-F0-9]+)"(.*)', condition)
-            if not match:
-                fail(path, rule["rule_name"], condition, "yara-attribution", "Require a complete raw-file hash as the mandatory condition; shared version strings alone are not attribution.")
-            self.known_hash(match[2], match[1].upper(), path, rule["rule_name"])
-            suffix = match[3].strip()
-            if suffix:
-                if not re.fullmatch(r'and not \( filename matches /(?:\\.|[^/])+/i(?: or filename matches /(?:\\.|[^/])+/i)* \)', suffix):
-                    fail(path, rule["rule_name"], suffix, "yara-condition", "Only filename exclusions joined with AND may follow the required exact hash.")
+            if re.search(r'\bhash\s*\.', condition):
+                self.yara_hash_rule(path, rule, condition)
+            else:
+                self.yara_versioninfo_rule(path, rule, condition)
+
+    def yara_hash_rule(self, path, rule, condition):
+        # Constrain the *entire* condition. A hash anywhere in an OR is not a guard.
+        match = re.fullmatch(r'hash\s*\.\s*(md5|sha1|sha256)\s*\(\s*0\s*,\s*filesize\s*\)\s*==\s*"([a-fA-F0-9]+)"(.*)', condition)
+        if not match:
+            fail(path, rule["rule_name"], condition, "yara-attribution", "An exact-hash rule needs the complete raw-file hash as its mandatory condition.")
+        self.known_hash(match[2], match[1].upper(), path, rule["rule_name"])
+        suffix = match[3].strip()
+        if suffix:
+            if not re.fullmatch(YARA_EXCLUSION, suffix):
+                fail(path, rule["rule_name"], suffix, "yara-condition", "Only filename exclusions joined with AND may follow the required exact hash.")
+
+    def yara_versioninfo_rule(self, path, rule, condition):
+        """VersionInfo rules: every string and check comes from a known catalog sample.
+        Only the generated forms are accepted, so no broader selector can slip in."""
+        name = rule["rule_name"]
+        hashes = [v for m in rule.get("metadata", []) for k, v in m.items() if k == "hash"]
+        if not hashes:
+            fail(path, name, None, "yara-attribution", "Name the catalog samples a VersionInfo rule was built from in `hash` meta fields.")
+        for value in hashes:
+            algorithm = {32: "MD5", 40: "SHA1", 64: "SHA256"}.get(len(str(value)))
+            if algorithm is None:
+                fail(path, name + ".hash", value, "digest-length", "Use a complete digest of a catalog sample.")
+            self.known_hash(value, algorithm, path, name + ".hash")
+        strings = rule.get("strings", [])
+        if not strings:
+            fail(path, name, None, "yara-strings", "A VersionInfo rule needs a string; a condition alone runs on every file.")
+        anchors, named = [], []
+        for string in strings:
+            anchor = string["type"] == "text" and string["name"] == "$a" and string.get("modifiers") == ["wide"]
+            pair = string["type"] == "byte" and re.fullmatch(r"\{ (?:[0-9a-f]{4})+\[1-8\](?:[0-9a-f]{4})+ \}", string["value"])
+            if not (anchor or pair):
+                fail(path, name + "." + string["name"], string["value"], "yara-strings", "Only the generated UTF-16 VersionInfo key/value strings and one wide anchor string are allowed.")
+            if anchor:
+                anchors.append(re.sub(r'\\(["\\])', r"\1", string["value"]))
+            else:
+                key, value = (bytes.fromhex(part).decode("utf-16-le", "replace") for part in string["value"].strip("{} ").split("[1-8]"))
+                named.append(key in NAME_KEYS and names_driver(value.strip()))
+        if not re.fullmatch(YARA_VERSIONINFO_CONDITION, condition):
+            fail(path, name, condition, "yara-condition", "Only `all of them` (non-strict) or the MZ/filesize guard, all strings, VersionInfo checks, a signer exclusion and filename exclusions joined with AND (strict) are allowed.")
+        # A string has to mean something on its own: "C)" from a copyright line does not
+        if condition == "all of them":
+            if anchors or not any(named):
+                fail(path, name, None, "yara-weak-strings", "No string names the driver. Leave the sample to the exact-hash rules.")
+        else:
+            values = {re.sub(r'\\(["\\])', r"\1", value).strip() for key, value in re.findall(
+                r'vi\.key == "(\w+)" and \(? ?vi\.value startswith "((?:[^"\\]|\\.)*)"', condition) if key in NAME_KEYS}
+            if len(anchors) != 1 or anchors[0] not in values or not names_driver(anchors[0]):
+                fail(path, name + ".$a", anchors, "yara-weak-strings", "The anchor string must be one complete VersionInfo value of the rule that names the driver, not a fragment, a version or generic words.")
+
+    def sample_table(self, path):
+        """The sample table is generator input for Git LFS pointers, not a selector: rules
+        name their samples in `hash` meta fields, which yara_versioninfo_rule() checks."""
+        table = json.loads(path.read_text(encoding="ascii"))
+        if path.name != Path(SAMPLE_TABLE).name or set(table) != {"description", "version_info_keys", "samples"} or table["version_info_keys"] != list(VERSION_INFO_KEYS):
+            fail(path, "$", path.name, "sample-table", "Only the generated VersionInfo sample table is allowed. Run python bin/gen-files.py.")
+        for sha256, row in table["samples"].items():
+            values = row.get("version_info")
+            if not (re.fullmatch(r"[0-9a-f]{64}", sha256) and set(row) == {"md5", "sha1", "size", "version_info"}
+                    and re.fullmatch(r"[0-9a-f]{32}", row["md5"]) and re.fullmatch(r"[0-9a-f]{40}", row["sha1"])
+                    and type(row["size"]) is int and row["size"] > 0
+                    and (values is None or len(values) == len(VERSION_INFO_KEYS) and all(isinstance(v, str) for v in values))):
+                fail(path, "samples." + sha256, row, "sample-table", "Run `git lfs pull` and `python bin/gen-files.py` to rebuild the table.")
+            if not (sha256 in self.raw["SHA256"] or row["sha1"] in self.raw["SHA1"] or row["md5"] in self.raw["MD5"]):
+                fail(path, "samples." + sha256, row, "unknown-or-excluded-hash", "List only samples of active catalog records. Run python bin/gen-files.py.")
 
     def validate(self, path):
         path = Path(path)
@@ -243,6 +318,8 @@ class OutputValidator:
                 self.sysmon(path, root)
         elif suffix == ".yar":
             self.yara(path)
+        elif suffix == ".json":
+            self.sample_table(path)
         elif suffix in {".yml", ".yaml"}:
             data = load_yaml(path.read_text())
             if isinstance(data, dict) and "queryText" in data:

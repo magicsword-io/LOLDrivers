@@ -31,6 +31,7 @@ from indicator_safety import (LENGTHS, RAW, SafetyError, detection_names, digest
                               filename, load_catalog, public_record,
                               validate_certificate, validate_record, load_yaml)
 from sample_evidence import check_samples
+from yara_rules import load_binaries
 
 
 def file_hashes(data):
@@ -309,11 +310,14 @@ class FinalSelectorTests(unittest.TestCase):
         with self.assertRaisesRegex(SafetyError, "yara-attribution"):
             self.validator.validate(self.write("unsafe.yar", text))
 
-    def test_native_yara_renamed_hash_guard_stays_and(self):
-        rules = yara.compile(source=yara_text([self.record], "vulnerable driver", renamed=True), externals={"filename": "AcmeDriver.sys"})
-        self.assertFalse(rules.match(data=SAMPLE_BYTES))
-        self.assertTrue(rules.match(data=SAMPLE_BYTES, externals={"filename": "renamed.sys"}))
-        self.assertFalse(rules.match(data=UNRELATED_BYTES, externals={"filename": "renamed.sys"}))
+    def test_versioninfo_rules_need_pe_samples(self):
+        # A sample without parsable VersionInfo values gets no VersionInfo rule; the
+        # exact-hash file still covers it.
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / "sample.bin").write_bytes(SAMPLE_BYTES)
+            text = yara_text([self.record], "vulnerable driver", "strict", binaries=load_binaries([self.record], folder))
+        self.assertNotIn("rule ", text)
+        self.assertIn("rule LOLDrivers_", yara_text([self.record], "vulnerable driver"))
 
     def test_sigma_generic_empty_hashes_templates_and_unknown_fields_fail(self):
         base = {"title": "Safety test", "id": "11111111-2222-4333-8444-555555555555", "logsource": {"product": "windows", "category": "driver_load"},
@@ -480,7 +484,7 @@ class ReconciliationTests(unittest.TestCase):
 
     def test_gate_detects_stale_unowned_rules_and_public_copy_disagreement(self):
         (self.root / "bin").mkdir()
-        for name in ("gen-files.py", "detection_generation.py", "indicator_safety.py"):
+        for name in ("gen-files.py", "detection_generation.py", "indicator_safety.py", "yara_rules.py"):
             shutil.copyfile(ROOT / "bin" / name, self.root / "bin" / name)
         self.generate(); export_api_files(self.root / "yaml", self.root / "loldrivers.io/content/api")
         spec = importlib.util.spec_from_file_location("safety_gate", ROOT / "bin/validate-safety.py")

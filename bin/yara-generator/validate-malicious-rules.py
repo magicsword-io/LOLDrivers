@@ -1,6 +1,17 @@
 #!/usr/bin/env python3
 """Statically scan repository samples with the native YARA engine; never execute them.
 
+- exact-hash rule files must match every known sample of their category
+- VersionInfo rule files must match every sample they were built from (listed in their
+  `hash` meta fields) and every sample in which libyara itself finds enough VersionInfo
+  values for a rule, one of them naming the driver; the other samples are reported as not
+  covered (the exact-hash files cover them)
+- the row of every scanned catalog sample in the sample table, from which CI regenerates
+  the rules, must agree with the sample bytes
+- a match of an exact-hash rule file on any other file is unexpected (failure); matches of
+  VersionInfo rule files on other repository files (samples of the other category, files in
+  drivers/ the catalog does not list) are listed as cross matches for review
+
 By default every drivers/*.bin object must be hydrated. --allow-unhydrated scans
 the hydrated samples and does not fail only because other Git LFS pointers were
 left in place. Missing and unexpected matches on hydrated bytes still fail.
@@ -13,10 +24,32 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import plyara
 import yara
 from detection_generation import REPO, YARA_PATHS, yara_text
 from generated_safety import OutputValidator
-from indicator_safety import detection_record, load_catalog
+from indicator_safety import RAW, detection_record, load_catalog
+from yara_rules import (LFS_POINTER, SKIP_SAMPLES, VERSION_INFO_KEYS, active_hashes, copied_vendor,
+                        load_binaries, load_binary, read_sample_table, rule_values, table_row)
+
+PE_MODULE = yara.compile(source='import "pe" rule pe_module { condition: true }')
+
+
+def meta_hashes(path):
+    rules = plyara.Plyara().parse_string(Path(path).read_text())
+    return {str(v).lower() for rule in rules for m in rule.get('metadata', []) for k, v in m.items() if k == 'hash'}
+
+
+def needs_versioninfo_rule(path, data, version_info, kind):
+    """Whether a VersionInfo rule file must cover this sample. libyara reads the values,
+    so a parser or generator fault that drops rules cannot hide itself."""
+    if path.name in SKIP_SAMPLES or kind == 'loose' and version_info and copied_vendor(version_info):
+        return False
+    modules = []
+    PE_MODULE.match(data=data, modules_callback=lambda module: modules.append(module) or yara.CALLBACK_CONTINUE)
+    values = next((m.get('version_info') for m in modules if m.get('module') == 'pe'), None) or {}
+    values = [values.get(key, b'') for key in VERSION_INFO_KEYS]
+    return rule_values([v.decode('latin-1') if isinstance(v, bytes) else v for v in values]) is not None
 
 
 def validation_status(summary, malicious_samples_expected, allow_unhydrated):
@@ -39,7 +72,7 @@ def validation_status(summary, malicious_samples_expected, allow_unhydrated):
             'rules': 'No known affected sample bytes were available',
         })
     unhydrated_blocks = pointers_left and not allow_unhydrated
-    status = 'failed' if missing or summary['unexpected'] or unhydrated_blocks else 'ok'
+    status = 'failed' if missing or summary['unexpected'] or summary.get('stale_table_rows') or unhydrated_blocks else 'ok'
     return status, missing
 
 
@@ -60,8 +93,7 @@ def main():
     )
     args = parser.parse_args()
     records = load_catalog(args.repo_root / 'yaml')
-    expected = {category: {a: set() for a in ('MD5', 'SHA1', 'SHA256')}
-                for category in ('malicious', 'vulnerable driver')}
+    expected = {category: {a: set() for a in RAW} for category in ('malicious', 'vulnerable driver')}
     for driver in records:
         for sample in detection_record(driver)['KnownVulnerableSamples']:
             for a in expected[driver['Category']]:
@@ -69,36 +101,53 @@ def main():
                     expected[driver['Category']][a].add(sample[a].lower())
     args.output_dir.mkdir(parents=True, exist_ok=True)
     summary = {'native_engine': yara.__version__, 'scanned': 0, 'expected_matches': 0,
-               'unhydrated_lfs': [], 'missing': [], 'unexpected': []}
+               'unhydrated_lfs': [], 'missing': [], 'unexpected': [], 'cross_matches': [], 'not_covered': {},
+               'stale_table_rows': []}
     validator = OutputValidator(records)
+    drivers = args.repo_root / 'drivers'
+    binaries = [] if args.skip_generate else load_binaries(records, drivers)
+    active, table = active_hashes(records), read_sample_table(drivers)
     with tempfile.TemporaryDirectory(prefix='loldrivers-yara-') as temporary:
         sets = []
-        for name, (category, renamed) in YARA_PATHS.items():
+        for name, (category, kind, renamed) in YARA_PATHS.items():
             if category != 'malicious' and not args.all_categories:
                 continue
             if args.skip_generate:
                 path = args.repo_root / 'detections/yara' / name
             else:
-                path = Path(temporary) / Path(name).name
-                path.write_text(yara_text(records, category, renamed))
+                path = Path(temporary) / name.replace('/', '_')
+                path.write_text(yara_text(records, category, kind, renamed, binaries))
             validator.validate(path)
-            sets.append((name, category, yara.compile(filepath=str(path), externals={'filename': ''})))
-        for path in sorted((args.repo_root / 'drivers').rglob('*.bin')):
+            covered = None if kind == 'hash' else meta_hashes(path)
+            sets.append((name, category, kind, covered, yara.compile(filepath=str(path), externals={'filename': ''})))
+        for path in sorted(p for p in drivers.rglob('*') if p.is_file() and not p.name.startswith('.')):
             data = path.read_bytes()
-            if data.startswith(b'version https://git-lfs.github.com/spec/v1'):
+            if data.startswith(LFS_POINTER):
                 summary['unhydrated_lfs'].append(path.name)
                 continue
-            calculated = {a: hashlib.new(a.lower(), data).hexdigest() for a in ('MD5', 'SHA1', 'SHA256')}
+            calculated = {a: hashlib.new(a.lower(), data).hexdigest() for a in RAW}
             known = {category: any(value in expected[category][a] for a, value in calculated.items()) for category in expected}
             summary['scanned'] += 1
             if known['malicious'] or args.all_categories and known['vulnerable driver']:
                 summary['expected_matches'] += 1
-            for name, category, rules in sets:
+            binary = load_binary(path, {}, active)
+            if binary and table.get(binary.hashes['SHA256']) != table_row(binary):
+                summary['stale_table_rows'].append({'file': path.name, 'rules': 'sample table'})
+            for name, category, kind, covered, rules in sets:
+                # Scan under the sample's own name: renamed-driver rules must still match it,
+                # as the repository file name is not the driver's original name.
                 matches = bool(rules.match(data=data, externals={'filename': path.name}))
                 if known[category] and not matches:
-                    summary['missing'].append({'file': path.name, 'rules': name})
+                    if (covered is None or covered & set(calculated.values())
+                            or needs_versioninfo_rule(path, data, binary and binary.version_info, kind)):
+                        summary['missing'].append({'file': path.name, 'rules': name})
+                    else:
+                        summary['not_covered'].setdefault(name, []).append(path.name)
                 if matches and not known[category]:
-                    summary['unexpected'].append({'file': path.name, 'rules': name})
+                    other = 'malicious' if category == 'vulnerable driver' else 'vulnerable driver'
+                    item = {'file': path.name, 'rules': name,
+                            'catalog': f'sample of category {other}' if known[other] else 'not listed in the catalog'}
+                    summary['unexpected' if covered is None else 'cross_matches'].append(item)
     summary['unhydrated_policy'] = 'allowed' if args.allow_unhydrated else 'required'
     summary['validation_status'], summary['missing'] = validation_status(
         summary, any(expected['malicious'].values()), args.allow_unhydrated)
@@ -106,7 +155,14 @@ def main():
     if args.json_output:
         print(json.dumps(summary, indent=2))
     else:
-        print(f"YARA {summary['native_engine']}: {summary['scanned']} static scans; {summary['expected_matches']} known affected; {len(summary['missing'])} missing; {len(summary['unexpected'])} unexpected; {len(summary['unhydrated_lfs'])} unhydrated LFS objects.")
+        not_covered = ', '.join(f'{name}: {len(files)}' for name, files in summary['not_covered'].items()) or 'none'
+        print(f"YARA {summary['native_engine']}: {summary['scanned']} static scans; {summary['expected_matches']} known affected; "
+              f"{len(summary['missing'])} missing; {len(summary['unexpected'])} unexpected; "
+              f"{len(summary['stale_table_rows'])} stale sample table rows; {len(summary['cross_matches'])} VersionInfo cross matches; "
+              f"{len(summary['unhydrated_lfs'])} unhydrated LFS objects; samples without a VersionInfo rule: {not_covered}.")
+        for label in ('missing', 'unexpected', 'stale_table_rows', 'cross_matches'):
+            for item in summary[label]:
+                print(f"  {label}: {item['rules']}: {item['file']} {item.get('catalog', '')}".rstrip())
     return 1 if summary['validation_status'] != 'ok' else 0
 
 
