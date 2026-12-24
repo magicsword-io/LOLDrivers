@@ -18,8 +18,10 @@ LegalCopyright) of the cataloged samples. The values are read from the sample by
 `drivers/` (statically; nothing is executed). Samples with identical values share one
 rule; its `hash` meta fields list all of them, its `source` fields their catalog records.
 The renamed set skips files that carry a known name: a tag of one of these records, a
-reviewed `DetectionNames` entry or the OriginalFilename. A sample needs at least three values; samples without a VersionInfo resource get no
-VersionInfo rule and are covered by the exact-hash files only.
+reviewed `DetectionNames` entry or the OriginalFilename. A sample needs at least three values
+that are not blank, and one of them must name the driver (see below). Samples without a
+VersionInfo resource, or with nothing but version numbers, a bare copyright line and generic
+words, get no VersionInfo rule and are covered by the exact-hash files only.
 
 **Exact-hash rules** compare `hash.sha256(0, filesize)` (or SHA1/MD5) with one
 cataloged sample. The hash module hashes every scanned file in full, which makes these
@@ -69,7 +71,7 @@ rule LOLDrivers_08adabb3_7336_43de_a980_e23a55081f19_VersionInfo_0e27bec347ca005
         date = "2026-04-07"
         score = 40
     strings:
-        $a = "TKernel" wide /* anchor from InternalName "WDTKernel.sys" */
+        $a = "WDTKernel.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Dell Inc")
@@ -85,11 +87,18 @@ characters. A string like `{ <key> [1-8] <value> }` gets its atom from the key
 every PE file. About 12,000 such strings shared 235 atoms, which made these rule sets
 one of the most expensive rule families in a full scan. The strict rules therefore have:
 
-- **one anchor string**: a short fragment of one VersionInfo value, chosen so that its
-  atom is the rarest UTF-16 character pair in goodware PE files. The generator predicts
-  libyara's atom choice (best 4-byte window, the first one on ties) and looks the pairs
-  up in `utf16-bigram-frequencies.tsv`, a table of pair frequencies in 16,000 goodware
-  PE files (`build-bigram-table.py` rebuilds it)
+- **one anchor string**: the complete VersionInfo value that names the driver. The first
+  choice is the file name (OriginalFilename, InternalName), then the product name or the
+  description, then the company or the copyright line. The value must contain a specific
+  word: version numbers, bare copyright lines and generic words (`GENERIC_WORDS`, e.g.
+  "Windows (R) Win 7 DDK driver" or "driver.sys") are never used. If no value qualifies,
+  the sample gets no VersionInfo rule: no rule is better than one that hangs on `"C)"`.
+  The validator (`generated_safety.py`) enforces this for every rule
+- **a check of the atom**: the generator predicts libyara's atom choice (best 4-byte window,
+  the first one on ties) and looks it up in `utf16-bigram-frequencies.tsv`, the UTF-16
+  character pair frequencies in 16,000 goodware PE files (`build-bigram-table.py` rebuilds
+  it). Between equally good values the one with the rarer atom wins, and a file name with a
+  very common atom gives way to a product name. Values are never cut to get a rarer atom
 - **VersionInfo checks** that only run after the anchor matched:
   `for any vi in pe.version_info_list : (vi.key == "K" and vi.value startswith "V")`.
   `pe.version_info_list` holds the entries of all VERSIONINFO resources (some drivers
@@ -101,11 +110,12 @@ one of the most expensive rule families in a full scan. The strict rules therefo
   selective anyway. Values with other non-ASCII Latin-1 characters (the copyright sign
   etc.) are compared in the libyara form (one byte) and the YARA-X form (UTF-8)
 
-Measured on 3 GB of goodware PE files inside a large production rule set (libyara
-4.5.4): the strict sets added 10.6% to the scan time with the earlier strings and 0.3%
-with this form; their atom hits dropped from 81.5 million to 160,000 per GB. On a
-goodware image (21,476 PE files) and a malware collection (79,037 files) they match the
-same files as the earlier strings, and every rule matches the samples it was built from.
+Measured on 1.5 GB of goodware PE files (2,586 files) inside a large production rule set
+(libyara 4.5.4): the strict sets took 6.0% of the scan time with the earlier strings and
+0.6% with this form; their atom hits dropped from 80 million to 11 million per GB. Cut-out
+fragments with rarer atoms would take 0.2%, but they match too often in logs, registry
+hives and page files. On a goodware image (21,476 PE files) the strict rules match nothing,
+and every rule matches the samples it was built from.
 
 The non-strict files keep the `{ <key> [1-8] <value> }` strings without the MZ and size
 conditions: they are meant for data in which the driver does not start at offset 0.

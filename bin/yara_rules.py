@@ -4,10 +4,11 @@ Two kinds of rules:
 
 - VersionInfo rules (the five established rule files). They use the PE VersionInfo
   values of the known samples, read statically from the sample bytes in drivers/.
-  Strict sets check whole PE files: one selective anchor string plus
+  Strict sets check whole PE files: one anchor string, the complete name of the driver, plus
   pe.version_info_list checks. Non-strict sets search the UTF-16 key/value pairs
   anywhere in the data, which also finds embedded drivers and drivers in memory images.
-  No VersionInfo rule hashes the scanned file.
+  No VersionInfo rule hashes the scanned file. A sample whose values do not name the driver
+  (only version numbers, a bare copyright line, generic words) gets no VersionInfo rule.
 - Exact-hash rules (separate files under hash-only/). hash.<alg>(0, filesize) for every
   sample. The hash module hashes every scanned file in full, so these files are expensive
   in a general-purpose YARA scan; hash scanners should use detections/hashes/ instead.
@@ -44,7 +45,7 @@ VERSION_INFO_KEYS = (
     "FileDescription", "CompanyName", "FileVersion", "ProductVersion",
     "InternalName", "ProductName", "OriginalFilename", "LegalCopyright",
 )
-# A rule needs at least this many non-empty VersionInfo values
+# A rule needs at least this many VersionInfo values that are not empty or blank
 MIN_VALUES = 3
 # Samples without a VersionInfo rule (see the generator README)
 SKIP_SAMPLES = {
@@ -64,8 +65,41 @@ COPIED_VERSION_INFO = {
 }
 # Signs the drivers that vendors submit to Microsoft, with or without the vendor's signature
 MICROSOFT_DRIVER_SIGNER = "Microsoft Windows Hardware Compatibility Publisher"
-# Longest anchor fragment (characters) taken from a VersionInfo value
-ANCHOR_MAX_CHARS = 16
+# Values that can be the anchor string of a rule, in order of preference: (keys, minimum length,
+# minimum number of characters in words that are not generic). Versions are never an anchor.
+ANCHOR_TIERS = (
+    (("OriginalFilename", "InternalName"), 8, 4),
+    (("ProductName", "FileDescription"), 8, 4),
+    (("OriginalFilename", "InternalName", "ProductName", "FileDescription"), 6, 3),  # "hax.sys", "DBUtil"
+    (("CompanyName", "LegalCopyright"), 8, 4),
+)
+# A file name whose atom occurs more often than this (per GB of PE files) gives way to a
+# product name or description with a rarer atom
+COMMON_ATOM_RATE = 30000
+# Words that say nothing about which driver it is: legal forms, platforms, driver terms and
+# words that several unrelated vendors use in their VersionInfo values
+GENERIC_WORDS = frozenset("""
+    a access adapter advanced agent all amd64 an and anti antivirus any api app application audio auto
+    based binary bios bit build built bus by c center check class client co code codename com common
+    communication company component components config configuration console control controller copyright
+    core corp corporation cpu custom data ddk debug debugger default description desktop dev development
+    device devices diagnostic diagnostics direct disk display dll driver drivers drv dynamic edition
+    endpoint engine event exe executable explorer extension file files filter firewall flash for framework
+    free from function general generic gmbh graphics guest handler hardware helper hook host http i i386
+    ia64 image in inc incorporated inf information input install installer integration interface internal
+    internet io is kernel key keyboard kit kits kmdf layer library limited link llc llp loader local log
+    longhorn ltd machine malware management manager map mapping media memory message microsoft mode module
+    monitor monitoring mouse n name native net network networking nt o object of on open operating or org
+    os output package patch pc pci performance physical platform plugin pnp port portable ports power
+    private process processor product products program project protection protocol provider proxy public r
+    raw read reader realtime registry release remote reserved resource resources right rights rootkit
+    runtime s safe sample script sdk secure security sensor serial server service services session set
+    setup shared shell simple socket software source standard storage stream suite support sys system
+    systems tdi technologies technology temperature test text the to todo tm tool toolkit tools tracing
+    transport type unicode uninstall universal update updater usb used user util utilities utility version
+    video view viewer virtual visual wan wdf wdk wdm web wfp win win10 win2k win32 win64 win7 win8 winddk
+    window windows with wpp write www x64 x86 xp year your
+""".split())
 # The old strings had no terminator, so they also matched longer values ("1.0" in
 # "1.0.5", "NTIOLib" in "NTIOLib for MSIFrequency_CC"); `startswith` keeps that meaning.
 VALUE_OPERATOR = "startswith"
@@ -259,31 +293,39 @@ def is_latin1(value):
     return all(ord(c) < 0x100 for c in value)
 
 
+def specific_characters(value):
+    """Characters of `value` in words that are neither generic nor a number or version."""
+    return sum(len(word) for word in re.findall(r"[a-z0-9]+", value.lower())
+               if word not in GENERIC_WORDS and not re.fullmatch(r"v?[0-9]+[a-z]?|[0-9]+bit", word))
+
+
+def names_driver(value, min_length=ANCHOR_TIERS[2][1], min_specific=ANCHOR_TIERS[2][2]):
+    """Whether a complete VersionInfo value is a usable string: printable ASCII, long enough
+    and with a specific word. The defaults are the lowest limits of ANCHOR_TIERS."""
+    return (len(value) >= min_length and all(" " <= c <= "~" for c in value)
+            and specific_characters(value) >= min_specific)
+
+
 def choose_anchor(pairs, bigrams):
-    """Pick the fragment of a VersionInfo value whose libyara atom is the rarest UTF-16
-    bigram. The fragment starts with that bigram and is extended as long as libyara keeps
-    it as the atom. Returns (key, value, fragment bytes, expected hits/GB) or None."""
+    """The complete VersionInfo value (without surrounding blanks) that serves as the string of
+    a rule: the file name of the driver, else its product name or description, else the
+    company. Within a tier, and instead of a file name with a very common atom, the value with
+    the rarest libyara atom wins. Values are never cut: a fragment such as "C)" or "Z, s" has a
+    rare atom but means nothing.
+
+    Returns (key, value, expected hits/GB), or None if no value names the driver; such a
+    sample gets no VersionInfo rule."""
+    values = {key: value.strip() for key, value in pairs}
     best = None
-    for key_rank, (key, value) in enumerate(pairs):
-        if not is_latin1(value):
-            continue
-        raw = value.encode("latin-1")
-        for i in range(len(raw) - 1):
-            bigram = raw[i:i + 2]
-            end = i + 2
-            for j in range(i + 3, min(len(raw), i + ANCHOR_MAX_CHARS) + 1):
-                if libyara_wide_atom(raw[i:j]) != bigram:
-                    break
-                end = j
-            # no trailing blanks (cutting the end never changes the atom at the start)
-            while end > i + 2 and raw[end - 1:end] == b" ":
-                end -= 1
-            candidate = (bigram_rate(bigram, bigrams), -(end - i), key_rank, i)
-            if best is None or candidate < best[0]:
-                best = (candidate, key, value, raw[i:end])
-    if best is None:
-        return None
-    return best[1], best[2], best[3], best[0][0]
+    for tier, (keys, min_length, min_specific) in enumerate(ANCHOR_TIERS):
+        if best and (tier > 1 or best[0] <= COMMON_ATOM_RATE):
+            break
+        for rank, key in enumerate(keys):
+            value = values.get(key, "")
+            if names_driver(value, min_length, min_specific):
+                candidate = (bigram_rate(libyara_wide_atom(value.encode("ascii")), bigrams), tier, rank, key, value)
+                best = min(best or candidate, candidate)
+    return best and (best[3], best[4], best[0])
 
 
 # --- rule text ---------------------------------------------------------------------
@@ -343,26 +385,19 @@ def pair_hex_string(key, value):
 def strict_detection(pairs, condition_prefix, condition_suffixes, bigrams):
     """Strings and condition lines of a strict VersionInfo rule.
 
-    - values with characters < 0x100: pe.version_info_list checks, plus one anchor string
-      (a fragment of a value with the rarest atom) when no other string is present
+    - one anchor string, the complete value that names the driver (see choose_anchor)
+    - values with characters < 0x100: pe.version_info_list checks
     - values with characters >= 0x100 (CJK etc.): UTF-16 key/value hex strings; libyara's
-      pe module only keeps the low byte of each character, and their atoms are selective
-
-    Returns (string lines, condition lines) or None if no anchor can be built."""
-    strings, checks = [], []
+      pe module only keeps the low byte of each character"""
+    key, value, _rate = choose_anchor(pairs, bigrams)
+    strings = ['$a = "%s" wide /* %s */' % (yara_escape(value.encode("ascii")), key)]
+    checks = []
     for key, value in pairs:
         if is_latin1(value) and is_latin1(key):
             checks.append(version_info_check(key, value))
         else:
             strings.append("$p%d = %s /* %s %s */" % (
-                len(strings) + 1, pair_hex_string(key, value), comment_text(key), comment_text(value)))
-    if not strings:
-        anchor = choose_anchor(pairs, bigrams)
-        if anchor is None:
-            return None
-        key, value, fragment, _rate = anchor
-        strings.append('$a = "%s" wide /* anchor from %s "%s" */' % (
-            yara_escape(fragment), comment_text(key), comment_text(value)))
+                len(strings), pair_hex_string(key, value), comment_text(key), comment_text(value)))
     condition = ["%sall of them" % condition_prefix]
     condition += ["and %s" % check for check in checks]
     condition += condition_suffixes
@@ -456,6 +491,17 @@ def identifier(value):
 
 # --- rule sets ---------------------------------------------------------------------
 
+def rule_values(version_info):
+    """The VersionInfo values of a sample as used in rules, with blank values as empty, or None
+    if they cannot make a rule: too few values, or none that names the driver."""
+    if version_info is None:
+        return None
+    values = tuple(value if value.strip() else "" for value in version_info)
+    if sum(1 for value in values if value) < MIN_VALUES or not choose_anchor(zip(VERSION_INFO_KEYS, values), {}):
+        return None
+    return values
+
+
 def versioninfo_rules(records, category, binaries, *, strict, renamed=False, bigrams=None):
     """VersionInfo rules for all active samples of a category with a file in drivers/
     (`binaries`, see load_binaries). Samples with identical VersionInfo values share one rule."""
@@ -468,11 +514,10 @@ def versioninfo_rules(records, category, binaries, *, strict, renamed=False, big
             continue
         for sample in detection_record(record)["KnownVulnerableSamples"]:
             binary = next((index[(a, sample[a].lower())] for a in RAW if a in sample and (a, sample[a].lower()) in index), None)
-            if binary is None or binary.name in SKIP_SAMPLES or binary.version_info is None:
+            values = rule_values(binary.version_info) if binary and binary.name not in SKIP_SAMPLES else None
+            if values is None:
                 continue
-            if sum(1 for value in binary.version_info if value) < MIN_VALUES:
-                continue
-            members = groups.setdefault(binary.version_info, {})
+            members = groups.setdefault(values, {})
             members.setdefault(binary.hashes["SHA256"], (record, sample, binary))
     if strict and groups and bigrams is None:
         bigrams = load_bigram_table()
@@ -500,8 +545,6 @@ def versioninfo_rules(records, category, binaries, *, strict, renamed=False, big
             suffixes.append(exclusion)
         if strict:
             detection = strict_detection(pairs, prefix, suffixes, bigrams)
-            if detection is None:
-                continue
         else:
             detection = loose_detection(pairs)
         meta = [("description", description("versioninfo", category, file_names, renamed, copied)),

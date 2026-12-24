@@ -13,7 +13,7 @@ rule LOLDrivers_00561455_9da1_4f0c_8564_e4c99b716a74_VersionInfo_090d409f86430e0
         date = "2024-09-10"
         score = 85
     strings:
-        $a = ",Ltd." wide /* anchor from CompanyName "Pinchins Technology Co.,Ltd." */
+        $a = "RWTKrl.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 1200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RWTKrl")
@@ -37,6 +37,7 @@ rule LOLDrivers_11a73c42_26aa_446b_8560_43eecb265091_VersionInfo_e1123b59a801e24
         date = "2024-09-10"
         score = 85
     strings:
+        $a = "dwadsafeload.sys" wide /* OriginalFilename */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]a25b3762ef7aa0527d8f719aa852 } /* FileDescription  */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]566e1753fe76517f517fdc7ed1798062096750966c51f853 } /* CompanyName  */
         $p3 = { 500072006f0064007500630074004e0061006d006500[1-8]fe76517f3b4ea8523296a15ffb7cdf7e } /* ProductName  */
@@ -62,7 +63,7 @@ rule LOLDrivers_45a31a17_f78d_48ec_beba_74f6bfc5f96e_VersionInfo_2f43f4251be4d72
         date = "2024-09-10"
         score = 85
     strings:
-        $a = "cYh]" wide /* anchor from FileDescription "The WinDivert 2.2 driver [URL: https://reqrypt.org/windivert.html] [Bitcoin: 1C5vZVSbizPeZ8ydTYhUfm4LA2cNwBfcYh]" */
+        $a = "The WinDivert 2.2 driver [URL: https://reqrypt.org/windivert.html] [Bitcoin: 1C5vZVSbizPeZ8ydTYhUfm4LA2cNwBfcYh]" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "The WinDivert 2.2 driver [URL: https://reqrypt.org/windivert.html] [Bitcoin: 1C5vZVSbizPeZ8ydTYhUfm4LA2cNwBfcYh]")
@@ -86,7 +87,7 @@ rule LOLDrivers_4c4e7664_af86_4483_858a_f59346f3d304_VersionInfo_930da474a6d1be9
         date = "2024-09-10"
         score = 85
     strings:
-        $a = ",Ltd." wide /* anchor from CompanyName "Pinchins Technology Co.,Ltd." */
+        $a = "RWTKrl.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 700KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RWTKrl")
@@ -110,7 +111,7 @@ rule LOLDrivers_51a44484_8bcc_4150_8b94_4a755cff0af8_VersionInfo_b4f33ffef069c18
         date = "2024-09-10"
         score = 85
     strings:
-        $a = "2k" wide /* anchor from CompanyName "Chingachguk & Denger2k" */
+        $a = "vusbbus.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 700KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Virtual USB bus driver")
@@ -138,7 +139,7 @@ rule LOLDrivers_636d30fd_2b95_4dc2_a413_be0e43d1482c_VersionInfo_06eccd102c91059
         date = "2024-08-28"
         score = 85
     strings:
-        $a = "c) Cro" wide /* anchor from LegalCopyright "(c) CrowdStrike, Inc. All rights reserved." */
+        $a = "CrowdStrike Falcon Sensor" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 2200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CrowdStrike Falcon Sensor Driver")
@@ -163,6 +164,7 @@ rule LOLDrivers_65458077_861e_4423_b446_2a9c7afe44b5_VersionInfo_8284c8676cc22c4
         date = "2026-06-16"
         score = 85
     strings:
+        $a = "tdevflt.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
         uint16(0) == 0x5a4d and filesize < 2300KB and all of them
@@ -187,7 +189,7 @@ rule LOLDrivers_70acea34_7ed2_42d5_885c_eca3c2de640c_VersionInfo_42b22faa489b5de
         date = "2023-03-04"
         score = 85
     strings:
-        $a = "e5 Dri" wide /* anchor from FileDescription "Sense5 Driver" */
+        $a = "Sense5 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 4400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sense5 Driver")
@@ -208,7 +210,7 @@ rule LOLDrivers_70acea34_7ed2_42d5_885c_eca3c2de640c_VersionInfo_7f4555a940ce115
         date = "2023-03-04"
         score = 85
     strings:
-        $a = "e5 Dri" wide /* anchor from FileDescription "Sense5 Driver" */
+        $a = "Sense5 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 4500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sense5 Driver")
@@ -230,7 +232,7 @@ rule LOLDrivers_7ce8fb06_46eb_4f4f_90d5_5518a6561f15_VersionInfo_0052aa88e42055a
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "r64.sys" wide /* anchor from InternalName "gmer64.sys" */
+        $a = "gmer64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GMER Driver http://www.gmer.net")
@@ -276,7 +278,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_008fa89822b7a1f
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -313,7 +315,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_06ddf49ac8e06e6
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -351,7 +353,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_0740359baef32cb
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -390,7 +392,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_07beac65e28ee12
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -453,7 +455,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_082a79311da64b6
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -507,7 +509,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_0aab2deae90717a
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -533,7 +535,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_28f5aa194a38468
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -557,7 +559,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_2faf95a3405578d
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from ProductName "mimidrv (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "2.0.0.0")
@@ -579,7 +581,7 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_30e083cd7616b1b
         date = "2023-05-22"
         score = 85
     strings:
-        $a = "z)" wide /* anchor from FileDescription "mimidrv for Windows (mimikatz)" */
+        $a = "mimidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "mimidrv for Windows (mimikatz)")
@@ -590,25 +592,6 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_30e083cd7616b1b
         and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith "mimidrv (mimikatz)")
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "mimidrv.sys")
         and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith "Copyright (c) 2007 - 2013 gentilkiwi (Benjamin DELPY)")
-}
-
-rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_773b4a1efb9932dd5116c93d06681990759343dfe13c0858d09245bc610d5894 {
-    meta:
-        description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - mimidrv.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
-        author = "Florian Roth"
-        reference = "https://github.com/magicsword-io/LOLDrivers"
-        source = "yaml/87752fb8-e9f6-4235-91e2-c4343677d817.yaml"
-        category = "malicious"
-        hash = "773b4a1efb9932dd5116c93d06681990759343dfe13c0858d09245bc610d5894"
-        date = "2023-05-22"
-        score = 85
-    strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2007 - 2017 " */
-    condition:
-        uint16(0) == 0x5a4d and filesize < 100KB and all of them
-        and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "2.1.1.0")
-        and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "2.1.1.0")
-        and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith "Copyright (c) 2007 - 2017 ")
 }
 
 rule LOLDrivers_892292f9_b87c_40a5_80e5_8c9b02914e8b_VersionInfo_06a0ec9a316eb89cb041b1907918e3ad3b03842ec65f004f6fa74d57955573a4 {
@@ -628,7 +611,7 @@ rule LOLDrivers_892292f9_b87c_40a5_80e5_8c9b02914e8b_VersionInfo_06a0ec9a316eb89
         date = "2023-02-28"
         score = 85
     strings:
-        $a = ".7600.1172" wide /* anchor from FileVersion "6.1.7600.1172" */
+        $a = "wantd.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WAN Transport Driver")
@@ -653,7 +636,7 @@ rule LOLDrivers_93740202_930c_4ab4_8603_8ec9532c5415_VersionInfo_1485c0ed3e875cb
         date = "2023-06-05"
         score = 85
     strings:
-        $a = "(winblue_rtm." wide /* anchor from FileVersion "6.3.9600.16384 (winblue_rtm.130821-1623)" */
+        $a = "WinTapix.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 1200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Windows Kernel Executive Module")
@@ -677,7 +660,7 @@ rule LOLDrivers_93740202_930c_4ab4_8603_8ec9532c5415_VersionInfo_f6c316e2385f269
         date = "2023-06-05"
         score = 85
     strings:
-        $a = "T2.SYS" wide /* anchor from InternalName "SRVNET2.SYS" */
+        $a = "SRVNET2.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Server Network driver")
@@ -717,7 +700,7 @@ rule LOLDrivers_9c3c6e89_3916_498f_81e5_da057ab3ed42_VersionInfo_06c5ebd0371342d
         date = "2023-04-22"
         score = 85
     strings:
-        $a = "t? Win" wide /* anchor from ProductName "Microsoft? Windows? Operating System" */
+        $a = "windbg.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 6600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Windows GUI symbolic debugger")
@@ -741,7 +724,7 @@ rule LOLDrivers_9e0a1bae_6509_41fd_a5bf_dfe6cf388682_VersionInfo_206006a11f233b9
         date = "2024-09-10"
         score = 85
     strings:
-        $a = "WFP Dri" wide /* anchor from FileDescription "NetFilter SDK WFP Driver (WPP)" */
+        $a = "NetFilter SDK WFP Driver (WPP)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NetFilter SDK WFP Driver (WPP)")
@@ -765,7 +748,7 @@ rule LOLDrivers_a22104a8_126d_449f_ba3e_28678c60c587_VersionInfo_81c7bb39100d358
         date = "2023-02-28"
         score = 85
     strings:
-        $a = "790.938" wide /* anchor from FileVersion "5.2.3790.938" */
+        $a = "wantd.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WAN Transport Driver")
@@ -789,7 +772,7 @@ rule LOLDrivers_a2a53148_ff02_4d63_9269_e47966431c62_VersionInfo_a188993dd8cac66
         date = "2026-10-15"
         score = 85
     strings:
-        $a = "-X thi" wide /* anchor from FileDescription "HeySafe-X thin protection filter driver" */
+        $a = "heysafe_drv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HeySafe-X thin protection filter driver")
@@ -813,7 +796,7 @@ rule LOLDrivers_a5ebba11_5a31_48d2_9c6d_78bba397edf1_VersionInfo_fd223833abffa9c
         date = "2023-03-04"
         score = 85
     strings:
-        $a = "Ie Vid" wide /* anchor from FileDescription "PCIe Video Capture" */
+        $a = "PcieCubed.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PCIe Video Capture")
@@ -836,7 +819,7 @@ rule LOLDrivers_aa687f89_4f3b_4b59_b64e_fee5e2ae2310_VersionInfo_6908ebf52eb19c6
         date = "2023-02-28"
         score = 85
     strings:
-        $a = ".7600.938" wide /* anchor from FileVersion "6.1.7600.938" */
+        $a = "wantd.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WAN Transport Driver")
@@ -860,7 +843,7 @@ rule LOLDrivers_af153e7c_13fa_4a40_a095_00726ad6d783_VersionInfo_1a74c2bde0c9a76
         date = "2024-09-10"
         score = 85
     strings:
-        $a = ",Ltd." wide /* anchor from CompanyName "Pinchins Technology Co.,Ltd." */
+        $a = "RWTKrl.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RWTKrl")
@@ -884,7 +867,7 @@ rule LOLDrivers_bd5bc879_6602_4338_938e_0873f71bd3d0_VersionInfo_cacaf0698c6371f
         date = "2026-09-08"
         score = 85
     strings:
-        $a = "hdump Port Drive" wide /* anchor from FileDescription "SD Crashdump Port Driver" */
+        $a = "ampg.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SD Crashdump Port Driver")
@@ -911,7 +894,7 @@ rule LOLDrivers_c2e98102_2055_48f0_9449_3e7a7f2c0ffe_VersionInfo_2c1b65c2988b337
         date = "2024-08-28"
         score = 85
     strings:
-        $a = "TDI Dri" wide /* anchor from FileDescription "Internet Download Manager TDI Driver" */
+        $a = "idmtdi.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 2300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Internet Download Manager TDI Driver")
@@ -936,6 +919,7 @@ rule LOLDrivers_c2e98102_2055_48f0_9449_3e7a7f2c0ffe_VersionInfo_2cd7a0c4e8d2440
         date = "2024-08-28"
         score = 85
     strings:
+        $a = "cyvrlpc.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
         uint16(0) == 0x5a4d and filesize < 2200KB and all of them
@@ -949,25 +933,6 @@ rule LOLDrivers_c2e98102_2055_48f0_9449_3e7a7f2c0ffe_VersionInfo_2cd7a0c4e8d2440
         and not for any sig in pe.signatures : (sig.subject contains "Palo Alto Networks" or sig.subject contains "Microsoft Windows Hardware Compatibility Publisher")
 }
 
-rule LOLDrivers_c7f94129_f95f_4848_b1ab_68aae24275e7_VersionInfo_501ea082774f29adc752887402af6df0edf49bf7b3816b93f6e52c06a79685bc {
-    meta:
-        description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - kernel_utility_driver64.sys, kernel_utility_driver32.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
-        author = "Florian Roth"
-        reference = "https://github.com/magicsword-io/LOLDrivers"
-        source = "yaml/c7f94129-f95f-4848-b1ab-68aae24275e7.yaml"
-        category = "malicious"
-        hash = "501ea082774f29adc752887402af6df0edf49bf7b3816b93f6e52c06a79685bc"
-        hash = "962fb670510807fd5cab3a6e6f886aeb2b925c42054c29fa02f67011be935954"
-        date = "2026-08-28"
-        score = 85
-    strings:
-        $p1 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d003200300032003600 } /* LegalCopyright ???? (C) 2010-2026 */
-    condition:
-        uint16(0) == 0x5a4d and filesize < 100KB and all of them
-        and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "1,5026,1000,127")
-        and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "1,5026,1000,127")
-}
-
 rule LOLDrivers_ca1e8664_841f_4e4b_9e67_3f515cc249c6_VersionInfo_b0eb4d999e4e0e7c2e33ff081e847c87b49940eb24a9e0794c6aa9516832c427 {
     meta:
         description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - ndislan.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
@@ -979,7 +944,7 @@ rule LOLDrivers_ca1e8664_841f_4e4b_9e67_3f515cc249c6_VersionInfo_b0eb4d999e4e0e7
         date = "2023-02-28"
         score = 85
     strings:
-        $a = ".7600.1421" wide /* anchor from FileVersion "6.1.7600.1421" */
+        $a = "ndislan.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MS LAN Driver")
@@ -1003,7 +968,7 @@ rule LOLDrivers_cea8bd08_a3c5_4ae1_a568_387b909ada67_VersionInfo_146b8f4fc91a491
         date = "2024-09-10"
         score = 85
     strings:
-        $a = ",Ltd." wide /* anchor from CompanyName "Pinchins Technology Co.,Ltd." */
+        $a = "RWTKrl.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RWTKrl")
@@ -1029,6 +994,7 @@ rule LOLDrivers_eef1fcf4_8c54_420b_8d38_9c5f95129dcc_VersionInfo_96bf3ee7c6673b6
         date = "2023-02-28"
         score = 85
     strings:
+        $a = "ntbio.sys" wide /* InternalName */
         $p1 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]4872436740620967200028004300290020003200300030003300 } /* LegalCopyright ???? (C) 2003 */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them

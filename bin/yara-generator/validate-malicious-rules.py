@@ -4,8 +4,8 @@
 - exact-hash rule files must match every known sample of their category
 - VersionInfo rule files must match every sample they were built from (listed in their
   `hash` meta fields) and every sample in which libyara itself finds enough VersionInfo
-  values for a rule; the other samples are reported as not covered (the exact-hash files
-  cover them)
+  values for a rule, one of them naming the driver; the other samples are reported as not
+  covered (the exact-hash files cover them)
 - the row of every scanned catalog sample in the sample table, from which CI regenerates
   the rules, must agree with the sample bytes
 - a match of an exact-hash rule file on any other file is unexpected (failure); matches of
@@ -29,8 +29,8 @@ import yara
 from detection_generation import REPO, YARA_PATHS, yara_text
 from generated_safety import OutputValidator
 from indicator_safety import RAW, detection_record, load_catalog
-from yara_rules import (LFS_POINTER, MIN_VALUES, SKIP_SAMPLES, VERSION_INFO_KEYS, active_hashes, copied_vendor,
-                        load_binaries, load_binary, read_sample_table, table_row)
+from yara_rules import (LFS_POINTER, SKIP_SAMPLES, VERSION_INFO_KEYS, active_hashes, copied_vendor,
+                        load_binaries, load_binary, read_sample_table, rule_values, table_row)
 
 PE_MODULE = yara.compile(source='import "pe" rule pe_module { condition: true }')
 
@@ -41,14 +41,15 @@ def meta_hashes(path):
 
 
 def needs_versioninfo_rule(path, data, version_info, kind):
-    """Whether a VersionInfo rule file must cover this sample. libyara counts the values,
+    """Whether a VersionInfo rule file must cover this sample. libyara reads the values,
     so a parser or generator fault that drops rules cannot hide itself."""
     if path.name in SKIP_SAMPLES or kind == 'loose' and version_info and copied_vendor(version_info):
         return False
     modules = []
     PE_MODULE.match(data=data, modules_callback=lambda module: modules.append(module) or yara.CALLBACK_CONTINUE)
     values = next((m.get('version_info') for m in modules if m.get('module') == 'pe'), None) or {}
-    return sum(1 for key in VERSION_INFO_KEYS if values.get(key)) >= MIN_VALUES
+    values = [values.get(key, b'') for key in VERSION_INFO_KEYS]
+    return rule_values([v.decode('latin-1') if isinstance(v, bytes) else v for v in values]) is not None
 
 
 def validation_status(summary, malicious_samples_expected, allow_unhydrated):

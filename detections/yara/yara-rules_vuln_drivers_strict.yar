@@ -19,7 +19,7 @@ rule LOLDrivers_0144dbef_1da8_406c_8e35_7afee57dc471_VersionInfo_1e42c8cb410a7ed
         date = "2025-03-26"
         score = 40
     strings:
-        $a = "c) Cro" wide /* anchor from LegalCopyright "(c) CrowdStrike, Inc. All rights reserved." */
+        $a = "CrowdStrike Falcon Sensor" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 2200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CrowdStrike Falcon Sensor Driver")
@@ -44,7 +44,7 @@ rule LOLDrivers_02bbc006_a4a4_438f_9b6c_4382303f6b45_VersionInfo_33da2ce240b4559
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 EVGA Corp. All rights reserved." */
+        $a = "EVGA Low-Level Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EVGA Low-Level Driver")
@@ -65,7 +65,7 @@ rule LOLDrivers_02e4a30f_8aa8_4ff0_8e02_1bff1d0f088f_VersionInfo_4ae42c1f11a98de
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "kUpdDrv" wide /* anchor from FileDescription "AsrAutoChkUpdDrv_1_0_32 Driver" */
+        $a = "AsrAutoChkUpdDrv_1_0_32.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsrAutoChkUpdDrv_1_0_32 Driver")
@@ -89,7 +89,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_0b2ad05939b0aab
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -113,7 +113,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_0b542e47248611a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -137,7 +137,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_0cd4ca335155062
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -161,7 +161,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_0f016c80c4938fb
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -185,7 +185,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_0f17e5cfc5bdd74
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -209,7 +209,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_1023dcd4c80db19
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -233,7 +233,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_1078af0c70e03ac
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -257,7 +257,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_1273b74c3c1553e
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -281,7 +281,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_14adbf0bc43414a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -305,7 +305,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_17687cba00ec2c9
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -329,7 +329,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_19d0fc91b70d7a7
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -353,7 +353,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_1a42ebde59e8f63
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -377,7 +377,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_2594b3ef3675ca3
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -401,7 +401,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_2732050a7d836ae
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -425,7 +425,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_2ce81759bfa2369
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -449,7 +449,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_34e0364a4952d91
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -473,7 +473,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_36e3127f045ef1f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -497,7 +497,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_3b6e85c8fed9e39
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -521,7 +521,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_4da08c0681fbe02
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -545,7 +545,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_5bd41a29cbba0d2
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -569,7 +569,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_65008817eb97635
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -593,7 +593,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_6e0aa67cfdbe27a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -617,7 +617,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_6fb5bc9c51f6872
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -641,7 +641,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_7ad0ab23023bc50
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -665,7 +665,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_7d43769b353d630
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -689,7 +689,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_86a1b1bacc0c513
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -713,7 +713,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_8cfd5b2102fbc77
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -737,7 +737,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_94911fe6f2aba96
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -761,7 +761,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_9a54ef5cfbe6db5
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -785,7 +785,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_a2f45d95d54f4e1
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -809,7 +809,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_a5a50449e2cc4d0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -833,7 +833,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_aaa3459bcac2542
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -857,7 +857,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_ad8ffccfde782bc
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2020 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -881,7 +881,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_be8dd2d39a52764
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -905,7 +905,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_d5c4ff35eaa74cc
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2018 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -929,7 +929,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_dcb815eb8e90166
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -953,7 +953,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_e2e79f1e696f27f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -977,7 +977,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_e4522e2cfa0b1f5
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -1001,7 +1001,7 @@ rule LOLDrivers_043773c5_120a_4c6b_8485_8f1f5c47fd3e_VersionInfo_ebe2e9ec6d5d94c
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast anti rootkit")
@@ -1025,7 +1025,7 @@ rule LOLDrivers_04d377f9_36e0_42a4_8d47_62232163dc68_VersionInfo_3d23bdbaf990525
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "h, Inc" wide /* anchor from CompanyName "DT Research, Inc." */
+        $a = "iomem.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DTR Kernel mode driver")
@@ -1049,7 +1049,7 @@ rule LOLDrivers_04d377f9_36e0_42a4_8d47_62232163dc68_VersionInfo_dd4a1253d47de14
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "h, Inc" wide /* anchor from CompanyName "DT Research, Inc." */
+        $a = "iomem.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DTR Kernel mode driver")
@@ -1074,7 +1074,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_075de997497262a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2020" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1099,7 +1099,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_16a2e578bc8683f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2021" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1124,7 +1124,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_1b00d6e5d40b1b8
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2010" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1148,7 +1148,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_30abc0cc700fdeb
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2008" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1182,7 +1182,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_3503ea284b6819f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2014" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1208,7 +1208,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_3c7e5b25a33a780
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2011" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1233,7 +1233,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_3ff39728f1c11d1
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2010" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1257,7 +1257,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_440883cd9d6a76d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2021" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1281,15 +1281,13 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_77950e2a40ac044
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2014" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
-        and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "                ")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Sysinternals - www.sysinternals.com")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "15.00")
         and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "15.00")
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "procexp.sys")
-        and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith "                ")
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "procexp.Sys")
         and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith "Copyright (C) Mark Russinovich 1996-2014")
 }
@@ -1305,7 +1303,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_7a48f92a9c2d95a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2021" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1329,7 +1327,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_9b6a84f7c40ea51
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) Mar" wide /* anchor from LegalCopyright "Copyright (C) Mark Russinovich 1996-2019" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1353,7 +1351,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_bced04bdefad6a0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2005" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1377,7 +1375,7 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_VersionInfo_bdbceca41e57684
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "C) M" wide /* anchor from LegalCopyright "Copyright (C) M. Russinovich 1996-2007" */
+        $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Process Explorer")
@@ -1401,7 +1399,7 @@ rule LOLDrivers_0712c54c_69fd_41f2_950a_da678ac51246_VersionInfo_5b4f59236a9b950
         date = "2026-03-20"
         score = 40
     strings:
-        $a = "8,0" wide /* anchor from FileVersion "11,26,18,0" */
+        $a = "STProcessMonitor" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ProcessMonitor Driver")
@@ -1425,7 +1423,7 @@ rule LOLDrivers_0712c54c_69fd_41f2_950a_da678ac51246_VersionInfo_70bcec00c215fe5
         date = "2026-03-20"
         score = 40
     strings:
-        $a = ",4,0" wide /* anchor from FileVersion "11,11,4,0" */
+        $a = "STProcessMonitor" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ProcessMonitor Driver")
@@ -1449,7 +1447,7 @@ rule LOLDrivers_07c57c69_c8d7_40cf_8bcc_612671427044_VersionInfo_aa20aa2316cd6d2
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "LHelper" wide /* anchor from ProductName "TBOFLHelper" */
+        $a = "TBOFLHelper" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "TeraByte, Inc.")
@@ -1471,7 +1469,7 @@ rule LOLDrivers_080a834f_3e19_4cae_b940_a4ecf901db28_VersionInfo_33c6c622464f80a
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O64I" wide /* anchor from InternalName "HWiNFO64I.SYS" */
+        $a = "HWiNFO64I.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO IA64 Kernel Driver")
@@ -1495,7 +1493,7 @@ rule LOLDrivers_080ff223_f8e0_49c0_a7b5_e97349cf81a0_VersionInfo_c5050a2017490ff
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "HpPortIox" wide /* anchor from InternalName "HpPortIox64.sys" */
+        $a = "HpPortIox64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HpPortIo")
@@ -1519,7 +1517,7 @@ rule LOLDrivers_08adabb3_7336_43de_a980_e23a55081f19_VersionInfo_0e27bec347ca005
         date = "2026-04-07"
         score = 40
     strings:
-        $a = "TKernel" wide /* anchor from InternalName "WDTKernel.sys" */
+        $a = "WDTKernel.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Dell Inc")
@@ -1542,7 +1540,7 @@ rule LOLDrivers_08adabb3_7336_43de_a980_e23a55081f19_VersionInfo_8b695b1a430336f
         date = "2026-04-07"
         score = 40
     strings:
-        $a = "TKernel" wide /* anchor from InternalName "WDTKernel.sys" */
+        $a = "WDTKernel.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Dell Inc")
@@ -1565,7 +1563,7 @@ rule LOLDrivers_08fbd284_7ad2_466d_b55f_6d5a7d07aca5_VersionInfo_df9b2892498c688
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "GbR. All rights" wide /* anchor from LegalCopyright "Copyright (C) 2008-2025 Argotronic eGbR. All rights reserved." */
+        $a = "Argus Monitor Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Argus Monitor Hardware Access Driver")
@@ -1589,7 +1587,7 @@ rule LOLDrivers_09c46890_5aa1_4122_962e_7ed94754e710_VersionInfo_e599200c44eca5e
         date = "2025-05-28"
         score = 40
     strings:
-        $a = "M56 Mod" wide /* anchor from FileDescription "Motorola SM56 Modem WDM Driver" */
+        $a = "SmSerl64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 1200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Motorola SM56 Modem WDM Driver")
@@ -1613,7 +1611,7 @@ rule LOLDrivers_0baa833c_e4e1_449e_86ee_cafeb11f5fd5_VersionInfo_983310cdce8397c
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "innotek GmbH" */
+        $a = "vboxguest" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Guest Driver")
@@ -1637,7 +1635,7 @@ rule LOLDrivers_0baa833c_e4e1_449e_86ee_cafeb11f5fd5_VersionInfo_d53f9111a5e6c94
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "innotek GmbH" */
+        $a = "vboxguest" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Guest Driver")
@@ -1662,7 +1660,7 @@ rule LOLDrivers_0e272ccf_81e5_4612_95d2_365e7ded6eac_VersionInfo_b11db76aeab05f2
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "v13.1" wide /* anchor from FileVersion "v13.1" */
+        $a = "Shield disk filter driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Shield disk filter driver")
@@ -1686,7 +1684,7 @@ rule LOLDrivers_0e272ccf_81e5_4612_95d2_365e7ded6eac_VersionInfo_da3315363989b56
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "v13.1" wide /* anchor from FileVersion "v13.1" */
+        $a = "Shield async disk filter driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Shield async disk filter driver")
@@ -1710,6 +1708,7 @@ rule LOLDrivers_0e3b0052_18c7_4c8b_a064_a1332df07af2_VersionInfo_0b205838a8271da
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "ProxyDrv.sys" wide /* OriginalFilename */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]f7965e794e004e00a0521f9068562d00719aa8520b7a8f5e8765f64e } /* FileDescription ??NN???-?????? */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]f7965e7908ff666b496c09ff517fdc7e80622f67096750966c51f853 } /* CompanyName  */
         $p3 = { 500072006f0064007500630074004e0061006d006500[1-8]f7965e794e004e00a0521f906856 } /* ProductName ??NN??? */
@@ -1733,6 +1732,7 @@ rule LOLDrivers_0e3b0052_18c7_4c8b_a064_a1332df07af2_VersionInfo_c0e74f565237c32
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "ProxyDrv.sys" wide /* OriginalFilename */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]f7965e794e004e00a0521f9068562d00719aa8520b7a8f5e8765f64e } /* FileDescription ??NN???-?????? */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]f7965e7908ff666b496c09ff517fdc7e80622f67096750966c51f853 } /* CompanyName  */
         $p3 = { 500072006f0064007500630074004e0061006d006500[1-8]f7965e794e004e00a0521f906856 } /* ProductName ??NN??? */
@@ -1756,7 +1756,7 @@ rule LOLDrivers_0e8da43d_92e0_43f9_bc34_50a7d15b34bd_VersionInfo_f744abb99c97d98
         date = "2023-05-11"
         score = 40
     strings:
-        $a = "HP Dev" wide /* anchor from CompanyName "HP Development Company" */
+        $a = "etdsupp.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ETDi Support Driver")
@@ -1780,7 +1780,7 @@ rule LOLDrivers_0e94f1a2_beab_4adb_9687_eb2719a201c9_VersionInfo_bf8d3377fc08348
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Mellanox Technologies Ltd." */
+        $a = "MST (Mellanox Support Tools)" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MST Driver")
@@ -1804,7 +1804,7 @@ rule LOLDrivers_0f50f568_bd09_4d8a_a73d_d37bdd0a1cb6_VersionInfo_04fda396f42384d
         date = "2026-10-19"
         score = 40
     strings:
-        $a = "V4 Hel" wide /* anchor from FileDescription "OESIS V4 Helper Driver (x64)" */
+        $a = "OESIS V4 Helper Driver (x64)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "OESIS V4 Helper Driver (x64)")
@@ -1828,7 +1828,7 @@ rule LOLDrivers_0f50f568_bd09_4d8a_a73d_d37bdd0a1cb6_VersionInfo_24a4dd32b633781
         date = "2026-10-19"
         score = 40
     strings:
-        $a = "V4 Hel" wide /* anchor from FileDescription "OESIS V4 Helper Driver (x64)" */
+        $a = "OESIS V4 Helper Driver (x64)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "OESIS V4 Helper Driver (x64)")
@@ -1866,7 +1866,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_019c2955e380dd5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -1900,7 +1900,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_0484defcf1b5afb
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -1942,7 +1942,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_0d3790af5f8e5c9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -1976,7 +1976,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_0e8595217f44577
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2008,7 +2008,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_11a4b08e70ebc25
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2038,7 +2038,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_1e16a01ef44e4c5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2073,7 +2073,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_1f4d4db4abe26e7
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Win 7 DDK pro" wide /* anchor from CompanyName "Windows (R) Win 7 DDK provider" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2105,7 +2105,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_2ef7df384e93951
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Cod" wide /* anchor from CompanyName "Windows (R) Codename Longhorn DDK provider" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2129,7 +2129,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_58cb5439e34be4e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2158,7 +2158,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_6c5c6c350c8dd4c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "z.sys" wide /* anchor from InternalName "cpuz.sys" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -2182,7 +2182,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_be683cd38e64280
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "U-Z Dri" wide /* anchor from FileDescription "CPU-Z Driver" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPU-Z Driver")
@@ -2206,7 +2206,7 @@ rule LOLDrivers_0f59ce3b_20ac_41ba_8010_2abc74827eb8_VersionInfo_eaa5dae37355302
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "U-Z Dri" wide /* anchor from FileDescription "CPU-Z Driver" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPU-Z Driver")
@@ -2230,7 +2230,7 @@ rule LOLDrivers_0f64bf7a_2ef2_45ea_af7d_4e7c87d98777_VersionInfo_4e99d454a56845b
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "v7.2.4" wide /* anchor from FileVersion "v7.2.4058" */
+        $a = "PSMounterEx" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Paramount Software Image Mounting Driver")
@@ -2254,7 +2254,7 @@ rule LOLDrivers_0f749d4e_145e_4b8e_bea6_47003d228043_VersionInfo_270547552060c6f
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "IoDriver" wide /* anchor from FileDescription "ECSIoDriver" */
+        $a = "ECSIoDriver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ECSIoDriver")
@@ -2284,7 +2284,7 @@ rule LOLDrivers_10b1fc3d_c444_4885_8ca9_4b5891885507_VersionInfo_38bb9751a3a1f07
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "k64.sys" wide /* anchor from InternalName "atillk64.sys" */
+        $a = "atillk64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATI Diagnostics Hardware Abstraction Sys")
@@ -2308,7 +2308,7 @@ rule LOLDrivers_11d2230e_d9a4_5841_a508_ca8ffa827e56_VersionInfo_5aeae04dd27ff14
         date = "2026-09-19"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Beijing Huorong Network Technology Co., Ltd." */
+        $a = "sysdiag.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "System Diagnosis Toolkit")
@@ -2332,7 +2332,7 @@ rule LOLDrivers_12998ebb_8c74_4e44_89a2_2a71c0f6e92b_VersionInfo_d89938a469e8e4b
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "GmbH & Co. KG" wide /* anchor from CompanyName "Beckhoff Automation GmbH & Co. KG" */
+        $a = "TcRouter" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 2500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TwinCAT Router Server")
@@ -2355,7 +2355,7 @@ rule LOLDrivers_12998ebb_8c74_4e44_89a2_2a71c0f6e92b_VersionInfo_e0c58531501d617
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Beckhoff Automation GmbH" */
+        $a = "TwinCAT IO Server" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 1100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TwinCAT IO Server")
@@ -2378,7 +2378,7 @@ rule LOLDrivers_13637210_2e1c_45a4_9f76_fe38c3c34264_VersionInfo_a4680fabf606d65
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "HpPortIox" wide /* anchor from InternalName "HpPortIox64.sys" */
+        $a = "HpPortIox64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HpPortIo")
@@ -2401,7 +2401,7 @@ rule LOLDrivers_137daca4_0d7b_48aa_8574_f7eb6ad02526_VersionInfo_22be05095534766
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Ser" wide /* anchor from CompanyName "Windows (R) Server 2003 DDK provider" */
+        $a = "speedfan.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SpeedFan Device Driver")
@@ -2426,7 +2426,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_28a5194e1fe9285
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2451,7 +2451,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_4a0d0034f6deabb
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2476,7 +2476,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_5c655642fd64e51
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2501,7 +2501,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_7e81beae78e1ddb
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2525,7 +2525,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_909de5f21837ea2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2549,7 +2549,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_9b1ac756e35f795
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2573,7 +2573,7 @@ rule LOLDrivers_13973a71_412f_4a18_a2a6_476d3853f8de_VersionInfo_f6cd7353cb6e86e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ryzen Master Ser" wide /* anchor from FileDescription "AMD Ryzen Master Service Driver" */
+        $a = "AMD Ryzen Master Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Ryzen Master Service Driver")
@@ -2597,6 +2597,7 @@ rule LOLDrivers_13d67487_8c65_47bb_a3d3_d799b5f7533b_VersionInfo_0aa69aee93c6be9
         date = "2026-04-17"
         score = 40
     strings:
+        $a = "GGProtect64.sys" wide /* OriginalFilename */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]47004700df79f7532d00895b6851216a5757 } /* FileDescription GG??-???? */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]566e57535753b36f517fdc7ed1798062096750966c51f853 } /* CompanyName  */
         $p3 = { 500072006f0064007500630074004e0061006d006500[1-8]47004700df79f753 } /* ProductName GG?? */
@@ -2620,7 +2621,7 @@ rule LOLDrivers_1757aa0e_0e7c_477a_b224_a73ce07b9e3b_VersionInfo_1f0ed057b98e724
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "(64-bit)" wide /* anchor from ProductName "SUSE Drivers for Windows 10-2004/Server (64-bit)" */
+        $a = "SUSE Drivers for Windows 10-2004/Server (64-bit)" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Serial Driver for Windows 10-2004/Server")
@@ -2644,7 +2645,7 @@ rule LOLDrivers_17cf4fac_88f1_467d_9f62_481d33accc5b_VersionInfo_4e3eb5b9bce2fd9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "s64.sys" wide /* anchor from InternalName "otipcibus64.sys" */
+        $a = "otipcibus64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Hardware Access Driver")
@@ -2667,13 +2668,11 @@ rule LOLDrivers_18935808_e00c_4b75_a7fc_03e409a7570e_VersionInfo_d42f1b420747b82
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "v:98" wide /* anchor from FileDescription "EnCase Driver for WinNET 64 bit Svn Rev:98733 with EnCase 7.9.6.3" */
+        $a = "EnPortv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EnCase Driver for WinNET 64 bit Svn Rev:98733 with EnCase 7.9.6.3")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Guidance Software Inc.")
-        and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "    ")
-        and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "    ")
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "EnPortv.sys")
         and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith "EnCase Driver")
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "EnPortv.sys")
@@ -2692,7 +2691,7 @@ rule LOLDrivers_19003e00_d42d_4cbe_91f3_756451bdd7da_VersionInfo_9d9346e6f46f831
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "W-Everything" wide /* anchor from CompanyName "RW-Everything" */
+        $a = "AsrSetupDrv103.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsrSetupDrv103 Driver")
@@ -2724,7 +2723,7 @@ rule LOLDrivers_19d16518_4aee_4983_ba89_dbbe0fa8a3e7_VersionInfo_0aafa9f47acf69d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "RwDrv" wide /* anchor from InternalName "RwDrv.sys" */
+        $a = "RwDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RW-Everything Read & Write Driver")
@@ -2748,7 +2747,7 @@ rule LOLDrivers_19f13965_7078_4c19_a2e3_71ab8b77a9b7_VersionInfo_bf07c46effde8b6
         date = "2026-08-29"
         score = 40
     strings:
-        $a = "HP SW TOO" wide /* anchor from FileDescription "HP SW TOOLS DRIVER" */
+        $a = "HP SW TOOLS DRIVER" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HP SW TOOLS DRIVER")
@@ -2772,7 +2771,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_02579d833200abb
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "T/Win2k driver" wide /* anchor from FileDescription "PGPwde NT/Win2k driver" */
+        $a = "PGPwde NT/Win2k driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGPwde NT/Win2k driver")
@@ -2796,7 +2795,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_2bb84d2b3af3d9e
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "T/Win2k driver" wide /* anchor from FileDescription "PGPwde NT/Win2k driver" */
+        $a = "PGPwde NT/Win2k driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGPwde NT/Win2k driver")
@@ -2820,7 +2819,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_435f56a1f5bf3f8
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(Build 120" wide /* anchor from FileVersion "11.1.1 (Build 1200)" */
+        $a = "Client for Symantec Endpoint Encryption" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Disk Encryption Driver")
@@ -2844,7 +2843,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_5247d4ab237e8fc
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "T/Win2k driver" wide /* anchor from FileDescription "PGPwde NT/Win2k driver" */
+        $a = "PGPwde NT/Win2k driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGPwde NT/Win2k driver")
@@ -2868,7 +2867,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_6dd193dd6d60f08
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "T/Win2k driver" wide /* anchor from FileDescription "PGPwde NT/Win2k driver" */
+        $a = "PGPwde NT/Win2k driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGPwde NT/Win2k driver")
@@ -2892,7 +2891,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_90c7fe509129a80
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "T/Win2k driver" wide /* anchor from FileDescription "PGPwde NT/Win2k driver" */
+        $a = "PGPwde NT/Win2k driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGPwde NT/Win2k driver")
@@ -2916,7 +2915,7 @@ rule LOLDrivers_1a0fab94_f4a7_48c2_a2f4_72d19c382642_VersionInfo_fab797f9e498b07
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(Build 554" wide /* anchor from FileVersion "11.1.3 (Build 554)" */
+        $a = "Client for Symantec Endpoint Encryption" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Disk Encryption Driver")
@@ -2940,7 +2939,7 @@ rule LOLDrivers_1a768bca_478e_4552_8e7d_7e4863a984d3_VersionInfo_0ee3805b8a4ddc3
         date = "2026-11-07"
         score = 40
     strings:
-        $a = "Youpin" wide /* anchor from CompanyName "Youpin" */
+        $a = "usafe.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "USafe kernel-mode minifilter driver")
@@ -2963,7 +2962,7 @@ rule LOLDrivers_1aeb1205_8b02_42b6_a563_b953ea337c19_VersionInfo_d0eb3ba0aff471d
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "(64-Bit)" wide /* anchor from FileDescription "TrendMicro ELAM Driver (64-Bit)" */
+        $a = "TrendMicro ELAM Driver (64-Bit)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro ELAM Driver (64-Bit)")
@@ -2987,7 +2986,7 @@ rule LOLDrivers_1aeb1205_8b02_42b6_a563_b953ea337c19_VersionInfo_dd628061d6e53f3
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "Tmel" wide /* anchor from InternalName "Tmel.sys" */
+        $a = "TrendMicro ELAM Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro ELAM Driver")
@@ -3011,7 +3010,7 @@ rule LOLDrivers_1aeb1205_8b02_42b6_a563_b953ea337c19_VersionInfo_e505569892551b2
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "(64-Bit)" wide /* anchor from FileDescription "TrendMicro ELAM Driver (64-Bit)" */
+        $a = "TrendMicro ELAM Driver (64-Bit)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro ELAM Driver (64-Bit)")
@@ -3035,7 +3034,7 @@ rule LOLDrivers_1b169424_8871_43a6_bff1_d87209a6271f_VersionInfo_3f4c8f8ddcf2838
         date = "2026-11-27"
         score = 40
     strings:
-        $a = "S&T CO." wide /* anchor from CompanyName "ESAFENET S&T CO.,LTD" */
+        $a = "FileLock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Windows x64 Driver for SmartSec")
@@ -3059,7 +3058,7 @@ rule LOLDrivers_1bab0fae_7908_4fae_9db7_73562c7d92cd_VersionInfo_891007bc9f3b55a
         date = "2026-09-18"
         score = 40
     strings:
-        $a = "O: <In" wide /* anchor from InternalName "TODO: <Internal name>" */
+        $a = "amdtools64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Tools Driver")
@@ -3083,7 +3082,7 @@ rule LOLDrivers_1bab0fae_7908_4fae_9db7_73562c7d92cd_VersionInfo_eee1fb0995f1916
         date = "2026-09-18"
         score = 40
     strings:
-        $a = "s64.sys" wide /* anchor from OriginalFilename "amdtools64.sys" */
+        $a = "amdtools64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Tools Driver")
@@ -3107,7 +3106,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_0507d893e3fd291
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3134,7 +3133,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_0b547368c03e0a5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3159,7 +3158,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_0c925468c337645
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3186,7 +3185,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_2665d3127ddd941
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3213,7 +3212,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_46d1dc89cc5fa32
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3240,7 +3239,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_8ed0c00920ce76e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3264,7 +3263,7 @@ rule LOLDrivers_1c6e1d3b_f825_4065_9e0c_83386883e40f_VersionInfo_9e3430d5e0e93bc
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Rzpnk" wide /* anchor from InternalName "Rzpnk" */
+        $a = "Rzpnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Razer Overlay Support")
@@ -3288,7 +3287,7 @@ rule LOLDrivers_1c92e1bf_103b_4545_b242_e5a9858ec9c8_VersionInfo_828c54cfecb2a08
         date = "2024-08-21"
         score = 40
     strings:
-        $a = "C.Sys" wide /* anchor from OriginalFilename "CSC.Sys" */
+        $a = "Windows Client Side Caching Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Windows Client Side Caching Driver")
@@ -3314,7 +3313,7 @@ rule LOLDrivers_1d2cdef1_de44_4849_80e5_e2fa288df681_VersionInfo_4429f32db1cc705
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -3338,7 +3337,7 @@ rule LOLDrivers_1db2dd90_5b8e_43c3_a39b_61e0614fb2ab_VersionInfo_ab01485bb7c8bc1
         date = "2026-06-25"
         score = 40
     strings:
-        $a = "p64.sys" wide /* anchor from InternalName "pstrip64.sys" */
+        $a = "pstrip64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EnTech x64 kernel-mode driver")
@@ -3362,7 +3361,7 @@ rule LOLDrivers_1e69f91e_4ec5_4c6a_b4a4_2279808b6545_VersionInfo_912ee11b2ea9d30
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "HF H" wide /* anchor from FileDescription "Group-IB THF Huntpoint" */
+        $a = "gibepext.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Group-IB THF Huntpoint")
@@ -3387,7 +3386,7 @@ rule LOLDrivers_205721b7_b83b_414a_b4b5_8bacb4a37777_VersionInfo_4744df6ac02ff0a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "7, 106" wide /* anchor from FileVersion "2, 1, 27, 106" */
+        $a = "elrawdsk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RawDisk Driver. Allows write access to files and raw disk sectors for user mode applications in Windows 2000 and later.")
@@ -3424,7 +3423,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_0288a3e8ba6ad00
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "AsusSAIO.sys" */
+        $a = "AsusSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS System Analysis IO")
@@ -3448,7 +3447,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_0b9f24731bd6e6a
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "ASUSSAIO.sys" */
+        $a = "ASUSSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUSSAIO")
@@ -3478,7 +3477,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_0f839f99ed81196
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "AsusSAIO.sys" */
+        $a = "AsusSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS System Analysis IO")
@@ -3507,7 +3506,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_14a38b6141aadda
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "AsusSAIO.sys" */
+        $a = "AsusSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS System Analysis IO")
@@ -3531,7 +3530,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_2c452dfec5f153c
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "ASUSSAIO.sys" */
+        $a = "ASUSSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUSSAIO")
@@ -3555,7 +3554,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_2d1c04a9ee1664c
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O(asus1" wide /* anchor from FileDescription "ASUSSAIO(asus1000)" */
+        $a = "ASUSSAIO(asus1000)" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUSSAIO(asus1000)")
@@ -3580,7 +3579,7 @@ rule LOLDrivers_207b30f5_e3da_4eb2_829f_54b946eb526a_VersionInfo_30950a3d0371727
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "ASUSSAIO.sys" */
+        $a = "ASUSSAIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUSSAIO")
@@ -3607,7 +3606,7 @@ rule LOLDrivers_214654eb_90c4_48c8_a183_0157e50bf07f_VersionInfo_0f035948848432b
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "MsIo64.sys" */
+        $a = "MsIo64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MICSYS IO driver")
@@ -3631,7 +3630,7 @@ rule LOLDrivers_214654eb_90c4_48c8_a183_0157e50bf07f_VersionInfo_cfcf32f5662791f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "MsIo64.sys" */
+        $a = "MsIo64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MICSYS IO driver")
@@ -3655,7 +3654,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_1b17d12076d047e
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3679,7 +3678,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_4ac08a6035cfcaf
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3703,7 +3702,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_4e54e98df13110a
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3727,7 +3726,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_6701433861742c0
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3751,7 +3750,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_6e9e9e0b9a23dee
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3775,7 +3774,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_7125c9831a52d89
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32.SYS" wide /* anchor from InternalName "HWiNFO32.SYS" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32/64 Kernel Driver")
@@ -3799,7 +3798,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_76af3f9fa111d69
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3823,7 +3822,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_7702f240800528d
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3847,7 +3846,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_8dcec67a1f49039
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3871,7 +3870,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_ec9bd7fb90c3a2a
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32 Ker" wide /* anchor from FileDescription "HWiNFO32 Kernel Driver" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32 Kernel Driver")
@@ -3895,7 +3894,7 @@ rule LOLDrivers_2225128d_a23f_434a_aaee_69a88ea64fbd_VersionInfo_ff1ccef7374a1a5
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "O32.SYS" wide /* anchor from InternalName "HWiNFO32.SYS" */
+        $a = "HWiNFO32.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWiNFO32/64 Kernel Driver")
@@ -3919,7 +3918,7 @@ rule LOLDrivers_22aa985b_5fdb_4e38_9382_a496220c27ec_VersionInfo_cc687fe3741bbde
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -3948,7 +3947,7 @@ rule LOLDrivers_23f11e19_0776_4dd4_9c9c_7f6b60f8553f_VersionInfo_01e024cb14b34b6
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "ZIO Dri" wide /* anchor from FileDescription "ATSZIO Driver" */
+        $a = "ATSZIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATSZIO Driver")
@@ -3972,7 +3971,7 @@ rule LOLDrivers_24a64171_3bde_4c59_bf3d_4b2a1a42f180_VersionInfo_b8228fa1995bef0
         date = "2026-11-08"
         score = 40
     strings:
-        $a = "cFilter" wide /* anchor from FileDescription "Netease AcFilter" */
+        $a = "AcFilter" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 3800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Netease AcFilter")
@@ -3996,6 +3995,7 @@ rule LOLDrivers_24d8bef2_379c_4a27_bd2d_4f13136f3476_VersionInfo_14807ce592bf8f1
         date = "2026-04-17"
         score = 40
     strings:
+        $a = "HardwareMon-x86.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]1366504e386e517f315a735ef053 } /* ProductName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -4019,7 +4019,7 @@ rule LOLDrivers_24fb7bab_b8c3_46ea_a370_c84d2f0ff614_VersionInfo_04a85e359525d66
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "UJITSU LIMITED 2" wide /* anchor from LegalCopyright "Copyright(C) FUJITSU LIMITED 2005" */
+        $a = "ADV64DRV.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "FUJITSU LIMITED.")
@@ -4042,7 +4042,7 @@ rule LOLDrivers_257d425f_f660_466c_8bee_c24cccf06daa_VersionInfo_e4658d93544f69f
         date = "2023-10-12"
         score = 40
     strings:
-        $a = "Io.sys" wide /* anchor from InternalName "AsmIo.sys" */
+        $a = "AsmIo.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Asmedia PCI Driver")
@@ -4066,7 +4066,7 @@ rule LOLDrivers_2651f5c4_d9e1_4b06_92be_e9e7313f87c4_VersionInfo_383df3b803ea69e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O3 Dri" wide /* anchor from FileDescription "AsIO3 Driver" */
+        $a = "AsIO3 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsIO3 Driver")
@@ -4089,7 +4089,7 @@ rule LOLDrivers_2651f5c4_d9e1_4b06_92be_e9e7313f87c4_VersionInfo_b9893b58d3fc2d9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O3 Dri" wide /* anchor from FileDescription "AsIO3 Driver" */
+        $a = "AsIO3 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsIO3 Driver")
@@ -4112,7 +4112,7 @@ rule LOLDrivers_2651f5c4_d9e1_4b06_92be_e9e7313f87c4_VersionInfo_cc442919294d814
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O3 Dri" wide /* anchor from FileDescription "AsIO3 Driver" */
+        $a = "AsIO3 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsIO3 Driver")
@@ -4135,7 +4135,7 @@ rule LOLDrivers_2651f5c4_d9e1_4b06_92be_e9e7313f87c4_VersionInfo_fbab63f19125c67
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O3 Dri" wide /* anchor from FileDescription "AsIO3 Driver" */
+        $a = "AsIO3 Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsIO3 Driver")
@@ -4158,7 +4158,7 @@ rule LOLDrivers_271ace20_2f68_4695_9579_0d4de8cb4fe6_VersionInfo_2005e9afa51b791
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "_x64 NT Driver" wide /* anchor from FileDescription "KSophon_x64 NT Driver" */
+        $a = "KSophon_x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 9800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "KSophon_x64 NT Driver")
@@ -4182,7 +4182,7 @@ rule LOLDrivers_271ace20_2f68_4695_9579_0d4de8cb4fe6_VersionInfo_4ea893c2da9f605
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "_x64 NT Driver" wide /* anchor from FileDescription "KSophon_x64 NT Driver" */
+        $a = "KSophon_x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 9800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "KSophon_x64 NT Driver")
@@ -4211,7 +4211,7 @@ rule LOLDrivers_271ace20_2f68_4695_9579_0d4de8cb4fe6_VersionInfo_9d396b83647f523
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "X64.sys" wide /* anchor from OriginalFilename "GameDriverX64.sys" */
+        $a = "GameDriverX64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GameDriverX64")
@@ -4234,7 +4234,7 @@ rule LOLDrivers_271ace20_2f68_4695_9579_0d4de8cb4fe6_VersionInfo_e55bfbb979143c6
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "X64.sys" wide /* anchor from OriginalFilename "GameDriverX64.sys" */
+        $a = "GameDriverX64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GameDriverX64")
@@ -4256,7 +4256,7 @@ rule LOLDrivers_29d2c408_c1c6_451a_acf6_eddd59969183_VersionInfo_cea231333781085
         date = "2026-04-22"
         score = 40
     strings:
-        $a = "v103 Driver" wide /* anchor from FileDescription "AppShopDrv103 Driver" */
+        $a = "AppShopDrv103.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppShopDrv103 Driver")
@@ -4280,7 +4280,7 @@ rule LOLDrivers_2a7a59c1_35b8_42b6_a560_2fbf4247a584_VersionInfo_3c95ebf3f1a87f6
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "O64.SYS" wide /* anchor from OriginalFilename "SMARTEIO64.SYS" */
+        $a = "SMARTEIO64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Windows Vista64 Smart IO Device")
@@ -4304,7 +4304,7 @@ rule LOLDrivers_2ad22816_46de_45b5_999b_864944635e0a_VersionInfo_d7833a5d77ab264
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "IoManager Applic" wide /* anchor from FileDescription "IoManager Application" */
+        $a = "IoManager" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IoManager Application")
@@ -4328,7 +4328,7 @@ rule LOLDrivers_2ada18ae_2c52_49b6_b1a0_cf3b267f6dc7_VersionInfo_ad23d77a38655ac
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "X4.4" wide /* anchor from FileVersion "X4.43.04" */
+        $a = "sfdrvx32.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Speed Fan x32 Driver")
@@ -4352,7 +4352,7 @@ rule LOLDrivers_2b1e1095_5119_4419_9790_4206b23be0b5_VersionInfo_a2071d1ed96b117
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "(NCIE-SC" wide /* anchor from ProductName "Trend Micro Network Content Inspection Engine Scanner (NCIE-SC)" */
+        $a = "tmnciesc" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Trend Micro NCIE Scanner (amd64-fre)")
@@ -4378,7 +4378,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_00c02901472d74e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "4, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2014, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4406,7 +4406,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_0cfb7ea2cc515a7
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "8, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2008, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4432,7 +4432,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_3b7177e9a10c139
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "5, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2015, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4456,7 +4456,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_66f8bd2b29763ac
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2011, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4479,7 +4479,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_6cf1cac0e97d30b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2010, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4507,7 +4507,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_8138b219a2b1be2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "3, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2013, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4531,7 +4531,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_834a3d755b5ae79
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2012, Novell, Inc. All Rights Reserved." */
+        $a = "Novell XTier" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4554,7 +4554,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_95d50c69cdbf10c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "7, Mic" wide /* anchor from LegalCopyright "(C) Copyright 2000-2017, Micro Focus. All Rights Reserved." */
+        $a = "XTier COM Services Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "XTier COM Services Driver")
@@ -4577,7 +4577,7 @@ rule LOLDrivers_2b949a0d_939f_456a_a34f_4589d7712227_VersionInfo_c190e4a7f1781ec
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "v3.1.5 (200608" wide /* anchor from ProductVersion "v3.1.5 (20060828)" */
+        $a = "Novell XTier for Windows" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTCOM Services Driver")
@@ -4600,7 +4600,7 @@ rule LOLDrivers_2bea1bca_753c_4f09_bc9f_566ab0193f4a_VersionInfo_ff6729518a380bf
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPNP Driver")
@@ -4624,7 +4624,7 @@ rule LOLDrivers_2c3884d3_9e4f_4519_b18b_0969612621bc_VersionInfo_e0cb07a0624ddfa
         date = "2023-04-15"
         score = 40
     strings:
-        $a = "LgCoreTemp" wide /* anchor from InternalName "LgCoreTemp.sys" */
+        $a = "LgCoreTemp" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPU Core Temperature Monitor")
@@ -4651,7 +4651,7 @@ rule LOLDrivers_2c7d54ff_7b49_4da8_ae77_00ac6fa2944f_VersionInfo_10fb4c4b93e1a2e
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "HWAuidoOs" wide /* anchor from FileDescription "HWAuidoOs2Ec" */
+        $a = "HWAuidoOs2Ec.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWAuidoOs2Ec")
@@ -4675,7 +4675,7 @@ rule LOLDrivers_2d301a46_ceb6_477c_8a51_463a6ded3524_VersionInfo_177227f68cc28ee
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "U reg" wide /* anchor from FileDescription "the AMD driver to access CPU registers" */
+        $a = "the AMD driver to access CPU registers" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "the AMD driver to access CPU registers")
@@ -4718,7 +4718,7 @@ rule LOLDrivers_2d3178da_ea76_4f36_93f4_d76bf846c240_VersionInfo_12177d777345f60
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "v.sys" wide /* anchor from InternalName "AsrDrv.sys" */
+        $a = "AsrDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASRock IO Driver")
@@ -4744,7 +4744,7 @@ rule LOLDrivers_2da3a276_9e38_4ee6_903d_d15f7c355e7c_VersionInfo_78827fa00ea48d9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "r4584" wide /* anchor from FileVersion "2.2.0.r45846" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -4768,7 +4768,7 @@ rule LOLDrivers_2e47cd6a_30a2_4790_9f9c_9de7b0d7bf60_VersionInfo_30ee861d6d34db3
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "UJITSU LIMITED 2" wide /* anchor from LegalCopyright "Copyright FUJITSU LIMITED 2014" */
+        $a = "fjfwupgd.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu Firmware Update Tool Driver")
@@ -4792,7 +4792,7 @@ rule LOLDrivers_2e4fedb0_30ed_400d_b4e1_b2b2004c1607_VersionInfo_91314768da14099
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2007 OpenLibSys.org" */
+        $a = "OpenLibSys.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "OpenLibSys")
@@ -4816,7 +4816,7 @@ rule LOLDrivers_2e4fedb0_30ed_400d_b4e1_b2b2004c1607_VersionInfo_f0605dda1def240
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2007 OpenLibSys.org" */
+        $a = "OpenLibSys.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "OpenLibSys")
@@ -4840,7 +4840,7 @@ rule LOLDrivers_300cdb55_6e01_4365_83e5_5783be2f9262_VersionInfo_1eaaa7dd2f187a5
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from FileDescription "SUNIX Serial Driver (x64)" */
+        $a = "snxpsamd" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SUNIX Serial Driver (x64)")
@@ -4865,7 +4865,7 @@ rule LOLDrivers_30e8d598_2c60_49e4_953b_a6f620da1371_VersionInfo_252a8bb2eb9c96c
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "FD - PM" wide /* anchor from FileDescription "Topaz OFD - PM" */
+        $a = "wsftprm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Topaz OFD - PM")
@@ -4889,7 +4889,7 @@ rule LOLDrivers_31439f28_4616_4ee1_a6b7_1cf742127909_VersionInfo_33903e8fa9f0a2a
         date = "2026-04-06"
         score = 40
     strings:
-        $a = "V5.85 (V5.85" wide /* anchor from FileVersion "V5.85 (V5.85)" */
+        $a = "SIVX64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "System Information Viewer X64 Driver")
@@ -4913,7 +4913,7 @@ rule LOLDrivers_31686f0e_3748_48c2_be09_fc8f3252e780_VersionInfo_9f4ce6ab5e8d44f
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "(C) 2003 - 2017 Multi Theft Auto" */
+        $a = "Multi Theft Auto patch driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Multi Theft Auto patch driver")
@@ -4935,7 +4935,7 @@ rule LOLDrivers_32155681_33e8_4d0d_b9f6_c822851e7321_VersionInfo_a1fa7d8275ccd14
         date = "2024-09-10"
         score = 40
     strings:
-        $a = "R) Win 7 DDK dri" wide /* anchor from ProductName "Windows (R) Win 7 DDK driver" */
+        $a = "RTSPER.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 1300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RTS PCIE READER Driver")
@@ -4959,7 +4959,7 @@ rule LOLDrivers_347d5d79_35e6_4438_885f_57a7c95eeb89_VersionInfo_1c188041dc8e425
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "7, Adv" wide /* anchor from LegalCopyright "Copyright (c) 2007, Advanced Micro Devices, Inc." */
+        $a = "atidsmxx.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATI DSM Dynamic Driver")
@@ -4984,7 +4984,7 @@ rule LOLDrivers_34fa6ba4_dc7c_4fd6_b947_8a0bb8ebd031_VersionInfo_38d87b51f4b69ba
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Win 7 DDK pro" wide /* anchor from CompanyName "Windows (R) Win 7 DDK provider" */
+        $a = "amifldrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMI Generic Utility Driver")
@@ -5010,7 +5010,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_003e61358878c7e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2011, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5034,7 +5034,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_0cf91e8f64a7c98
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2012, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5062,7 +5062,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_14938f68957ede6
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "8, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2008, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5088,7 +5088,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_1675eedd4c7f2ec
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "5, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2015, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5116,7 +5116,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_202d9703a5b8d06
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "3, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2013, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5141,7 +5141,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_49ef680510e3dac
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "4, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2014, Novell, Inc. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5164,7 +5164,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_5351c81b4ec5a0d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "7, Mic" wide /* anchor from LegalCopyright "(C) Copyright 2000-2017, Micro Focus. All Rights Reserved." */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "XTier Security Context Manager")
@@ -5187,7 +5187,7 @@ rule LOLDrivers_351ff5ca_f07b_4eb6_9300_d5d31514defb_VersionInfo_ca34f945117ec85
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "v2.0 (20060808)" wide /* anchor from ProductVersion "v2.0 (20060808)" */
+        $a = "nscm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell XTier Session Manager")
@@ -5211,7 +5211,7 @@ rule LOLDrivers_36227ce7_2bf6_4963_bfae_c399000a1079_VersionInfo_0d133ced666c798
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "PnP" wide /* anchor from FileDescription "INtime PnP RT Kernel Interface Driver" */
+        $a = "INtime PnP RT Kernel Interface Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "INtime PnP RT Kernel Interface Driver")
@@ -5235,7 +5235,7 @@ rule LOLDrivers_36227ce7_2bf6_4963_bfae_c399000a1079_VersionInfo_4ce8583768720be
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "PnP" wide /* anchor from FileDescription "INtime PnP RT Kernel Interface Driver" */
+        $a = "INtime PnP RT Kernel Interface Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "INtime PnP RT Kernel Interface Driver")
@@ -5260,7 +5260,7 @@ rule LOLDrivers_36227ce7_2bf6_4963_bfae_c399000a1079_VersionInfo_9399f35b90f09b4
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "PnP" wide /* anchor from FileDescription "INtime PnP RT Kernel Interface Driver" */
+        $a = "INtime PnP RT Kernel Interface Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "INtime PnP RT Kernel Interface Driver")
@@ -5284,7 +5284,7 @@ rule LOLDrivers_36227ce7_2bf6_4963_bfae_c399000a1079_VersionInfo_ba40b1fc798c2f7
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "PnP" wide /* anchor from FileDescription "INtime PnP RT Kernel Interface Driver" */
+        $a = "INtime PnP RT Kernel Interface Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "INtime PnP RT Kernel Interface Driver")
@@ -5308,7 +5308,7 @@ rule LOLDrivers_36227ce7_2bf6_4963_bfae_c399000a1079_VersionInfo_eae5c993b250dcc
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "PnP" wide /* anchor from FileDescription "INtime PnP RT Kernel Interface Driver" */
+        $a = "INtime PnP RT Kernel Interface Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "INtime PnP RT Kernel Interface Driver")
@@ -5332,7 +5332,7 @@ rule LOLDrivers_375e8de3_aae4_488d_8273_66744978b45f_VersionInfo_6bc0e1c104fac4a
         date = "2025-01-10"
         score = 40
     strings:
-        $a = "g64.sys" wide /* anchor from OriginalFilename "szkg64.sys" */
+        $a = "szkg64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "szkg Device Driver")
@@ -5356,7 +5356,7 @@ rule LOLDrivers_394f49b2_2d78_4d0d_b374_1399695455f3_VersionInfo_95fd266cc454177
         date = "2024-08-21"
         score = 40
     strings:
-        $a = "(WinBuild." wide /* anchor from FileVersion "10.0.22621.608 (WinBuild.160101.0800)" */
+        $a = "Ancillary Function Driver for WinSock" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 700KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Ancillary Function Driver for WinSock")
@@ -5380,7 +5380,7 @@ rule LOLDrivers_394f49b2_2d78_4d0d_b374_1399695455f3_VersionInfo_ebf6be42d39fd5d
         date = "2024-08-21"
         score = 40
     strings:
-        $a = "(WinBuild." wide /* anchor from FileVersion "10.0.22621.1105 (WinBuild.160101.0800)" */
+        $a = "Ancillary Function Driver for WinSock" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 700KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Ancillary Function Driver for WinSock")
@@ -5404,7 +5404,7 @@ rule LOLDrivers_39742f99_2180_46d7_8538_56667c935cc3_VersionInfo_a2096b460e31451
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -5428,7 +5428,7 @@ rule LOLDrivers_39742f99_2180_46d7_8538_56667c935cc3_VersionInfo_e05eeb2b8c18ad2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -5452,7 +5452,7 @@ rule LOLDrivers_399fb787_5b06_46f0_86cb_dff7374bb015_VersionInfo_35035495a36f853
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "Qihoo3" wide /* anchor from ProductName "Qihoo360 Kernel Mode Driver" */
+        $a = "Qihoo360 Kernel Mode Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "dsark.sys")
@@ -5476,7 +5476,7 @@ rule LOLDrivers_399fb787_5b06_46f0_86cb_dff7374bb015_VersionInfo_86127dbc92e2896
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "Qihoo3" wide /* anchor from ProductName "Qihoo360 Kernel Mode Driver" */
+        $a = "DsArk64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DsArk64.sys")
@@ -5500,7 +5500,7 @@ rule LOLDrivers_399fb787_5b06_46f0_86cb_dff7374bb015_VersionInfo_a22358cb2fb1aa3
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "Qihoo3" wide /* anchor from ProductName "Qihoo360 Kernel Mode Driver" */
+        $a = "Qihoo360 Kernel Mode Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "dsark.sys")
@@ -5524,7 +5524,7 @@ rule LOLDrivers_399fb787_5b06_46f0_86cb_dff7374bb015_VersionInfo_cd3d1a2e119cbbb
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "Qihoo3" wide /* anchor from ProductName "Qihoo360 Kernel Mode Driver" */
+        $a = "DsArk64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DsArk64.sys")
@@ -5548,7 +5548,7 @@ rule LOLDrivers_3a56286a_d6e2_4782_bd43_1e04869da8cc_VersionInfo_e8d2424037f63aa
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "x64.sys" wide /* anchor from FileDescription "OAToolx64.sys" */
+        $a = "OAToolx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "OAToolx64.sys")
@@ -5572,7 +5572,7 @@ rule LOLDrivers_3a9ea9a6_e5e3_439a_b892_1f78dd990099_VersionInfo_507b07b0dc0e638
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Chengdu Westhouse Interactive Entertainment Ltd." */
+        $a = "SeasunProtect" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Game Protect")
@@ -5596,7 +5596,7 @@ rule LOLDrivers_3ab0d182_6365_47a7_89f4_34121e889503_VersionInfo_c4e93449453cf67
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "HwOs" wide /* anchor from FileDescription "HwOs2Ec" */
+        $a = "HwOs2Ec.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HwOs2Ec")
@@ -5620,7 +5620,7 @@ rule LOLDrivers_3bc629e8_7bf8_40c2_965b_87eb155e0065_VersionInfo_c9cf1d627078f63
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Sv64" wide /* anchor from InternalName "mtcBSv64.sys" */
+        $a = "mtcBSv64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MiTAC System Service Provider")
@@ -5644,7 +5644,7 @@ rule LOLDrivers_3bf3fd5d_dee3_42da_b8be_6a0b8b7bc88c_VersionInfo_023d722cbbdd04e
         date = "2025-01-29"
         score = 40
     strings:
-        $a = "C) ITM SYS" wide /* anchor from LegalCopyright "Copyright (C) ITM SYSTEM 2002-2010" */
+        $a = "probmon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ITM SYSTEM File Filter Driver")
@@ -5667,7 +5667,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_060d25126e45309
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVIDIA System Ut" wide /* anchor from FileDescription "NVIDIA System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA System Utility Driver")
@@ -5691,7 +5691,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_0fc0644085f9567
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5716,7 +5716,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_16ae28284c09839
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5740,7 +5740,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_2203bd4731a8fdc
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "8, 05, 00" wide /* anchor from FileVersion "1, 08, 05, 00" */
+        $a = "NVoclock.RC" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5765,7 +5765,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_29f449fca0a41de
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5790,7 +5790,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_3cb111fdedc32f2
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5814,7 +5814,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_3d008e636e74c84
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5838,7 +5838,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_4d777a9e2c61e8b
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5863,7 +5863,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_642857fc8d737e9
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVIDIA System Ut" wide /* anchor from FileDescription "NVIDIA System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA System Utility Driver")
@@ -5888,7 +5888,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_64a8e00570c6857
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "NVoclock.RC" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5913,7 +5913,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_77da3e8c5d70978
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5937,7 +5937,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_848b150ffcf1301
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVIDIA System Ut" wide /* anchor from FileDescription "NVIDIA System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA System Utility Driver")
@@ -5961,7 +5961,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_87b4c5b7f653b47
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -5985,7 +5985,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_909f6c4b8f779df
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVIDIA System Ut" wide /* anchor from FileDescription "NVIDIA System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA System Utility Driver")
@@ -6009,7 +6009,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_a47555d04b375f8
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -6033,7 +6033,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_ae3a6a0726f6676
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVIDIA System Ut" wide /* anchor from FileDescription "NVIDIA System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA System Utility Driver")
@@ -6058,7 +6058,7 @@ rule LOLDrivers_3d7da79b_fe34_45cd_a0c9_d4432d40611c_VersionInfo_afda5af5f210336
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -6082,7 +6082,7 @@ rule LOLDrivers_3d90ea8a_2137_45c4_a97e_68e4cca48148_VersionInfo_88bedb050ce323e
         date = "2026-11-01"
         score = 40
     strings:
-        $a = "v13." wide /* anchor from FileVersion "v13.2" */
+        $a = "Shield disk filter driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Shield disk filter driver")
@@ -6106,7 +6106,7 @@ rule LOLDrivers_3e0bf6dc_791b_4170_8c40_427e7299d93d_VersionInfo_b583414fcee2801
         date = "2023-05-12"
         score = 40
     strings:
-        $a = "KfeCoDrv" wide /* anchor from InternalName "KfeCoDrv.sys" */
+        $a = "KfeCoDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Killer Traffic Control Callout Driver")
@@ -6130,7 +6130,7 @@ rule LOLDrivers_3e3067b0_3d74_46fe_9f57_1ae3a0293958_VersionInfo_5f0cfe8357bb52b
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "CnCr" wide /* anchor from FileDescription "CnCrypt Protect Driver" */
+        $a = "CnCrypt Protect Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CnCrypt Protect Driver")
@@ -6152,6 +6152,7 @@ rule LOLDrivers_40bfb01b_d251_4c2c_952e_052a89a76f5b_VersionInfo_06508aacb4ed0a1
         date = "2023-01-09"
         score = 40
     strings:
+        $a = "PanMonFltX64.sys" wide /* OriginalFilename */
         $p1 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]43006f0070007900720069006700680074002000280063002900200032003000310032002d0032003000310034002000500061006e002000590061007a0031016c0031016d002000420069006c006900730069006d002000540065006b006e006f006c006f006a0069006c0065007200690020005400690063002e0020004c00740064002e0020005300740069002e00 } /* LegalCopyright Copyright (c) 2012-2014 Pan Yaz?l?m Bilisim Teknolojileri Tic. Ltd. Sti. */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -6175,7 +6176,7 @@ rule LOLDrivers_424a387e_735e_49d1_99de_f067dcf1c3e9_VersionInfo_15ffa1952b4018e
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "X64.SYS" wide /* anchor from InternalName "TSDRVX64.SYS" */
+        $a = "TSDRVX64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Toolstar Driver for 64 Bit Windows versions")
@@ -6199,7 +6200,7 @@ rule LOLDrivers_424a387e_735e_49d1_99de_f067dcf1c3e9_VersionInfo_9bf84b41789b3d5
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "X64.SYS" wide /* anchor from InternalName "TSDRVX64.SYS" */
+        $a = "TSDRVX64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Toolstar Driver for 64 Bit Windows versions")
@@ -6225,7 +6226,7 @@ rule LOLDrivers_47724cc1_bf75_4ab7_a47a_355a9aa30de1_VersionInfo_552f70374715e70
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "BSMI" wide /* anchor from InternalName "BSMI.sys" */
+        $a = "BSMI.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SMI Driver")
@@ -6247,7 +6248,7 @@ rule LOLDrivers_47a351ee_8abe_40d8_bc2b_557390fa0945_VersionInfo_e86cb77de7b6a80
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "v561av.sys" wide /* anchor from InternalName "Lv561av.sys" */
+        $a = "Lv561av.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Logitech Video Driver")
@@ -6271,7 +6272,7 @@ rule LOLDrivers_47d4b71f_eebd_4775_9e7c_b031135e8f1b_VersionInfo_0f2dff4116a8424
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "Ax.SYS" wide /* anchor from InternalName "LECOMAx.SYS" */
+        $a = "LECOMAx.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and (vi.value startswith "LECO\xae LECOMA Device Driver" or vi.value startswith "LECO\xc2\xae LECOMA Device Driver"))
@@ -6294,7 +6295,7 @@ rule LOLDrivers_47e08b2f_7925_40c5_9bcf_0af348c07d33_VersionInfo_3a24b63cce5a4b7
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "R) Win 7 DDK pro" wide /* anchor from CompanyName "Windows (R) Win 7 DDK provider" */
+        $a = "SIOCTL.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sample IOCTL Driver")
@@ -6318,7 +6319,7 @@ rule LOLDrivers_47fe1aaf_02cd_4a41_8bf5_0047015a2a6e_VersionInfo_1963d5a0e512b72
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) 1" wide /* anchor from LegalCopyright "Copyright(c) 1993-2015 Super Micro Computer, Inc." */
+        $a = "phymem Application" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "phymem Application")
@@ -6342,7 +6343,7 @@ rule LOLDrivers_47fe1aaf_02cd_4a41_8bf5_0047015a2a6e_VersionInfo_4f9d38567f3a2ac
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) Sup" wide /* anchor from LegalCopyright "Copyright(c) Super Micro Computer, Inc. All rights reserved. " */
+        $a = "phymem Application" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "phymem Application")
@@ -6366,7 +6367,7 @@ rule LOLDrivers_47fe1aaf_02cd_4a41_8bf5_0047015a2a6e_VersionInfo_e7ecb1c259bb0e2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) 1" wide /* anchor from LegalCopyright "Copyright(c) 1993-2017 Super Micro Computer, Inc." */
+        $a = "phymem Application" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "phymem Application")
@@ -6395,7 +6396,7 @@ rule LOLDrivers_48aeea9b_7812_4b25_9835_baaebe7dc551_VersionInfo_57afe716c49b1a1
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "NK Res" wide /* anchor from FileDescription "ADLINK Resource Manager Kenerl Service." */
+        $a = "ADRMDRVSYS" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ADLINK Resource Manager Kenerl Service.")
@@ -6423,7 +6424,7 @@ rule LOLDrivers_4a80da66_f8f1_4af9_ba56_696cfe6c1e10_VersionInfo_0040153302b88be
         date = "2023-01-09"
         score = 40
     strings:
-        $a = ",W29C020." wide /* anchor from ProductName "Support SST39SF020,SST29EE020,AT49F002T,AT29C020,AM29F002NT,AM29F002NB,V29C51002T,V29C51002B,M29F002T,W29C020." */
+        $a = "Bs_Def64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Default BIOS Flash Driver")
@@ -6447,7 +6448,7 @@ rule LOLDrivers_4c009d0a_8dfa_49f7_b043_b9cef3b01101_VersionInfo_7e783b0a0ff4710
         date = "2026-03-20"
         score = 40
     strings:
-        $a = "8, 0" wide /* anchor from FileVersion "4, 71, 408, 0" */
+        $a = "THelper Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "THelper Driver")
@@ -6471,7 +6472,7 @@ rule LOLDrivers_4c9a91ff_9284_49a7_899d_dfe85a112465_VersionInfo_85b69f4e518c66b
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright Adlice Software(C) 2025" */
+        $a = "Adlice RootLaser" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Adlice RootLaser")
@@ -6495,7 +6496,7 @@ rule LOLDrivers_4cb95b41_43b4_4806_b536_ae5fd8c76b0e_VersionInfo_9d5e8700a434838
         date = "2024-09-11"
         score = 40
     strings:
-        $a = ",7" wide /* anchor from FileVersion "0,1,11,7" */
+        $a = "ViveRRAudio.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VIVE Virtual Audio Driver")
@@ -6519,7 +6520,7 @@ rule LOLDrivers_4d365dd0_34c3_492e_a2bd_c16266796ae5_VersionInfo_119c48b79735fda
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from InternalName "ALSysIO64.sys" */
+        $a = "ALSysIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ALSysIO64")
@@ -6543,7 +6544,7 @@ rule LOLDrivers_4d365dd0_34c3_492e_a2bd_c16266796ae5_VersionInfo_7196187fb1ef8d1
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "ALSysIO.sys" */
+        $a = "ALSysIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ALSysIO")
@@ -6567,7 +6568,7 @@ rule LOLDrivers_4d365dd0_34c3_492e_a2bd_c16266796ae5_VersionInfo_7a20ca8f9361eb8
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from InternalName "ALSysIO64.sys" */
+        $a = "ALSysIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ALSysIO64")
@@ -6591,7 +6592,7 @@ rule LOLDrivers_4d365dd0_34c3_492e_a2bd_c16266796ae5_VersionInfo_7f375639a0df7fe
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "ALSysIO.sys" */
+        $a = "ALSysIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ALSysIO")
@@ -6615,7 +6616,7 @@ rule LOLDrivers_4db827b1_325b_444d_9f23_171285a4d12f_VersionInfo_7877c1b0e742945
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "VProEventMonitor" wide /* anchor from FileDescription "VProEventMonitor.Sys - Event Monitoring driver" */
+        $a = "Symantec Event Monitors Driver Development Edition" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VProEventMonitor.Sys - Event Monitoring driver")
@@ -6639,7 +6640,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_19bf0d0f55d2ad3
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6663,7 +6664,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_1f8168036d636aa
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6687,7 +6688,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_2d2c7ee9547738a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6711,7 +6712,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_37c637a74bf20d7
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6742,7 +6743,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_4d0580c20c1ba74
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6766,7 +6767,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_5f6547e9823f94c
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6790,7 +6791,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_5f69d6b167a1eec
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6814,7 +6815,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_7cb497abc44aad0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6838,7 +6839,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_d1f4949f76d8ac9
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6863,7 +6864,7 @@ rule LOLDrivers_4dd3289c_522c_4fce_b48e_5370efc90fa1_VersionInfo_de3597ae7196ca8
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "iQVW" wide /* anchor from InternalName "iQVW64.SYS" */
+        $a = "iQVW64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Network Adapter Diagnostic Driver")
@@ -6887,7 +6888,7 @@ rule LOLDrivers_4e7563f0_0d77_43e9_b765_a509ba121818_VersionInfo_e786f64dab69f2a
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "r93733" wide /* anchor from ProductVersion "4.3.12.r93733" */
+        $a = "DNDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -6912,7 +6913,7 @@ rule LOLDrivers_4f0a65a7_9a01_40cb_8d95_0844515103e6_VersionInfo_a5a4a3c3d3d5a79
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "O.SYS" wide /* anchor from OriginalFilename "AVALUEIO.SYS" */
+        $a = "AVALUEIO.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AvalueIO Driver")
@@ -6936,7 +6937,7 @@ rule LOLDrivers_5076e737_6744_4266_bef7_bceda65050d6_VersionInfo_0483b32f9544e9c
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "/64 bit" wide /* anchor from FileDescription "HW - Windows XP-11 (32/64 bit) kernel mode driver for PC ports/memory/PCI access" */
+        $a = "Marvin Test Solutions, Inc." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HW - Windows XP-11 (32/64 bit) kernel mode driver for PC ports/memory/PCI access")
@@ -6960,7 +6961,7 @@ rule LOLDrivers_509edc55_1881_4fac_8640_b9c516396505_VersionInfo_8e2acce10d704c8
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2013 Digital Electronics Corporation. All Rights Reserved." */
+        $a = "ipctype.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IPCType Device Driver for 64bit")
@@ -6984,7 +6985,7 @@ rule LOLDrivers_50de2fce_d9b5_4007_abef_22560e4e93b2_VersionInfo_d9dc2860ab79175
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "V1.0.0.0" wide /* anchor from ProductVersion "V1.0.0.0" */
+        $a = "A Lallsoft Written Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "LallaMon Driver")
@@ -7008,7 +7009,7 @@ rule LOLDrivers_5281b4b4_1b96_4261_8a1f_5fa22ba44d53_VersionInfo_a8aae612727320d
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from OriginalFilename "BS_RVSIO64.sys" */
+        $a = "BS_RVSIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -7033,7 +7034,7 @@ rule LOLDrivers_52955eb1_8cf4_41f3_b998_5e2e6d3aa258_VersionInfo_3e4c9190b8c1b00
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "W)" wide /* anchor from InternalName "Windows CPU Temperature Component(SW)" */
+        $a = "seewo - Windows CPU Temperature Component" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "seewo - Windows CPU Temperature Component")
@@ -7056,7 +7057,7 @@ rule LOLDrivers_57822c56_6531_4a2e_afbf_96f77dc5fcaf_VersionInfo_2b3195346d9b62b
         date = "2026-03-26"
         score = 40
     strings:
-        $a = "(5f4e087" wide /* anchor from FileVersion "1.1.25041.64017 (5f4e0875c06cb7d3b67e5e7e4354b254dda9b0b4)" */
+        $a = "KSLD.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "KSLD")
@@ -7080,7 +7081,7 @@ rule LOLDrivers_57fc510a_e649_4599_b83e_8f3605e3d1d9_VersionInfo_421cb64792a32ce
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG Anti Rootkit")
@@ -7104,7 +7105,7 @@ rule LOLDrivers_57fc510a_e649_4599_b83e_8f3605e3d1d9_VersionInfo_4b5229b3250c8c0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2021 AVAST Software" */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Avast Anti Rootkit")
@@ -7128,7 +7129,7 @@ rule LOLDrivers_57fc510a_e649_4599_b83e_8f3605e3d1d9_VersionInfo_bf5beb8560b8545
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Z, s" wide /* anchor from CompanyName "AVG Technologies CZ, s.r.o." */
+        $a = "aswArPot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AVG anti rootkit")
@@ -7152,7 +7153,7 @@ rule LOLDrivers_5901421f_7929_487d_87bd_632f29290352_VersionInfo_91afa3de4b70ee2
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "VdBSv" wide /* anchor from InternalName "VdBSv64.sys" */
+        $a = "VdBSv64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MiTAC System Service Provider")
@@ -7176,7 +7177,7 @@ rule LOLDrivers_5904f3a1_2e0c_4746_8078_8ada66a5cb08_VersionInfo_4a8b6b462c4271a
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "/98/ME/NT/2000/2" wide /* anchor from ProductName "Astra Generic Device Driver for Windows 95/98/ME/NT/2000/2003/XP/XP64" */
+        $a = "Astra64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Astra driver for Windows XP 64-bit edition")
@@ -7205,7 +7206,7 @@ rule LOLDrivers_5943b267_64f3_40d4_8669_354f23dec122_VersionInfo_05f052c64d192cf
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O for 6" wide /* anchor from FileDescription "DriverAgent Direct I/O for 64-bit Windows" */
+        $a = "Agent64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DriverAgent Direct I/O for 64-bit Windows")
@@ -7231,7 +7232,7 @@ rule LOLDrivers_5961e133_ccc3_4530_8f4f_5d975c41028d_VersionInfo_07fb2bb6c852f6a
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "LgDataCatcher" wide /* anchor from InternalName "LgDataCatcher.sys" */
+        $a = "LgDataCatcher.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Leigod net data catcher.")
@@ -7256,7 +7257,7 @@ rule LOLDrivers_5969b6dc_b136_480e_a527_3cb2ea2f0da9_VersionInfo_4880f40f2e557cf
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "/64 bit" wide /* anchor from FileDescription "HW - Windows NT-10 (32/64 bit) kernel mode driver for PC ports/memory/PCI access" */
+        $a = "Marvin Test Solutions, Inc." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HW - Windows NT-10 (32/64 bit) kernel mode driver for PC ports/memory/PCI access")
@@ -7282,7 +7283,7 @@ rule LOLDrivers_5969b6dc_b136_480e_a527_3cb2ea2f0da9_VersionInfo_6a4875ae86131a5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "/64 bit" wide /* anchor from FileDescription "HW - Windows NT-8 (32/64 bit) kernel mode driver for PC ports/memory/PCI access" */
+        $a = "Marvin Test Solutions, Inc." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HW - Windows NT-8 (32/64 bit) kernel mode driver for PC ports/memory/PCI access")
@@ -7306,7 +7307,7 @@ rule LOLDrivers_5a03dc5a_115d_4d6f_b5b5_685f4c014a69_VersionInfo_88fb0a846f52c3b
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "X4.4" wide /* anchor from FileVersion "X4.43.04" */
+        $a = "sfdrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Speed Fan x64 Driver")
@@ -7330,7 +7331,7 @@ rule LOLDrivers_5a03dc5a_115d_4d6f_b5b5_685f4c014a69_VersionInfo_965d4f981b54669
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "X2.0" wide /* anchor from FileVersion "X2.01.07" */
+        $a = "sfdrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SpeedFan x64 Driver")
@@ -7354,7 +7355,7 @@ rule LOLDrivers_5a03dc5a_115d_4d6f_b5b5_685f4c014a69_VersionInfo_f4ee803eefdb4ea
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "X2.0" wide /* anchor from FileVersion "X2.03.11" */
+        $a = "sfdrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SpeedFan x64 Driver")
@@ -7385,7 +7386,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_0eace788e09c8d3
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "WFP Dri" wide /* anchor from FileDescription "NetFilter SDK WFP Driver (WPP)" */
+        $a = "NetFilter SDK WFP Driver (WPP)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NetFilter SDK WFP Driver (WPP)")
@@ -7415,7 +7416,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_0f3e7bf7b103613
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "WFP Dri" wide /* anchor from FileDescription "NetFilter SDK WFP Driver (WPP)" */
+        $a = "NetFilter SDK WFP Driver (WPP)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NetFilter SDK WFP Driver (WPP)")
@@ -7441,6 +7442,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_12656fc113b178f
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "WYJSQ WFP Driver (WPP)" wide /* FileDescription */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]8f5bfe56e065e75f } /* CompanyName  */
         $p2 = { 500072006f0064007500630074004e0061006d006500[1-8]e065e75fa0521f906856 } /* ProductName  */
     condition:
@@ -7466,6 +7468,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_18b923b169b2c3c
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "WYJSQ TDI Hook Driver (WPP)" wide /* FileDescription */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]8f5bfe56e065e75f } /* CompanyName  */
         $p2 = { 500072006f0064007500630074004e0061006d006500[1-8]e065e75fa0521f906856719aa8528765f64e } /* ProductName  */
     condition:
@@ -7491,6 +7494,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_26d67d479dafe6b
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "WYJSQ TDI Hook Driver (WPP)" wide /* FileDescription */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]8f5bfe56e065e75f } /* CompanyName  */
         $p2 = { 500072006f0064007500630074004e0061006d006500[1-8]e065e75fa0521f906856 } /* ProductName  */
     condition:
@@ -7514,6 +7518,7 @@ rule LOLDrivers_5ad8a3b6_6d20_4c95_8fa7_9a507167ba3c_VersionInfo_f1718a005232d12
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "WYJSQ WFP Driver (WPP)" wide /* FileDescription */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]8f5bfe56e065e75f } /* CompanyName  */
         $p2 = { 500072006f0064007500630074004e0061006d006500[1-8]e065e75fa0521f906856 } /* ProductName  */
     condition:
@@ -7537,7 +7542,7 @@ rule LOLDrivers_5b9a202c_0695_532e_9d92_662cedefee07_VersionInfo_4542b20be7adceb
         date = "2026-06-01"
         score = 40
     strings:
-        $a = "N&COMPANY Co." wide /* anchor from CompanyName "NITGEN&COMPANY Co., Ltd." */
+        $a = "NGStar Driver for Windows 2000/XP/Vista/7 (x64)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NGStar Driver for Windows 2000/XP/Vista/7 (x64)")
@@ -7561,7 +7566,7 @@ rule LOLDrivers_5c4142a6_b287_4817_864f_152be08f7c48_VersionInfo_57414e532a7a10a
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "PWIN Driver" wide /* anchor from FileDescription "SRSETUPWIN Driver" */
+        $a = "srswdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SRSETUPWIN Driver")
@@ -7585,7 +7590,7 @@ rule LOLDrivers_5cb0463b_cf28_56b7_b5cc_f2003c5c78d1_VersionInfo_08b9b779132fe1d
         date = "2026-09-19"
         score = 40
     strings:
-        $a = "x64.sys" wide /* anchor from InternalName "360Box64.sys" */
+        $a = "360Box64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "360Box64")
@@ -7608,7 +7613,7 @@ rule LOLDrivers_5cb0463b_cf28_56b7_b5cc_f2003c5c78d1_VersionInfo_1c738be5e36be19
         date = "2026-09-19"
         score = 40
     strings:
-        $a = ")Qihu 360 Softwa" wide /* anchor from LegalCopyright "(C)Qihu 360 Software Co., Ltd. All rights reserved." */
+        $a = "360FsFlt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "360 Total Security")
@@ -7632,7 +7637,7 @@ rule LOLDrivers_5d658b45_81f0_442e_ac43_7c249ce1d54f_VersionInfo_d64eeb940daffdc
         date = "2026-06-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2020" */
+        $a = "EsafeNet ProcessCtrl" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EsafeNet ProcessCtrl")
@@ -7656,7 +7661,7 @@ rule LOLDrivers_5f70bde4_9f81_44a8_9d3e_c6c7cf65bfae_VersionInfo_f596e64f4c5d7c3
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. Sti." wide /* anchor from CompanyName "Pan Yazilim Bilisim Teknolojileri Tic. Ltd. Sti." */
+        $a = "PanIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Temperature and system information driver")
@@ -7680,7 +7685,7 @@ rule LOLDrivers_5ff0ca63_fff8_4c2d_ac04_bb09fc84259f_VersionInfo_1a6b4d5ad40c9dd
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "I-PAL Driver for" wide /* anchor from FileDescription "NI-PAL Driver for Windows" */
+        $a = "NI-PAL 25.8.0f138" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NI-PAL Driver for Windows")
@@ -7704,7 +7709,7 @@ rule LOLDrivers_5ff0ca63_fff8_4c2d_ac04_bb09fc84259f_VersionInfo_d01c734b309a4ee
         date = "2026-04-10"
         score = 40
     strings:
-        $a = "I-PAL Driver for" wide /* anchor from FileDescription "NI-PAL Driver for Windows" */
+        $a = "NI-PAL 18.0.0f0" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NI-PAL Driver for Windows")
@@ -7728,7 +7733,7 @@ rule LOLDrivers_610617d5_2566_4f55_b636_29a4ea576654_VersionInfo_b19ec8330b02610
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "Tpx dri" wide /* anchor from FileDescription "RtsTpx driver for Realtek Type-C device" */
+        $a = "RtsTpx driver for Realtek Type-C device" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RtsTpx driver for Realtek Type-C device")
@@ -7753,7 +7758,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_092d04284fdeb67
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPnP Driver")
@@ -7777,7 +7782,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_133e54284265619
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPnP Driver")
@@ -7805,7 +7810,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_17927b93b2d6ab4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "YTE Too" wide /* anchor from FileDescription "GIGABYTE Tools" */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGABYTE Tools")
@@ -7829,7 +7834,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_26c28746e947389
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPnP Driver")
@@ -7853,7 +7858,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_81aafae4c4158d0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPnP Driver")
@@ -7877,7 +7882,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_8b92cdb91a2e2fa
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "GY CO" wide /* anchor from CompanyName "GIGA-BYTE TECHNOLOGY CO., LTD." */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGA-BYTE NonPnP Driver")
@@ -7902,7 +7907,7 @@ rule LOLDrivers_613b8509_18c0_4720_b489_736776b6713e_VersionInfo_cfc5c585dd4e592
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "YTE Too" wide /* anchor from FileDescription "GIGABYTE Tools" */
+        $a = "gdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GIGABYTE Tools")
@@ -7927,7 +7932,7 @@ rule LOLDrivers_61514cbd_6f34_4a3e_a022_9ecbccc16feb_VersionInfo_11a9787831ac4f0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "k64.sys" wide /* anchor from InternalName "atillk64.sys" */
+        $a = "atillk64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Overclocking Hardware Abstraction Sys")
@@ -7951,7 +7956,7 @@ rule LOLDrivers_619953be_2115_4da2_bb59_603fcf93a3d2_VersionInfo_9cb90643674a941
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "x64.sys (AMD64)" wide /* anchor from FileDescription "fastdumpx64.sys (AMD64) Kernel Driver" */
+        $a = "fastdumpx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "fastdumpx64.sys (AMD64) Kernel Driver")
@@ -7975,7 +7980,7 @@ rule LOLDrivers_643b121c_f883_5699_a032_f07c1e9eecfd_VersionInfo_f85af685660a28e
         date = "2026-09-23"
         score = 40
     strings:
-        $a = "6, Ant" wide /* anchor from LegalCopyright "Copyright (C) 2017-2026, Antiy Labs, All rights reserved." */
+        $a = "Atools2.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kernel Call Services")
@@ -7999,7 +8004,7 @@ rule LOLDrivers_64601d77_61ea_43b7_8178_9d45dfba6022_VersionInfo_cdf38928a13dfe0
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "mUpx driver for" wide /* anchor from FileDescription "CmUpx driver for Realtek USB device" */
+        $a = "CmUpx driver for Realtek USB device" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CmUpx driver for Realtek USB device")
@@ -8023,7 +8028,7 @@ rule LOLDrivers_658a906e_82d3_4c78_a63b_ddddeeb3f452_VersionInfo_697d3e6d215d1ed
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "vCare Driver (x6" wide /* anchor from FileDescription "AdvCare Driver (x64)" */
+        $a = "AdvCare Driver (x64)" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AdvCare Driver (x64)")
@@ -8051,7 +8056,7 @@ rule LOLDrivers_66be9e0a_9246_4404_b5b5_7fbde351668f_VersionInfo_42e170a7ab1d2c1
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O Int" wide /* anchor from FileDescription "I/O Interface driver file" */
+        $a = "BS_I2cIo.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -8075,7 +8080,7 @@ rule LOLDrivers_685c38ea_6939_4b02_a250_b47dcfecf817_VersionInfo_bae39da5cf6f4d8
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "W10.sys" wide /* anchor from OriginalFilename "BSMEM64_W10.sys" */
+        $a = "BSMEM64_W10.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -8099,7 +8104,7 @@ rule LOLDrivers_68810b7a_06c5_498a_bbdf_28fb4d5d9201_VersionInfo_e9a1c39600193c7
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "x32" wide /* anchor from FileDescription "Intigua Release Linux32" */
+        $a = "Intigua Release Linux32" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intigua Release Linux32")
@@ -8121,7 +8126,7 @@ rule LOLDrivers_6882f954_e69b_464a_b7cf_0cda802d3257_VersionInfo_1e87c118482101a
         date = "2026-04-17"
         score = 40
     strings:
-        $a = ".6.1" wide /* anchor from FileVersion "10.6.18" */
+        $a = "Mandiant" wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtime Driver")
@@ -8145,7 +8150,7 @@ rule LOLDrivers_6c0c60f0_895d_428a_a8ae_e10390bceb12_VersionInfo_0bd1523a68900b8
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "X2.0" wide /* anchor from FileVersion "X2.03.11" */
+        $a = "sfdrvx32.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SpeedFan x32 Driver")
@@ -8169,7 +8174,7 @@ rule LOLDrivers_6c0c60f0_895d_428a_a8ae_e10390bceb12_VersionInfo_1e94d4e6d903e98
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "X2.0" wide /* anchor from FileVersion "X2.01.07" */
+        $a = "sfdrvx32.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SpeedFan x32 Driver")
@@ -8193,7 +8198,7 @@ rule LOLDrivers_6ca608ec_df2e_4a8d_8a0b_350f9e0271ab_VersionInfo_ef4e4b88df24825
         date = "2026-06-22"
         score = 40
     strings:
-        $a = "DK" wide /* anchor from FileVersion "7.0.0.5 built by: WinDDK" */
+        $a = "IObit Malware Fighter" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IMF ForceDelete filter driver")
@@ -8217,7 +8222,7 @@ rule LOLDrivers_6d21df78_d718_44df_b722_99eec654f5b2_VersionInfo_43ba8d96d5e8e54
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "MsIo64.sys" */
+        $a = "MsIo64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MICSYS driver")
@@ -8243,7 +8248,7 @@ rule LOLDrivers_6e0786f5_2168_40a8_a068_e261c4eb10e7_VersionInfo_16f83f056177c4e
         date = "2025-05-29"
         score = 40
     strings:
-        $a = "c). All rig" wide /* anchor from LegalCopyright "Copyright 2004-2020 (c). All rights reserved." */
+        $a = "Low-Level Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Low-Level Driver")
@@ -8265,7 +8270,7 @@ rule LOLDrivers_6ec5ddda_f302_4008_a73e_12814c1d571f_VersionInfo_31d8fc6f5fb837d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "ZIO Dri" wide /* anchor from FileDescription "ATSZIO Driver" */
+        $a = "ATSZIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATSZIO Driver")
@@ -8289,7 +8294,7 @@ rule LOLDrivers_6ec5ddda_f302_4008_a73e_12814c1d571f_VersionInfo_55a1535e173c998
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "ZIO Dri" wide /* anchor from FileDescription "ATSZIO Driver" */
+        $a = "ATSZIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATSZIO Driver")
@@ -8313,7 +8318,7 @@ rule LOLDrivers_6ec5ddda_f302_4008_a73e_12814c1d571f_VersionInfo_fb6b0d304433bf8
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "ZIO Dri" wide /* anchor from FileDescription "ATSZIO Driver" */
+        $a = "ATSZIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ATSZIO Driver")
@@ -8337,7 +8342,7 @@ rule LOLDrivers_6eca187c_8fb2_4eae_9c80_fd9ef9d8c91e_VersionInfo_6abd8d0d541bcf9
         date = "2026-07-10"
         score = 40
     strings:
-        $a = "QIOMem" wide /* anchor from InternalName "QIOMem" */
+        $a = "QIOMem.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Generic IO & Memory Access")
@@ -8360,7 +8365,7 @@ rule LOLDrivers_6f1d7635_0778_4f17_9c97_b80deca32510_VersionInfo_68d698a978b8ea3
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "Xtendible Stream" wide /* anchor from ProductName "Huorong eXtendible Stream Scan Engine" */
+        $a = "Huorong eXtendible Stream Scan Engine" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "nxeng")
@@ -8384,7 +8389,7 @@ rule LOLDrivers_6f6aedb9_aeaf_4c13_9d6d_37f062728c38_VersionInfo_51562209e16a1c0
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "4 Del" wide /* anchor from LegalCopyright "Copyright ? 2014 Dell Computer Corporation" */
+        $a = "DDDriver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DDDriver.sys")
@@ -8409,7 +8414,7 @@ rule LOLDrivers_705330b3_5e2c_4c87_ab92_0f01b68b1b2d_VersionInfo_1907ebc1398f8bf
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "r64Dcsa.sys" wide /* anchor from OriginalFilename "dddriver64Dcsa.sys" */
+        $a = "DDDriverU" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Dell Diags Universal Device Driver")
@@ -8433,7 +8438,7 @@ rule LOLDrivers_705facba_b595_41dd_86a6_93aefe6a6234_VersionInfo_208ea38734979aa
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "z)" wide /* anchor from FileDescription "titidrv for Windows (titicatz)" */
+        $a = "titidrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "titidrv for Windows (titicatz)")
@@ -8457,7 +8462,7 @@ rule LOLDrivers_708650ed_c497_48be_97bc_9edd48cf2a1a_VersionInfo_32198295d2a2700
         date = "2025-12-09"
         score = 40
     strings:
-        $a = "BdApi Driver" wide /* anchor from FileDescription "Baidu Antivirus BdApi Driver" */
+        $a = "Baidu Antivirus" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Baidu Antivirus BdApi Driver")
@@ -8480,7 +8485,7 @@ rule LOLDrivers_70a7693f_2880_47a0_90f2_9703f2b4cab3_VersionInfo_6f131b58dfe47cb
         date = "2026-09-09"
         score = 40
     strings:
-        $a = "iCli" wide /* anchor from FileDescription "FortiClient File System Filter Driver" */
+        $a = "Fortinet FortiClient" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "FortiClient File System Filter Driver")
@@ -8504,7 +8509,7 @@ rule LOLDrivers_70fa8606_c147_4c40_8b7a_980290075327_VersionInfo_5b26c4678ecd37d
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "xUSB" wide /* anchor from InternalName "VBoxUSB.Sys" */
+        $a = "VBoxUSB.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox USB driver")
@@ -8528,7 +8533,7 @@ rule LOLDrivers_70fa8606_c147_4c40_8b7a_980290075327_VersionInfo_c509935f3812ad9
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "innotek GmbH" */
+        $a = "VBoxUSB.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox USB driver")
@@ -8552,7 +8557,7 @@ rule LOLDrivers_71d930a7_3465_4d27_90d4_2a1a08bebb92_VersionInfo_39171fcaff172d6
         date = "2024-09-10"
         score = 40
     strings:
-        $a = "x64)" wide /* anchor from InternalName "RTS_USB10.0.22000.31272 (Windows 8 x64)" */
+        $a = "RTSUER.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 800KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RTS USB READER Driver")
@@ -8585,7 +8590,7 @@ rule LOLDrivers_73196456_40ae_4b6d_8562_07cf99458a7d_VersionInfo_09b0e07af8b17db
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vP64" wide /* anchor from InternalName "kEvP64.sys" */
+        $a = "kEvP64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 2900KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PowerTool")
@@ -8609,6 +8614,7 @@ rule LOLDrivers_73290fcb_a0d7_481e_81a5_65a9859b50f5_VersionInfo_3f20ac5dac91718
         date = "2023-07-22"
         score = 40
     strings:
+        $a = "(C) 2019-2021 AnXinSec Corporation. All Rights Reserved." wide /* LegalCopyright */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]fb7cdf7ee14f6f60e5670b77e55d7751 } /* FileDescription  */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]895baf82517ffe7608ff1753ac4e09ffd1798062096750966c51f853 } /* CompanyName  */
     condition:
@@ -8629,7 +8635,7 @@ rule LOLDrivers_741677e9_20d5_40e5_9cd2_3bf2beb76322_VersionInfo_7cf6881e43337c2
         date = "2026-04-06"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2007" */
+        $a = "dpmemio.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Direct Physical Memory and Port access driver")
@@ -8652,7 +8658,7 @@ rule LOLDrivers_741677e9_20d5_40e5_9cd2_3bf2beb76322_VersionInfo_cd631c54fe1375e
         date = "2026-04-06"
         score = 40
     strings:
-        $a = "R) Cod" wide /* anchor from CompanyName "Windows (R) Codename Longhorn DDK provider" */
+        $a = "dpmemio.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Direct Physical Memory and Port access driver")
@@ -8676,7 +8682,7 @@ rule LOLDrivers_767ed0a0_606b_4297_a858_e2af5b4a0400_VersionInfo_28c5bb735f9fc38
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "xkeeper" wide /* anchor from ProductName "xkeeper" */
+        $a = "xkpsm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "xkpsm")
@@ -8700,7 +8706,7 @@ rule LOLDrivers_76b5dfae_b384_45ce_8646_b2eec6b76a1e_VersionInfo_9a91d6e83b8fdec
         date = "2023-05-12"
         score = 40
     strings:
-        $a = "KfeCoDrv" wide /* anchor from InternalName "KfeCoDrv.sys" */
+        $a = "KfeCoDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Killer Traffic Control Callout Driver")
@@ -8724,7 +8730,7 @@ rule LOLDrivers_7789e9ca_8508_486b_9d77_7497c5c61474_VersionInfo_34cdbf48f5a51ca
         date = "2026-08-29"
         score = 40
     strings:
-        $a = "KD64" wide /* anchor from InternalName "PSKD64.SYS" */
+        $a = "PSKD64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PCI Diagnostic Driver")
@@ -8748,7 +8754,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_26f41e4268be59f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T13 Sec" wide /* anchor from CompanyName "Vektor T13 Security Service" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8772,7 +8778,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_3724b39e97936bb
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T13 Sec" wide /* anchor from CompanyName "Vektor T13 Security Service" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8796,7 +8802,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_7539157df91923d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "r493" wide /* anchor from FileVersion "3.0.0.r49315" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8820,7 +8826,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_9dab4b6fddc8e1e
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Ltd Cor" wide /* anchor from CompanyName "Pinduoduo Ltd Corp" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 1000KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8844,7 +8850,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_c8940e2e9b069ec
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "r47978" wide /* anchor from FileVersion "2.2.4.r47978" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8868,7 +8874,7 @@ rule LOLDrivers_79542852_3a0c_43bc_bfa3_3eeb0e1d7fd2_VersionInfo_cfb7af8ac67a379
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T13 Sec" wide /* anchor from CompanyName "Vektor T13 Security Service" */
+        $a = "VBoxDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Support Driver")
@@ -8892,7 +8898,7 @@ rule LOLDrivers_79e1e3d4_36d0_4325_8d9c_c6e69b6084da_VersionInfo_2e270063af92a4f
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "9, 517" wide /* anchor from FileVersion "0, 7, 9, 517" */
+        $a = "Cisco Secure Endpoint" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ImmunetUtilDriver.sys")
@@ -8916,7 +8922,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_238046cfe126a1f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -8940,7 +8946,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_2fbbc276737047c
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -8964,7 +8970,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_5cfad3d47396176
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -8988,7 +8994,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_8137ce22d0d0fc5
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -9012,7 +9018,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_82fbcb371d53b8a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -9036,7 +9042,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_9679758455c6987
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -9060,7 +9066,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_ada4e42bf5ef58e
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -9084,7 +9090,7 @@ rule LOLDrivers_7a722cd5_69ec_4680_9f20_9387f249a891_VersionInfo_f85eb576acb5db0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -9108,7 +9114,7 @@ rule LOLDrivers_7bb4d807_9a66_48ff_9fb7_82780f3b015e_VersionInfo_00c3e86952eebb1
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "5xx Pla" wide /* anchor from FileDescription "Radiant Hardware Manager for P15xx Platform" */
+        $a = "RadHwMgr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Radiant Hardware Manager for P15xx Platform")
@@ -9133,7 +9139,7 @@ rule LOLDrivers_7bb4d807_9a66_48ff_9fb7_82780f3b015e_VersionInfo_0f30ecd4faec147
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "5xx Pla" wide /* anchor from FileDescription "Radiant Hardware Manager for P15xx Platform" */
+        $a = "RadHwMgr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Radiant Hardware Manager for P15xx Platform")
@@ -9157,7 +9163,7 @@ rule LOLDrivers_7bb4d807_9a66_48ff_9fb7_82780f3b015e_VersionInfo_7c79e5196c2f51d
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "5xx Pla" wide /* anchor from FileDescription "Radiant Hardware Manager for P15xx Platform" */
+        $a = "RadHwMgr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Radiant Hardware Manager for P15xx Platform")
@@ -9181,7 +9187,7 @@ rule LOLDrivers_7bb4d807_9a66_48ff_9fb7_82780f3b015e_VersionInfo_7c8ad57b3a224fd
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "5xx Pla" wide /* anchor from FileDescription "Radiant Hardware Manager for P15xx Platform" */
+        $a = "RadHwMgr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Radiant Hardware Manager for P15xx Platform")
@@ -9205,7 +9211,7 @@ rule LOLDrivers_7bb4d807_9a66_48ff_9fb7_82780f3b015e_VersionInfo_df96d844b967d40
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "5xx Pla" wide /* anchor from FileDescription "Radiant Hardware Manager for P15xx Platform" */
+        $a = "RadHwMgr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Radiant Hardware Manager for P15xx Platform")
@@ -9233,7 +9239,7 @@ rule LOLDrivers_7bb5ff05_25f8_410d_ae99_c8e8f082d24f_VersionInfo_11bd2c9f9e2397c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "g0.sys" wide /* anchor from InternalName "WinRing0.sys" */
+        $a = "WinRing0.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinRing0")
@@ -9258,7 +9264,7 @@ rule LOLDrivers_7bb5ff05_25f8_410d_ae99_c8e8f082d24f_VersionInfo_3ec5ad51e687946
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "g0.sys" wide /* anchor from InternalName "WinRing0.sys" */
+        $a = "WinRing0.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinRing0")
@@ -9282,7 +9288,7 @@ rule LOLDrivers_7bb5ff05_25f8_410d_ae99_c8e8f082d24f_VersionInfo_489c0e3a8d70037
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "g0.sys" wide /* anchor from InternalName "WinRing0.sys" */
+        $a = "WinRing0.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinRing0")
@@ -9306,7 +9312,7 @@ rule LOLDrivers_7c766ce5_fa74_4080_907d_95f2f68d49e7_VersionInfo_bd434c90eba514f
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "(64-bit)" wide /* anchor from FileDescription "Matrox Memory Manager (64-bit)" */
+        $a = "MtxMemManager" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Matrox Memory Manager (64-bit)")
@@ -9330,7 +9336,7 @@ rule LOLDrivers_7cc0a40d_7902_4400_9fc4_0070053991cb_VersionInfo_5ab36c116767eaa
         date = "2026-05-19"
         score = 40
     strings:
-        $a = "VO Cor" wide /* anchor from LegalCopyright "LENOVO Corporation. All rights reserved." */
+        $a = "BootRepair.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "BootRepair")
@@ -9354,7 +9360,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_1698ba7eeee6ff9
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "7x64 driver" wide /* anchor from ProductName "DcProtect (R) Win7x64 driver " */
+        $a = "DcProtect (R) Win7x64 driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9378,7 +9384,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_3af9c376d43321e
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9402,7 +9408,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_55b5bcbf8fb4e1c
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "7x86 driver" wide /* anchor from ProductName "DcProtect (R) Win7x86 driver " */
+        $a = "DcProtect (R) Win7x86 driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9426,7 +9432,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_9dee9c925f7ea84
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect (R) Win8.1x64 driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9450,7 +9456,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_b2247e68386c1bd
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9474,7 +9480,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_c35cab244bd88bf
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9498,7 +9504,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_f8d45fa03f56e2e
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9522,7 +9528,7 @@ rule LOLDrivers_7cee2ce8_7881_4a9a_bb18_61587c95f4a2_VersionInfo_ff55c1f308a5694
         date = "2023-11-30"
         score = 40
     strings:
-        $a = "Eyun Network Co." wide /* anchor from LegalCopyright "Copyright (C) 2012-2020 Jiangmen Eyun Network Co.,Ltd. 2019" */
+        $a = "DcProtect (R) Win8.1x86 driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DcProtect Driver")
@@ -9546,7 +9552,7 @@ rule LOLDrivers_7d4439c5_1ee3_4297_99ea_bb7eab3c256c_VersionInfo_415bfdd549ce7f0
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "m, Inc" wide /* anchor from LegalCopyright "? Qualcomm, Inc. All rights reserved." */
+        $a = "btfilter.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "BT Filter")
@@ -9570,7 +9576,7 @@ rule LOLDrivers_7d4439c5_1ee3_4297_99ea_bb7eab3c256c_VersionInfo_8544781f315c3bb
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "m, Inc" wide /* anchor from LegalCopyright "? Qualcomm, Inc. All rights reserved." */
+        $a = "btfilter.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "BT Filter")
@@ -9595,7 +9601,7 @@ rule LOLDrivers_7d9fee48_82d8_4582_be9a_a46682054e3e_VersionInfo_18bf6cf0224a410
         date = "2026-06-22"
         score = 40
     strings:
-        $a = "/64" wide /* anchor from FileDescription "Port I/O Driver for Win32/64" */
+        $a = "MyPortIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Port I/O Driver for Win32/64")
@@ -9619,7 +9625,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_18deed37f60b6aa
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9643,7 +9649,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_263e8f1e2061284
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9667,7 +9673,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_2a6212f3b68a6f2
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9691,7 +9697,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_2b4c7d3820fe084
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9715,7 +9721,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_9b2f051ac901ab4
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9739,7 +9745,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_d0e25b879d830e4
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9763,7 +9769,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_e4eca7db365929f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9787,7 +9793,7 @@ rule LOLDrivers_7edb5602_239f_460a_89d6_363ff1059765_VersionInfo_ef6d3c00f9d0aa3
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -9811,7 +9817,7 @@ rule LOLDrivers_7f52f435_d217_4c13_98a4_4fdc6c8516c8_VersionInfo_eb81e127e7a46c8
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "xKeDriver" wide /* anchor from InternalName "FoxKeDriver64.sys" */
+        $a = "FoxKeDriver64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Foxconn Kernel Driver(64bit)")
@@ -9835,7 +9841,7 @@ rule LOLDrivers_7f645b95_4374_47ae_be1a_e4415308b550_VersionInfo_159e7c5a12157af
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Cod" wide /* anchor from CompanyName "Windows (R) Codename Longhorn DDK provider" */
+        $a = "ASUS TDE CPU Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS TDE CPU Driver")
@@ -9859,7 +9865,7 @@ rule LOLDrivers_7f80bb6e_bbf6_46dd_b77d_ecef24f1c2cd_VersionInfo_26ed45461e62d73
         date = "2025-09-18"
         score = 40
     strings:
-        $a = ",594,132" wide /* anchor from ProductVersion "1,0,594,132" */
+        $a = "ksapi.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kingsoft KSAPI Module")
@@ -9883,7 +9889,7 @@ rule LOLDrivers_81211b5b_36a7_41d6_a6e3_8e43cf7d0405_VersionInfo_017933be6023795
         date = "2026-03-20"
         score = 40
     strings:
-        $a = "RwDrv" wide /* anchor from InternalName "HwRwDrv.sys" */
+        $a = "HwRwDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Hardware read & write driver")
@@ -9907,7 +9913,7 @@ rule LOLDrivers_81a73e57_2e92_4d21_97d3_1c21eb4c3aea_VersionInfo_279cf7f22d08724
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R)" wide /* anchor from CompanyName "Lenovo Group Limited (R)" */
+        $a = "Lenovo Diagnostics" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo Diagnostics Driver for Windows 10 and later.")
@@ -9931,7 +9937,7 @@ rule LOLDrivers_81a73e57_2e92_4d21_97d3_1c21eb4c3aea_VersionInfo_93cb6b6879fc9fd
         date = "2023-01-09"
         score = 40
     strings:
-        $a = ",3,0" wide /* anchor from FileVersion "1,0,3,0" */
+        $a = "Lenovo Diagnostics" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo Diagnostics Driver for Windows 10 and later.")
@@ -9956,7 +9962,7 @@ rule LOLDrivers_81a73e57_2e92_4d21_97d3_1c21eb4c3aea_VersionInfo_b4dddea3fed5881
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R)" wide /* anchor from CompanyName "Lenovo Group Limited (R)" */
+        $a = "Lenovo Diagnostics" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo Diagnostics Driver for Windows 10 and later.")
@@ -9980,7 +9986,7 @@ rule LOLDrivers_82eee73e_156e_4344_b975_babbf0bc131f_VersionInfo_4b0e9834dd672e4
         date = "2026-06-06"
         score = 40
     strings:
-        $a = "PGRHostControl D" wide /* anchor from FileDescription "PGRHostControl Driver" */
+        $a = "PGRHostControl Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PGRHostControl Driver")
@@ -10004,7 +10010,7 @@ rule LOLDrivers_837ad058_65f4_4b75_8f21_b842e48db8a5_VersionInfo_b0dcdbdc62949c9
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "NVidia System Ut" wide /* anchor from FileDescription "NVidia System Utility Driver" */
+        $a = "nvoclock.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVidia System Utility Driver")
@@ -10028,7 +10034,7 @@ rule LOLDrivers_83b78b88_3b43_41cc_a60f_cab1a7b96978_VersionInfo_d8ce0a586617849
         date = "2026-04-22"
         score = 40
     strings:
-        $a = "BdApi Driver" wide /* anchor from FileDescription "Baidu Antivirus BdApi Driver" */
+        $a = "Baidu Antivirus" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Baidu Antivirus BdApi Driver")
@@ -10051,7 +10057,7 @@ rule LOLDrivers_84a3007a_de5e_4622_bfc5_f05d927c3618_VersionInfo_611b3ba687b7f46
         date = "2026-08-27"
         score = 40
     strings:
-        $a = "CnCr" wide /* anchor from CompanyName "CnCrypt Foundation" */
+        $a = "Alinubx.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 600KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Alinubx Driver")
@@ -10073,7 +10079,7 @@ rule LOLDrivers_84f92ac1_1e72_420d_9cc0_65c838b90a4d_VersionInfo_2f0b16ed90b8c15
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2010 Portwell All rights reserved." */
+        $a = "portwell.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "kernel mode driver")
@@ -10097,7 +10103,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_033c4634ab1a43b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10121,7 +10127,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_07af8c5659ad293
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000 I/O drive" wide /* anchor from FileDescription "ElbyCD Windows NT/2000 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000 I/O driver")
@@ -10145,7 +10151,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_0dc4ff96d7e7db6
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10169,7 +10175,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_1228d0b6b4f9073
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10193,7 +10199,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_16b591cf5dc1e72
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10217,7 +10223,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_1f15fd9b81092a9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10241,7 +10247,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_3e85cf32562a47d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10265,7 +10271,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_51480eebbbfb684
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10291,7 +10297,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_7048d90ed4c83ad
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10319,7 +10325,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_7227377a47204f8
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10343,7 +10349,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_7cf756afcaf2ce4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10367,7 +10373,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_828a18b16418c02
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10391,7 +10397,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_83a1fabf782d5f0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10415,7 +10421,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_98ec7cc994d2669
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000 I/O drive" wide /* anchor from FileDescription "ElbyCD Windows NT/2000 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000 I/O driver")
@@ -10439,7 +10445,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_9ca586b49135166
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10463,7 +10469,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_af16c36480d806a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10487,7 +10493,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_b9ad7199c00d477
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10511,7 +10517,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_eea53103e7a5a55
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T/2000/XP I/O dr" wide /* anchor from FileDescription "ElbyCD Windows NT/2000/XP I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows NT/2000/XP I/O driver")
@@ -10535,7 +10541,7 @@ rule LOLDrivers_855ade1f_8a9e_4c9d_ab8e_d7e409609852_VersionInfo_f42eb29f5b2bcb2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "I/O dri" wide /* anchor from FileDescription "ElbyCD Windows x64 I/O driver" */
+        $a = "ElbyCDIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ElbyCD Windows x64 I/O driver")
@@ -10559,6 +10565,7 @@ rule LOLDrivers_85f8ad5b_c5aa_468b_99f3_4b0aacfaa724_VersionInfo_05f8f514d1367ac
         date = "2025-08-08"
         score = 40
     strings:
+        $a = "cyvrlpc.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
         uint16(0) == 0x5a4d and filesize < 2100KB and all of them
@@ -10583,7 +10590,7 @@ rule LOLDrivers_86b9c8d6_9c59_4fd4_befd_ab9a36a19e36_VersionInfo_bc2606740e4648c
         date = "2025-01-13"
         score = 40
     strings:
-        $a = ".9.4" wide /* anchor from ProductVersion "2.8.9.4" */
+        $a = "DellInstrumentation" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DellInstrumentation")
@@ -10608,7 +10615,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_00b3ff11585c252
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "5, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2015, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10637,7 +10644,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_1c2f1e2b0cc4da1
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "8, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2008, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10661,7 +10668,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_1e9c236ed395076
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2012, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10686,7 +10693,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_4c859b3d11d2ff0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "4, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2014, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10710,7 +10717,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_6c5aef14613b847
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) C" wide /* anchor from LegalCopyright "(C) Copyright 2000-2011, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10733,7 +10740,7 @@ rule LOLDrivers_86cff0de_2536_4b8d_a846_a7312c569597_VersionInfo_7a2cd1dc110d014
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "v3.1 (20060808)" wide /* anchor from ProductVersion "v3.1 (20060808)" */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -10756,7 +10763,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_072ca56c765c937
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10780,7 +10787,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_245b6ab442a7d53
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10805,7 +10812,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_348e7fc97dd20b3
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10829,7 +10836,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_358b54bdda20c74
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10853,7 +10860,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_7023f08c9f99076
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10877,7 +10884,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_977d3b78bdf5723
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10901,7 +10908,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_9eee4b43ee454fa
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10925,7 +10932,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_b529b658315577e
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10949,7 +10956,7 @@ rule LOLDrivers_87680018_393b_47b6_8130_6b41bed2bc7c_VersionInfo_e76638b04f49ce7
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "LnvMSRIO" wide /* anchor from InternalName "LnvMSRIO.sys" */
+        $a = "LnvMSRIO.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lenovo filter driver")
@@ -10973,7 +10980,7 @@ rule LOLDrivers_87d5ec39_482e_4e78_a003_be4b662f85fc_VersionInfo_1c43f33573a0815
         date = "2025-03-22"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Check Point Software Technologies Ltd." */
+        $a = "VSDATANT.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZoneAlarm")
@@ -10997,7 +11004,7 @@ rule LOLDrivers_8858c9c8_e570_41ed_a5cc_054d9eb51d40_VersionInfo_009a13eeea05c09
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "Eye Sec" wide /* anchor from CompanyName "FireEye Security Holdings US, LLC." */
+        $a = "Trellix Realtime Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Trellix Realtime Driver")
@@ -11021,7 +11028,7 @@ rule LOLDrivers_8858c9c8_e570_41ed_a5cc_054d9eb51d40_VersionInfo_16f68c6e527aacd
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "Eye, Inc." wide /* anchor from CompanyName "FireEye, Inc." */
+        $a = "FireEye Realtime Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "FireEye Realtime Driver")
@@ -11045,7 +11052,7 @@ rule LOLDrivers_8858c9c8_e570_41ed_a5cc_054d9eb51d40_VersionInfo_d5b353dc323c12f
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "Eye, Inc." wide /* anchor from CompanyName "FireEye, Inc." */
+        $a = "FireEye Realtime Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "FireEye Realtime Driver")
@@ -11069,7 +11076,7 @@ rule LOLDrivers_886af494_4087_48c9_b48f_53e638d6f62e_VersionInfo_9af0b89c5c54eb6
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "c). All rig" wide /* anchor from LegalCopyright "Copyright 2004-2024 (c). All rights reserved." */
+        $a = "Low-Level Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Low-Level Driver")
@@ -11090,7 +11097,7 @@ rule LOLDrivers_89643454_e38b_41cb_853d_abf649a104a5_VersionInfo_87e8d39db624f37
         date = "2026-08-27"
         score = 40
     strings:
-        $a = "VDrv" wide /* anchor from InternalName "DCRCVDrv.sys" */
+        $a = "DCRCVDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DCRCV_U Driver (for SCM)")
@@ -11114,7 +11121,7 @@ rule LOLDrivers_8a1a4a5d_3e41_4539_80cd_0cb751f7fab3_VersionInfo_37206b758eac2c7
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "oWor" wide /* anchor from CompanyName "MicroWorld Technologies Inc." */
+        $a = "ProcObsrvesx" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ProcObsrvesx")
@@ -11138,7 +11145,7 @@ rule LOLDrivers_8a6aebaa_34aa_46e8_a864_4189a55fd17b_VersionInfo_7ee17efef04bb7c
         date = "2026-07-10"
         score = 40
     strings:
-        $a = "A/S. 201" wide /* anchor from LegalCopyright "Copyright ? Kontron Technology A/S. 2010" */
+        $a = "ktapi.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kontron Technology Application Programming Interface")
@@ -11163,7 +11170,7 @@ rule LOLDrivers_8a6aebaa_34aa_46e8_a864_4189a55fd17b_VersionInfo_89ba754861e11d9
         date = "2026-07-10"
         score = 40
     strings:
-        $a = "A/S. 201" wide /* anchor from LegalCopyright "Copyright ? Kontron Technology A/S. 2010" */
+        $a = "ktapi.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kontron Technology Application Programming Interface")
@@ -11187,7 +11194,7 @@ rule LOLDrivers_8b8bbbfe_798b_47bf_991b_21a0a0becef3_VersionInfo_0e674d7e96e2e2e
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "iNT for AMD" wide /* anchor from FileDescription "VsapiNT for AMD64" */
+        $a = "VsapiNt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 7100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VsapiNT for AMD64")
@@ -11211,7 +11218,7 @@ rule LOLDrivers_8d2f15a5_e71a_47ba_a391_55d1a1962368_VersionInfo_9ade632e54c3f5e
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "vIoCtrlx" wide /* anchor from OriginalFilename "SvIoCtrlx64.sys" */
+        $a = "SvIoCtrlx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "API Driver for Seavo System Device")
@@ -11235,7 +11242,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_074ae477c8c7ae7
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11259,7 +11266,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_082c39fe2e32170
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "w8x6" wide /* anchor from InternalName "rtkiow8x64.sys " */
+        $a = "rtkiow8x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11283,7 +11290,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_32e1a8513eee746
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "w10x" wide /* anchor from InternalName "rtkiow10x64.sys " */
+        $a = "rtkiow10x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11308,7 +11315,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_3e1f592533625bf
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11334,7 +11341,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_478917514be37b3
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Cod" wide /* anchor from CompanyName "Windows (R) Codename Longhorn DDK provider" */
+        $a = "rtkio.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IODriver")
@@ -11358,7 +11365,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_4ed2d2c1b00e87b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11382,7 +11389,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_7133a461aeb03b4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11406,7 +11413,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_8ef59605ebb2cb2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IODriver")
@@ -11430,7 +11437,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_a6f7897cd08fe9d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IODriver")
@@ -11454,7 +11461,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_ab8f2217e59319b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "w10x" wide /* anchor from InternalName "rtkiow10x64.sys " */
+        $a = "rtkiow10x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11478,7 +11485,7 @@ rule LOLDrivers_8d3f27bd_c3fd_48d0_913a_e2caa6fbd025_VersionInfo_db711ec3f4c96b6
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "rtkio64.sys " */
+        $a = "rtkio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -11502,7 +11509,7 @@ rule LOLDrivers_8dbd8d1c_aa4a_418c_9bbe_0730d37d9bb5_VersionInfo_4e913a99b38abea
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "U reg" wide /* anchor from FileDescription "the AMD driver to access CPU registers" */
+        $a = "the AMD driver to access CPU registers" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "the AMD driver to access CPU registers")
@@ -11524,7 +11531,7 @@ rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_VersionInfo_3c0a36990f7eef8
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "I/O for Win" wide /* anchor from FileDescription "Generic Port I/O for Win32" */
+        $a = "rtport.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Generic Port I/O for Win32")
@@ -11548,7 +11555,7 @@ rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_VersionInfo_6f806a9de79ac28
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "I/O" wide /* anchor from FileDescription "Generic Port I/O" */
+        $a = "rtport.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Generic Port I/O")
@@ -11573,7 +11580,7 @@ rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_VersionInfo_71423a66165782e
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "n64" wide /* anchor from FileDescription "Generic Port I/O for Win64" */
+        $a = "rtport.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Generic Port I/O for Win64")
@@ -11599,7 +11606,7 @@ rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_VersionInfo_a29093d4d708185
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "I/O" wide /* anchor from FileDescription "Generic Port I/O" */
+        $a = "rtport.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Generic Port I/O")
@@ -11623,7 +11630,7 @@ rule LOLDrivers_8ecc8439_0554_40d0_9130_c02941deadbe_VersionInfo_ff322cd0cc30976
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "EK Por" wide /* anchor from FileDescription "REALTEK Port I/O" */
+        $a = "RTPORT.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "REALTEK Port I/O")
@@ -11647,7 +11654,7 @@ rule LOLDrivers_8f2d3be4_3e25_490f_82bc_0aca16aee101_VersionInfo_c76dd87891e3e30
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "KDS Cor" wide /* anchor from FileDescription "PC Tools KDS Core Driver" */
+        $a = "PCTCore.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "PC Tools KDS Core Driver")
@@ -11671,7 +11678,7 @@ rule LOLDrivers_8fcec30c_f5ca_4aae_b2d8_77af60b78d42_VersionInfo_c653fe66aeb6170
         date = "2026-08-11"
         score = 40
     strings:
-        $a = ")1997-" wide /* anchor from LegalCopyright "Copyright (c)1997-2007 Hai Li, Zeal SoftStudio." */
+        $a = "NTPort Library" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTPort Library kernel driver")
@@ -11695,7 +11702,7 @@ rule LOLDrivers_9074a02a_b1ca_4bfb_8918_5b88e91c04a2_VersionInfo_f8430bdc6fd01f4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) 1" wide /* anchor from LegalCopyright "Copyright(c) 1993-2015 Super Micro Computer, Inc." */
+        $a = "superbmc.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "superbmc")
@@ -11721,7 +11728,7 @@ rule LOLDrivers_91ff1575_9ff2_46fd_8bfe_0bb3e3457b7f_VersionInfo_2d83ccb1ad9839c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "[www." wide /* anchor from CompanyName "Highresolution Enterprises [www.highrez.co.uk]" */
+        $a = "inpoutx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kernel level port access driver")
@@ -11745,7 +11752,7 @@ rule LOLDrivers_93c84c08_4683_493d_abf7_22dc2d1cb567_VersionInfo_6b830ea0db6546a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ox64" wide /* anchor from InternalName "PanIOx64.sys" */
+        $a = "PanIOx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Temperature and system information driver")
@@ -11771,7 +11778,7 @@ rule LOLDrivers_9543c507_9b10_4de8_89b9_42a4f24c99ec_VersionInfo_17942865680bd3d
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "Uart Adapter" wide /* anchor from FileDescription "Fintek Pcie2Uart Adapter" */
+        $a = "FPCIE2COM.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fintek Pcie2Uart Adapter")
@@ -11795,7 +11802,7 @@ rule LOLDrivers_9543c507_9b10_4de8_89b9_42a4f24c99ec_VersionInfo_81fbc9d02ef9e05
         date = "2023-11-02"
         score = 40
     strings:
-        $a = ",5,0" wide /* anchor from FileVersion "22,12,5,0" */
+        $a = "FPCIE2COM.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "FINTEK PCIECOM Adapter")
@@ -11818,7 +11825,7 @@ rule LOLDrivers_9543c507_9b10_4de8_89b9_42a4f24c99ec_VersionInfo_faa7aaec1df5ef6
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "EK PCI" wide /* anchor from FileDescription "FINTEK PCIECOM Adapter" */
+        $a = "FPCIE2COM.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "FINTEK PCIECOM Adapter")
@@ -11841,7 +11848,7 @@ rule LOLDrivers_95fc9bf0_ec86_44b3_abad_a4c922aa7742_VersionInfo_b1a8ee1222eea5f
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "l(R) Management" wide /* anchor from FileDescription "Intel(R) Management Engine Tools Driver" */
+        $a = "pmxdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Management Engine Tools Driver")
@@ -11865,7 +11872,7 @@ rule LOLDrivers_96ba5e53_6a40_4813_b6f1_ccce31a883cf_VersionInfo_0d1fd685dc98d0c
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Wellbia.com Co., Ltd." */
+        $a = "Wellbia.com System Guard" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Wellbia.com System Guard")
@@ -11889,7 +11896,7 @@ rule LOLDrivers_96ba5e53_6a40_4813_b6f1_ccce31a883cf_VersionInfo_e727d0753d2cd0b
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Wellbia.com Co., Ltd." */
+        $a = "XIGNCODE3" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "XIGNCODE3 System Guard")
@@ -11913,7 +11920,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_6272aa047c05442
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -11937,7 +11944,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_7e2e727d71baa43
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -11961,7 +11968,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_a17b6c35f161f93
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "?2013 Intel Corp" wide /* anchor from LegalCopyright "Copyright?2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -11985,7 +11992,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_b1b502bfac0509b
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12009,7 +12016,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_b68e8cd643e9d28
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "AXM_Driver" wide /* anchor from FileDescription "HAXM_Driver" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12033,7 +12040,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_c5a1957b8fcdcaa
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12057,7 +12064,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_d91272678e1aded
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12081,7 +12088,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_df22e797390c7cc
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12105,7 +12112,7 @@ rule LOLDrivers_9771266b_72e2_4ed3_ac14_1ac25dc5fb25_VersionInfo_e6d2868eeaaf315
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2013 Intel Corporation" */
+        $a = "HAXM_Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HAXM_Driver")
@@ -12129,7 +12136,7 @@ rule LOLDrivers_97ed6c7b_be4c_4f60_9157_c788a555ca9f_VersionInfo_c27b8b61991079f
         date = "2023-10-12"
         score = 40
     strings:
-        $a = "x64.sys" wide /* anchor from FileDescription "iscflashx64.sys" */
+        $a = "iscflashx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "iscflashx64.sys")
@@ -12153,7 +12160,7 @@ rule LOLDrivers_97ed6c7b_be4c_4f60_9157_c788a555ca9f_VersionInfo_ce0a4430d090ba2
         date = "2023-10-12"
         score = 40
     strings:
-        $a = "x64.sys" wide /* anchor from FileDescription "iscflashx64.sys" */
+        $a = "iscflashx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "iscflashx64.sys")
@@ -12181,7 +12188,7 @@ rule LOLDrivers_97fa88f6_3819_4d56_a82c_52a492a9e2b5_VersionInfo_16360ead229b13d
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "[www." wide /* anchor from CompanyName "Highresolution Enterprises [www.highrez.co.uk]" */
+        $a = "inpout32.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kernel level port access driver")
@@ -12205,7 +12212,7 @@ rule LOLDrivers_981210cb_8b84_4d37_b46e_b71059b8c438_VersionInfo_12b3d8bc5cc1ea6
         date = "2025-08-28"
         score = 40
     strings:
-        $a = "m, LLC" wide /* anchor from CompanyName "WatchDogDevelopment.com, LLC." */
+        $a = "amsdk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WatchDog Antimalware Driver")
@@ -12234,7 +12241,7 @@ rule LOLDrivers_9905c737_83ad_4801_a573_8267f3aea924_VersionInfo_084645f99cdb610
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "f.sys" wide /* anchor from InternalName "bsitf.sys" */
+        $a = "ASUS BIOS Flash Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS BIOS Flash Driver")
@@ -12264,7 +12271,7 @@ rule LOLDrivers_9905c737_83ad_4801_a573_8267f3aea924_VersionInfo_16f25dcae1da288
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "f.sys" wide /* anchor from InternalName "bsitf.sys" */
+        $a = "ASUS BIOS Flash Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS BIOS Flash Driver")
@@ -12288,7 +12295,7 @@ rule LOLDrivers_9905c737_83ad_4801_a573_8267f3aea924_VersionInfo_c82377f2c1b75af
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "C. All rig" wide /* anchor from LegalCopyright "? ASUSTeK COMPUTER INC. All rights reserved." */
+        $a = "AsusBSItf.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS BIOS Flash Driver")
@@ -12312,7 +12319,7 @@ rule LOLDrivers_998ed67c_9c20_46ef_a6ba_abc606b540b9_VersionInfo_b205835b818d8a5
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "w8x6" wide /* anchor from InternalName "rtkiow8x64.sys " */
+        $a = "rtkiow8x64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Realtek IO Driver")
@@ -12336,7 +12343,7 @@ rule LOLDrivers_9a4fb66e_9084_4b21_9d76_a7afbe330606_VersionInfo_0af5ccb3d33a9ba
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "uProf" wide /* anchor from ProductName "AMD uProf" */
+        $a = "AMD uProf" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Power Profiling Driver")
@@ -12360,7 +12367,7 @@ rule LOLDrivers_9a4fb66e_9084_4b21_9d76_a7afbe330606_VersionInfo_1e6f08a686be2e2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "uProf" wide /* anchor from ProductName "AMD uProf" */
+        $a = "AMD uProf" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Power Profiling Driver")
@@ -12384,7 +12391,7 @@ rule LOLDrivers_9a4fb66e_9084_4b21_9d76_a7afbe330606_VersionInfo_5f7bf4e385cd440
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "uProf" wide /* anchor from ProductName "AMD uProf" */
+        $a = "AMD uProf" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD Power Profiling Driver")
@@ -12408,6 +12415,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_00d9781d0823ab4
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100340020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2014 www.ludashi.com */
     condition:
@@ -12432,6 +12440,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_03680068ec41bbe
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100360020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2016 www.ludashi.com */
     condition:
@@ -12456,6 +12465,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_07d0090c7615531
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]819c2759085e } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -12480,6 +12490,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_0fc3bc6e81b04dc
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100340020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2014 www.ludashi.com */
     condition:
@@ -12508,6 +12519,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_13ae3081393f810
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100350020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2015 www.ludashi.com */
     condition:
@@ -12532,6 +12544,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_182bbdb9ecd3932
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100340020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2014 www.ludashi.com */
     condition:
@@ -12556,6 +12569,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_26ecd3cea139218
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]3300360030006c78f64e2759085e } /* ProductName 360???? */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100320020003300360030002e0063006e00 } /* LegalCopyright ???? (C) 2010-2012 360.cn */
     condition:
@@ -12580,6 +12594,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_31ffc8218a52c32
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]3300360030006c78f64e2759085e } /* ProductName 360???? */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100320020003300360030002e0063006e00 } /* LegalCopyright ???? (C) 2010-2012 360.cn */
     condition:
@@ -12604,6 +12619,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_348dc502ac57d73
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]3300360030006c78f64e2759085e } /* ProductName 360???? */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100310020003300360030002e0063006e00 } /* LegalCopyright ???? (C) 2010-2011 360.cn */
     condition:
@@ -12628,6 +12644,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_37d999df20c1a0b
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003200300020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2020 www.ludashi.com */
     condition:
@@ -12652,6 +12669,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_386745d23a841e1
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]819c2759085e } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -12677,6 +12695,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_39134750f909987
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]3300360030006c78f64e2759085e } /* ProductName 360???? */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100310020003300360030002e0063006e00 } /* LegalCopyright ???? (C) 2010-2011 360.cn */
     condition:
@@ -12701,6 +12720,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_423f052690b6b52
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100360020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2016 www.ludashi.com */
     condition:
@@ -12725,6 +12745,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_468b087a0901d7b
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100360020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2016 www.ludashi.com */
     condition:
@@ -12749,6 +12770,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_47c490cc83a17ff
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]3300360030006c78f64e2759085e } /* ProductName 360???? */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100310020003300360030002e0063006e00 } /* LegalCopyright ???? (C) 2010-2011 360.cn */
     condition:
@@ -12775,6 +12797,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_5c80dc051c4b0c6
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]819c2759085e } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -12798,6 +12821,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_61e7f9a91ef2552
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Zwuqi System Driver" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]5a00666b6856 } /* CompanyName Z?? */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -12821,7 +12845,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_61f3b1c026d203c
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "rZ Sys" wide /* anchor from FileDescription "ComputerZ System Driver" */
+        $a = "ComputerZ System Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ComputerZ System Driver")
@@ -12846,6 +12870,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_64dddd5ac53fe2c
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100390020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2019 www.ludashi.com */
     condition:
@@ -12870,6 +12895,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_6d2cc7e1d95bb75
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100330020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2013 www.ludashi.com */
     condition:
@@ -12894,6 +12920,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_767ef5c831f92d9
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100340020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2014 www.ludashi.com */
     condition:
@@ -12918,6 +12945,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_c586befc3fd561f
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]819c2759085e } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -12942,6 +12970,7 @@ rule LOLDrivers_9bf033e4_7295_4b63_8772_638b76851741_VersionInfo_c6a5663f20e5cee
         date = "2023-11-02"
         score = 40
     strings:
+        $a = "Ludashi System Driver" wide /* FileDescription */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]819c2759085e } /* ProductName  */
         $p2 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d00320030003100350020007700770077002e006c007500640061007300680069002e0063006f006d00 } /* LegalCopyright ???? (C) 2010-2015 www.ludashi.com */
     condition:
@@ -12965,7 +12994,7 @@ rule LOLDrivers_9bf541fb_a68e_41a5_aab2_b939acc22bb1_VersionInfo_b936c4ba80ccee3
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "Cdrv" wide /* anchor from InternalName "iOCdrv.sys" */
+        $a = "iOCdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Intel(R) Overclocking Device Driver")
@@ -12995,7 +13024,7 @@ rule LOLDrivers_9ca73d04_3349_4c16_9384_94c43335a031_VersionInfo_1beb15c90dcf7a5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "r7.sys" wide /* anchor from InternalName "Driver7.sys" */
+        $a = "The driver for the ECtool driver-based tools" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "The driver for the ECtool driver-based tools")
@@ -13020,7 +13049,7 @@ rule LOLDrivers_9cb4b2fa_67fb_4415_a064_7da7bc47e105_VersionInfo_0be8483c2ea42f1
         date = "2025-08-28"
         score = 40
     strings:
-        $a = "m, LLC" wide /* anchor from CompanyName "WatchDogDevelopment.com, LLC." */
+        $a = "wamsdk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WatchDog Antimalware Driver")
@@ -13044,7 +13073,7 @@ rule LOLDrivers_9d4358c3_5d6e_48a0_971e_e2ad7724c106_VersionInfo_490cfbb540dcd70
         date = "2024-06-20"
         score = 40
     strings:
-        $a = "wfp.sys" wide /* anchor from OriginalFilename "filwfp.sys" */
+        $a = "filwfp.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Filseclab Firewall")
@@ -13070,7 +13099,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_07c5209bf83065f
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13094,7 +13123,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_0b4c5a2d2481074
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13118,7 +13147,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_1c5129b4d63f2d5
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13142,7 +13171,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_33233988d8c735f
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13166,7 +13195,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_34ad901b4fea05d
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13190,7 +13219,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_4574cf50dbe2fbc
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13214,7 +13243,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_4d07b6423f4d5d8
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13238,7 +13267,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_551254a5e59df92
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13262,7 +13291,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_59080957de2519f
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13286,7 +13315,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_6b208ce68ba3f6c
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13310,7 +13339,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_7b3f8fa5844d829
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13334,7 +13363,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_9f326ede322930a
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13358,7 +13387,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_d82108e6578f486
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13382,7 +13411,7 @@ rule LOLDrivers_9eb0156e_4c43_487f_be8c_40a7b19a4279_VersionInfo_e3cb9f52a4fde53
         date = "2026-06-19"
         score = 40
     strings:
-        $a = "T, Inc" wide /* anchor from CompanyName "OPSWAT, Inc." */
+        $a = "ardrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AppRemover Driver")
@@ -13406,7 +13435,7 @@ rule LOLDrivers_9f88300d_e607_4e50_8626_fd799439e049_VersionInfo_5c6ce55a85f5d46
         date = "2025-09-18"
         score = 40
     strings:
-        $a = "K7 Com" wide /* anchor from CompanyName "K7 Computing Pvt. Ltd." */
+        $a = "K7RKScan" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "K7RKScan Kernel Module")
@@ -13430,7 +13459,7 @@ rule LOLDrivers_a02ee964_a21e_4b08_9c98_a730c90bfd53_VersionInfo_453be8f63cc6b11
         date = "2023-05-11"
         score = 40
     strings:
-        $a = "Iinfo" wide /* anchor from InternalName "LMIinfo.sys" */
+        $a = "LMIinfo.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "LogMeIn Kernel Information Provider")
@@ -13454,7 +13483,7 @@ rule LOLDrivers_a07e5897_3835_4188_9e3e_bd810c3e34a5_VersionInfo_17cf356d124df2a
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "U-SYSTEMS AG" wide /* anchor from CompanyName "WIBU-SYSTEMS AG" */
+        $a = "WibuKey64.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WibuKey Windows NT Kernel Driver")
@@ -13478,7 +13507,7 @@ rule LOLDrivers_a07e5897_3835_4188_9e3e_bd810c3e34a5_VersionInfo_3e74265e10f596a
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "U-SYSTEMS AG" wide /* anchor from CompanyName "WIBU-SYSTEMS AG" */
+        $a = "WibuKey64.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WibuKey Windows NT Kernel Driver")
@@ -13502,7 +13531,7 @@ rule LOLDrivers_a07e5897_3835_4188_9e3e_bd810c3e34a5_VersionInfo_7ab52ce255f4ee1
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "U-SYSTEMS AG" wide /* anchor from CompanyName "WIBU-SYSTEMS AG" */
+        $a = "WibuKey64.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WibuKey Windows NT Kernel Driver")
@@ -13527,7 +13556,7 @@ rule LOLDrivers_a08ee79f_801d_4b98_996f_55f6a72ac5f7_VersionInfo_05c15a75d183301
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "X72C DIO-BM(PCI/" wide /* anchor from ProductName "GPC-2X72C DIO-BM(PCI/C-PCI)" */
+        $a = "CP2X72C.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GPC-2X72C I/O Module Device Driver")
@@ -13551,7 +13580,7 @@ rule LOLDrivers_a08ee79f_801d_4b98_996f_55f6a72ac5f7_VersionInfo_11832c345e9898c
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "X72C Kernel Devi" wide /* anchor from FileDescription "GPC-2X72C Kernel Device Driver(SYS) WindowsNT" */
+        $a = "CP2X72C.sys" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GPC-2X72C Kernel Device Driver(SYS) WindowsNT")
@@ -13576,7 +13605,7 @@ rule LOLDrivers_a08ee79f_801d_4b98_996f_55f6a72ac5f7_VersionInfo_63865f04c115065
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "X72C DIO-BM(PCI/" wide /* anchor from ProductName "GPC-2X72C DIO-BM(PCI/C-PCI)" */
+        $a = "CP2X72C.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GPC-2X72C I/O Module Device Driver")
@@ -13600,6 +13629,7 @@ rule LOLDrivers_a261cd64_0d04_4bf5_ad73_f3bb96bf83cf_VersionInfo_1b7fb154a7b7903
         date = "2023-01-09"
         score = 40
     strings:
+        $a = "PCHunter" wide /* ProductName */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]004e6e660e663a4e08ff1753ac4e09ffe14f6f6080622f67096750966c51f853 } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 800KB and all of them
@@ -13623,7 +13653,7 @@ rule LOLDrivers_a285591e_ad3c_46a3_a648_c58589ff5efc_VersionInfo_6f55c148bb27c14
         date = "2023-05-22"
         score = 40
     strings:
-        $a = "M.exe" wide /* anchor from OriginalFilename "ZAM.exe" */
+        $a = "ZAM.exe" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Advanced Malware Protection")
@@ -13647,7 +13677,7 @@ rule LOLDrivers_a3c52cbe_90ca_432c_9520_761b60e7d9cb_VersionInfo_070ff602cccaaef
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "D, Inc" wide /* anchor from LegalCopyright "Copyright ? 2012 AMD, Inc." */
+        $a = "AMD OverDrive Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD OverDrive Service Driver")
@@ -13673,7 +13703,7 @@ rule LOLDrivers_a3c52cbe_90ca_432c_9520_761b60e7d9cb_VersionInfo_3c11dec15712535
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "D, Inc" wide /* anchor from LegalCopyright "Copyright 2009 AMD, Inc." */
+        $a = "AMD OverDrive Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD OverDrive Service Driver")
@@ -13697,7 +13727,7 @@ rule LOLDrivers_a3c52cbe_90ca_432c_9520_761b60e7d9cb_VersionInfo_81d54ebef1716e1
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "D, Inc" wide /* anchor from LegalCopyright "Copyright 2010 AMD, Inc." */
+        $a = "AMD OverDrive Service Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD OverDrive Service Driver")
@@ -13721,7 +13751,7 @@ rule LOLDrivers_a4795ab6_d908_44cf_9ebf_a47db367d385_VersionInfo_d8fc8e3a1348393
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "RwaDrv" wide /* anchor from InternalName "WiRwaDrv.sys" */
+        $a = "WiRwaDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Wistron RWA Driver")
@@ -13745,7 +13775,7 @@ rule LOLDrivers_a4aa80bc_4ecd_49ab_bc0f_0f49b07fdd7f_VersionInfo_0452a6e8f00bae0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vx64" wide /* anchor from InternalName "segwindrvx64.sys" */
+        $a = "segwindrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SEG Windows Driver x64")
@@ -13771,7 +13801,7 @@ rule LOLDrivers_a4aa80bc_4ecd_49ab_bc0f_0f49b07fdd7f_VersionInfo_0d30c6c4fa0216d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vx64" wide /* anchor from InternalName "segwindrvx64.sys" */
+        $a = "segwindrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SEG Windows Driver x64")
@@ -13795,7 +13825,7 @@ rule LOLDrivers_a4aa80bc_4ecd_49ab_bc0f_0f49b07fdd7f_VersionInfo_38d6d90d543bf60
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vx64" wide /* anchor from InternalName "segwindrvx64.sys" */
+        $a = "segwindrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SEG Windows Driver x64")
@@ -13819,7 +13849,7 @@ rule LOLDrivers_a4aa80bc_4ecd_49ab_bc0f_0f49b07fdd7f_VersionInfo_65329dad28e92f4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vx64" wide /* anchor from InternalName "segwindrvx64.sys" */
+        $a = "segwindrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SEG Windows Driver x64")
@@ -13843,7 +13873,7 @@ rule LOLDrivers_a4aa80bc_4ecd_49ab_bc0f_0f49b07fdd7f_VersionInfo_b9ae1d53a464bc9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vx64" wide /* anchor from InternalName "segwindrvx64.sys" */
+        $a = "segwindrvx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SEG Windows Driver x64")
@@ -13867,7 +13897,7 @@ rule LOLDrivers_a6340f12_b0ee_41c5_acf0_92be886d1296_VersionInfo_b045c00f3b921da
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "KmWpsMs.sys" wide /* anchor from InternalName "KmWpsMs.sys" */
+        $a = "KmWpsMs.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NComputing Station MU driver")
@@ -13891,7 +13921,7 @@ rule LOLDrivers_a66d0413_cc82_4f1e_bcf1_0dcf9d79f6c0_VersionInfo_1d0397c263d51e9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O64_W10.sys" wide /* anchor from OriginalFilename "BS_HWMIO64_W10.sys" */
+        $a = "BS_HWMIO64_W10.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -13915,7 +13945,7 @@ rule LOLDrivers_a6dd3aef_d3a7_4c72_abcd_e633e0c0706c_VersionInfo_597eff2718073b1
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "TdiFilter Driver" wide /* anchor from FileDescription "Kingsoft Firewall TdiFilter Driver" */
+        $a = "KTdiFilt" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kingsoft Firewall TdiFilter Driver")
@@ -13939,7 +13969,7 @@ rule LOLDrivers_a7628504_9e35_4e42_91f7_0c0a512549f4_VersionInfo_3e274df646f191d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "n64 x64" wide /* anchor from FileDescription "Sandra Device Driver (Win64 x64)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win64 x64)(Unicode)")
@@ -13963,7 +13993,7 @@ rule LOLDrivers_a7628504_9e35_4e42_91f7_0c0a512549f4_VersionInfo_496f4a4021226fb
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "n64 x64" wide /* anchor from FileDescription "Sandra Device Driver (Win64 x64)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win64 x64)(Unicode)")
@@ -13987,7 +14017,7 @@ rule LOLDrivers_a7628504_9e35_4e42_91f7_0c0a512549f4_VersionInfo_881bca6dc2dafe1
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "n64 x64" wide /* anchor from FileDescription "Sandra Device Driver (Win64 x64)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win64 x64)(Unicode)")
@@ -14011,7 +14041,7 @@ rule LOLDrivers_a7628504_9e35_4e42_91f7_0c0a512549f4_VersionInfo_b019ebd77ac19cd
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Ltd" wide /* anchor from LegalCopyright "Copyright ? SiSoftware Ltd 1995-2007. All rights reserved." */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win32 x86)(Unicode)")
@@ -14035,7 +14065,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_09bedbf7a41e0f8
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T'L CO." wide /* anchor from LegalCopyright "Copyright (C) 2016 Micro-Star INT'L CO., LTD." */
+        $a = "NTIOLib_X64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib")
@@ -14092,7 +14122,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_101402d4f5d1ae4
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib")
@@ -14116,7 +14146,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_1ddfe4756f5db9f
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T'L CO." wide /* anchor from LegalCopyright "Copyright (C) 2016 Micro-Star INT'L CO., LTD." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib")
@@ -14141,7 +14171,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_1e8b0c1966e566a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "X64.sys" wide /* anchor from InternalName "NTIOLib_X64.sys" */
+        $a = "NTIOLib_X64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib_X64")
@@ -14166,7 +14196,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_2bbe65cbec3bb06
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2011-2012 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib For MSISimple_OC")
@@ -14190,7 +14220,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_30706f110725199
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2013 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MSI ComCenService Driver")
@@ -14214,7 +14244,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_3124b0411b80776
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib for MSIFrequency_CC")
@@ -14238,7 +14268,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_3d9e83b189fcf5c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2011-2012 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib For NTIOLib_ECO")
@@ -14262,7 +14292,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_591bd5e92dfa011
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib For MSIRatio_CC")
@@ -14286,7 +14316,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_9254f012009d55f
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib for MSIDDR_CC")
@@ -14310,7 +14340,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_98b734dda78c16e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2013 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib for DebugLED")
@@ -14334,7 +14364,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_cc586254e9e89e8
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "X64.sys" wide /* anchor from OriginalFilename "NTIOLib_X64.sys" */
+        $a = "NTIOLib_X64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib")
@@ -14358,7 +14388,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_cf4b5fa853ce809
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib for MSIClock_CC")
@@ -14382,7 +14412,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_d0bd1ae72aeb5f3
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "T'L CO." wide /* anchor from LegalCopyright "Copyright (C) 2016 Micro-Star INT'L CO., LTD." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib")
@@ -14406,7 +14436,7 @@ rule LOLDrivers_a7bba474_815f_49be_bddc_4d76a64c866c_VersionInfo_e83908eba2501a0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9 MSI" wide /* anchor from LegalCopyright "Copyright (C) 2008-2009 MSI. All rights reserved." */
+        $a = "NTIOLib.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NTIOLib for MSICPU_CC")
@@ -14430,7 +14460,7 @@ rule LOLDrivers_a7c3e2d1_8f4b_4e6a_b5d9_3c1f0e7a9b82_VersionInfo_40c855d20d49782
         date = "2026-04-06"
         score = 40
     strings:
-        $a = "c) Tel" wide /* anchor from LegalCopyright "Copyright (c) Teledyne Digital Imaging Inc.1997-2024" */
+        $a = "CorMem.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sapera Memory Manager")
@@ -14454,7 +14484,7 @@ rule LOLDrivers_a7d2a088_b00b_4f5c_96ca_7a98070dddd5_VersionInfo_04bdcd0c70fb07e
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "SGA Solutions Co,. Ltd." */
+        $a = "RedCastle Control Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RedCastle Control Driver")
@@ -14477,7 +14507,7 @@ rule LOLDrivers_a845a05c_5357_4b78_9783_16b4d34b2cb0_VersionInfo_36505921af5a091
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Vmm.s" wide /* anchor from InternalName "aswVmm.sys" */
+        $a = "aswVmm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! VM Monitor")
@@ -14501,6 +14531,7 @@ rule LOLDrivers_a8739612_9387_4cda_8d44_d5ab9f406649_VersionInfo_ae4abb650c7df1d
         date = "2026-11-29"
         score = 40
     strings:
+        $a = "Jiangmin AV Software" wide /* ProductName */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]3868c35f719aa852216a57570230 } /* FileDescription  */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
@@ -14524,7 +14555,7 @@ rule LOLDrivers_a8e999ee_746f_4788_9102_c1d3d2914f56_VersionInfo_0c42fe45ffa9a9c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "LgDCatcher" wide /* anchor from InternalName "LgDCatcher.sys" */
+        $a = "LgDCatcher.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NetFilter SDK TDI Hook Driver (WPP)")
@@ -14548,7 +14579,7 @@ rule LOLDrivers_a8f2da2a_369c_4b4d_9a00_d7a892b9f7c3_VersionInfo_6278bc785113831
         date = "2023-09-12"
         score = 40
     strings:
-        $a = "m, LLC" wide /* anchor from CompanyName "WatchDogDevelopment.com, LLC." */
+        $a = "wsdkd.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WatchDog Antivirus Driver")
@@ -14573,7 +14604,7 @@ rule LOLDrivers_a9d9cbb7_b5f6_4e74_97a5_29993263280e_VersionInfo_29a90ae1dcee663
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "9, All rig" wide /* anchor from LegalCopyright "Corsair Memory, Inc. (c) 2019, All rights reserved" */
+        $a = "Corsair LL Access" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Corsair LL Access")
@@ -14597,7 +14628,7 @@ rule LOLDrivers_a9d9cbb7_b5f6_4e74_97a5_29993263280e_VersionInfo_6c264246efbfb2d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "9, All rig" wide /* anchor from LegalCopyright "Corsair Memory, Inc. (c) 2019, All rights reserved" */
+        $a = "Corsair LL Access" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Corsair LL Access")
@@ -14621,7 +14652,7 @@ rule LOLDrivers_a9d9cbb7_b5f6_4e74_97a5_29993263280e_VersionInfo_f15ae970e222ce0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "9, All rig" wide /* anchor from LegalCopyright "Corsair Memory, Inc. (c) 2019, All rights reserved" */
+        $a = "Corsair LL Access" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Corsair LL Access")
@@ -14645,7 +14676,7 @@ rule LOLDrivers_acb5da93_1dcc_4d16_8415_6b4b221cb4a1_VersionInfo_3d769a5f1ad0d32
         date = "2026-06-22"
         score = 40
     strings:
-        $a = "0netmon.sys" wide /* anchor from InternalName "360netmon.sys" */
+        $a = "360netmon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "360netmon")
@@ -14669,7 +14700,7 @@ rule LOLDrivers_ade59ea2_0935_40e7_886b_1f4df2dd0b95_VersionInfo_db86e3e131a899e
         date = "2026-09-21"
         score = 40
     strings:
-        $a = "I/O Int" wide /* anchor from FileDescription "I/O Interface driver file" */
+        $a = "BS_LED64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -14693,7 +14724,7 @@ rule LOLDrivers_ae2a6048_3896_4dd8_9eb1_a4a66104b0cf_VersionInfo_fe9323ede771de8
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "4, 201" wide /* anchor from FileVersion "1, 4, 2011, 2" */
+        $a = "MemCtl" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Memory Access Driver")
@@ -14717,7 +14748,7 @@ rule LOLDrivers_af98f6e6_f19e_4705_a7b9_e7ee7377447b_VersionInfo_f8c07b6e2066a5a
         date = "2024-06-20"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2002-2011 Filseclab Corporation" */
+        $a = "fildds.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Filseclab Dynamic Defense System Drv")
@@ -14741,7 +14772,7 @@ rule LOLDrivers_afbc0243_ce03_4f2b_ace5_0a721297aaf2_VersionInfo_01aa894cb84ca21
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "RFEC" wide /* anchor from InternalName "TOSRFEC.SYS" */
+        $a = "TOSRFEC.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "dynabook Bluetooth ACPI Driver")
@@ -14773,7 +14804,7 @@ rule LOLDrivers_b03798af_d25a_400b_9236_4643a802846f_VersionInfo_1e0eb0811a7cf1b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "RwDrv Driver" wide /* anchor from FileDescription "RwDrv Driver" */
+        $a = "RwDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RwDrv Driver")
@@ -14797,7 +14828,7 @@ rule LOLDrivers_b0dedc3f_6e4b_497a_aade_390cbf4beebb_VersionInfo_0abca92512fc98f
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "KmdfBs" wide /* anchor from OriginalFilename "GtcKmdfBs.sys" */
+        $a = "mtcBSv64.sys" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Getac System Service Provider")
@@ -14822,7 +14853,7 @@ rule LOLDrivers_b0dedc3f_6e4b_497a_aade_390cbf4beebb_VersionInfo_4b465faf013929e
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "KmdfBs" wide /* anchor from OriginalFilename "GtcKmdfBs.sys" */
+        $a = "mtcBSv64.sys" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Getac System Service Provider")
@@ -14846,7 +14877,7 @@ rule LOLDrivers_b0dedc3f_6e4b_497a_aade_390cbf4beebb_VersionInfo_e6023b8fd2ce4ad
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "KmdfBs" wide /* anchor from OriginalFilename "GtcKmdfBs.sys" */
+        $a = "mtcBSv64.sys" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Getac System Service Provider")
@@ -14870,7 +14901,7 @@ rule LOLDrivers_b0dedc3f_6e4b_497a_aade_390cbf4beebb_VersionInfo_e6d1ee0455068b7
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "KmdfBs" wide /* anchor from OriginalFilename "GtcKmdfBs.sys" */
+        $a = "mtcBSv32.sys" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Getac System Service Provider")
@@ -14894,6 +14925,7 @@ rule LOLDrivers_b1f406cd_117a_45bb_97db_3f9ecb44f70d_VersionInfo_4d47e7f1c87d758
         date = "2026-08-28"
         score = 40
     strings:
+        $a = "sxav.sys" wide /* OriginalFilename */
         $p1 = { 460069006c0065004400650073006300720069007000740069006f006e00[1-8]ac778072895b68513296c575d26b6f8ff64e } /* FileDescription  */
         $p2 = { 43006f006d00700061006e0079004e0061006d006500[1-8]b36c5753d25b32973575505bd1798062096750966c51f853 } /* CompanyName  */
         $p3 = { 500072006f0064007500630074004e0061006d006500[1-8]ac778072895b6851 } /* ProductName  */
@@ -14921,7 +14953,7 @@ rule LOLDrivers_b28cc2ee_d4a2_4fe4_9acb_a7a61cad20c6_VersionInfo_358ac54be252673
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o.sys" wide /* anchor from InternalName "WiseUnlo.sys" */
+        $a = "WiseUnlo.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WiseUnlo")
@@ -14946,7 +14978,7 @@ rule LOLDrivers_b28cc2ee_d4a2_4fe4_9acb_a7a61cad20c6_VersionInfo_5e27fe26110d2b9
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "o.sys" wide /* anchor from InternalName "WiseUnlo.sys" */
+        $a = "WiseUnlo.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WiseUnlo")
@@ -14970,7 +15002,7 @@ rule LOLDrivers_b3f7c8d2_4a19_4e5b_9d6c_2f8e1a3b7c04_VersionInfo_2bc72d11fa0beda
         date = "2026-04-06"
         score = 40
     strings:
-        $a = "@2004  All right" wide /* anchor from LegalCopyright "DriversCloud @2004  All rights reserved." */
+        $a = "DriversCloud_amd64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Driver NT DriversCloud")
@@ -14994,7 +15026,7 @@ rule LOLDrivers_b6873d69_affe_431b_9ba8_459391386603_VersionInfo_0b12eb25db68d87
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "a, 2" wide /* anchor from LegalCopyright "Quanta, 2017.  All rights reserved." */
+        $a = "ControlCenter.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ControlCenter.sys")
@@ -15018,7 +15050,7 @@ rule LOLDrivers_b72f7335_6f27_42c5_85f5_ed7eb9016eac_VersionInfo_2aa1b08f47fbb1e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "kUpdDrv Driver" wide /* anchor from FileDescription "AsrAutoChkUpdDrv Driver" */
+        $a = "AsrAutoChkUpdDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AsrAutoChkUpdDrv Driver")
@@ -15043,7 +15075,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_1072beb3ff6b191
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2012 AVAST Software" */
+        $a = "avast! NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15067,7 +15099,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_1a450ae0c9258ab
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15092,7 +15124,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_2ad8c38f6e0ca6c
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15117,7 +15149,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_42b31b850894bf9
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15141,7 +15173,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_5e3bc2d7bc56971
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15165,7 +15197,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_5fae7e491b0d919
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15190,7 +15222,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_733789d0a253e8d
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15214,7 +15246,7 @@ rule LOLDrivers_b8339454_0e84_4a5b_92d0_6a626ced6677_VersionInfo_85fdd255c5d7add
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2014 AVAST Software" */
+        $a = "Avast NG" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "avast! NG setup helper driver")
@@ -15238,7 +15270,7 @@ rule LOLDrivers_b898cc81_1736_45c7_ab41_c104ab17f05d_VersionInfo_30f5d03e37d22c7
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "UForceDelete." wide /* anchor from InternalName "IUForceDelete.sys" */
+        $a = "IUForceDelete" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IUForceDelete")
@@ -15262,7 +15294,7 @@ rule LOLDrivers_b9216fc9_860e_43ae_8db2_e970c7e76b46_VersionInfo_9bf3b737afa4d4f
         date = "2026-09-18"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from FileDescription "Panda Kernel Memory Access Driver (x64)" */
+        $a = "PSKMAD_64" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Panda Kernel Memory Access Driver (x64)")
@@ -15286,7 +15318,7 @@ rule LOLDrivers_b98bc8f5_5dde_417f_a25c_41d95b867d75_VersionInfo_103ce48e8491684
         date = "2026-04-17"
         score = 40
     strings:
-        $a = ",5" wide /* anchor from FileVersion "2013,4,15,5" */
+        $a = "Khwmon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "2013,4,15,5")
@@ -15307,7 +15339,7 @@ rule LOLDrivers_ba91bce3_2cf9_4c44_bbd8_1170a44d23db_VersionInfo_ae55a0e93e5ef39
         date = "2024-06-20"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright (C) 2002-2013 Filseclab Corporation" */
+        $a = "filnk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 900KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Filseclab Dynamic Defense System Drv")
@@ -15331,7 +15363,7 @@ rule LOLDrivers_baa168cd_eba2_42e4_95e9_47cb4b2f9094_VersionInfo_530d9223ec7e412
         date = "2024-06-20"
         score = 40
     strings:
-        $a = "R) Win 7 DDK pro" wide /* anchor from CompanyName "Windows (R) Win 7 DDK provider" */
+        $a = "WnBios Driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WnBios Driver")
@@ -15355,7 +15387,7 @@ rule LOLDrivers_babe348d_f160_41ec_9db9_2413b989c1f0_VersionInfo_3d055be2671e136
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "innotek GmbH" */
+        $a = "VBoxUSBMon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox USB Monitor Driver")
@@ -15379,7 +15411,7 @@ rule LOLDrivers_babe348d_f160_41ec_9db9_2413b989c1f0_VersionInfo_8a2482e19040d59
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "xUSBMon" wide /* anchor from InternalName "VBoxUSBMon.sys" */
+        $a = "VBoxUSBMon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox USB Monitor Driver")
@@ -15403,7 +15435,7 @@ rule LOLDrivers_bb808089_5857_4df2_8998_753a7106cb44_VersionInfo_71fe5af0f1564dc
         date = "2023-01-09"
         score = 40
     strings:
-        $a = ".7.0.0" wide /* anchor from ProductVersion "2.7.0.0" */
+        $a = "DBUtil" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DBUtil")
@@ -15424,7 +15456,7 @@ rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_VersionInfo_0eab16c7f54b616
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from FileDescription "Sandra Device Driver (x64)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (x64)(Unicode)")
@@ -15448,7 +15480,7 @@ rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_VersionInfo_1284a1462a52708
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd" wide /* anchor from LegalCopyright "Copyright ? SiSoftware Ltd 1995-2005. All rights reserved." */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win32 x86)(Unicode)")
@@ -15472,7 +15504,7 @@ rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_VersionInfo_1aaf4c1e3cb6774
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "n64 x64" wide /* anchor from FileDescription "Sandra Device Driver (Win64 x64)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (Win64 x64)(Unicode)")
@@ -15496,7 +15528,7 @@ rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_VersionInfo_cbf74bed1a4d3d5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd" wide /* anchor from LegalCopyright "Copyright ? SiSoftware Ltd 1995-Present. All rights reserved." */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (IA64)(Unicode)")
@@ -15520,7 +15552,7 @@ rule LOLDrivers_bc5e020a_ecff_43c8_b57b_ee17b5f65b21_VersionInfo_d7c79238f862b47
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "(x86)" wide /* anchor from FileDescription "Sandra Device Driver (x86)(Unicode)" */
+        $a = "SiSoftware Sandra" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sandra Device Driver (x86)(Unicode)")
@@ -15544,7 +15576,7 @@ rule LOLDrivers_bd06e043_0f69_4212_be93_d069bf0de848_VersionInfo_04cc7df4077e361
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "v.sys" wide /* anchor from InternalName "AsrCDDrv.sys" */
+        $a = "AsrCDDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASRock Setup Driver")
@@ -15568,7 +15600,7 @@ rule LOLDrivers_bd580aba_a804_4afc_adb3_b8ce342c78f6_VersionInfo_b16e217cdca19e0
         date = "2025-09-18"
         score = 40
     strings:
-        $a = "K7 Com" wide /* anchor from CompanyName "K7 Computing Pvt. Ltd." */
+        $a = "K7RKScan" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "K7RKScan Kernel Module")
@@ -15592,7 +15624,7 @@ rule LOLDrivers_bd9f084e_b235_4978_bf2a_5f1dc02937df_VersionInfo_15e84d040c2756b
         date = "2024-08-15"
         score = 40
     strings:
-        $a = "i2c.sys" wide /* anchor from InternalName "amdi2c.sys" */
+        $a = "amdi2c.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMD I2C Controller Driver")
@@ -15616,7 +15648,7 @@ rule LOLDrivers_bd9f084e_b235_4978_bf2a_5f1dc02937df_VersionInfo_1c1a4ca2cbac9fe
         date = "2024-08-15"
         score = 40
     strings:
-        $a = "TfSysMon" wide /* anchor from InternalName "TfSysMon" */
+        $a = "TfSysMon" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ThreatFire System Monitor")
@@ -15640,7 +15672,7 @@ rule LOLDrivers_be1a3216_73db_46e4_b107_87d9b7751181_VersionInfo_b854c4c2c860b8c
         date = "2026-09-18"
         score = 40
     strings:
-        $a = "vx Sca" wide /* anchor from FileDescription "Prevx Scanner" */
+        $a = "pxscan.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Prevx Scanner")
@@ -15664,7 +15696,7 @@ rule LOLDrivers_be3e49ea_095e_4fdb_9529_f4c2dbb9a9fc_VersionInfo_65db1b259e305a5
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. 200" wide /* anchor from LegalCopyright "(c) Phoenix Technologies, Ltd. 2000-2003" */
+        $a = "PHLASHNT.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SWinFlash Driver for Windows NT")
@@ -15688,7 +15720,7 @@ rule LOLDrivers_c0634ed7_840e_4a7e_8b34_33efe50405c2_VersionInfo_011df46e94218cb
         date = "2025-01-31"
         score = 40
     strings:
-        $a = ",All Rights Rese" wide /* anchor from LegalCopyright "Copyright 2005-2015 ,All Rights Reserved." */
+        $a = "Compal Electronic, Inc." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IO Driver")
@@ -15708,7 +15740,7 @@ rule LOLDrivers_c08e6fc3_38f6_56fa_b937_922442dcbfba_VersionInfo_bf0c3dde6b66a1e
         date = "2026-09-19"
         score = 40
     strings:
-        $a = "O. All rig" wide /* anchor from LegalCopyright "2005-2020 COMODO. All rights reserved." */
+        $a = "ccekrnl.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "COMODO Cleaning Essentials Driver")
@@ -15732,7 +15764,7 @@ rule LOLDrivers_c1143cd9_a709_4323_9678_2117285d1b47_VersionInfo_206f27ae820783b
         date = "2025-09-18"
         score = 40
     strings:
-        $a = ",Ltd" wide /* anchor from CompanyName "NSEC Co.,Ltd" */
+        $a = "NSecKrnl" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NSecKrnl")
@@ -15756,7 +15788,7 @@ rule LOLDrivers_c2feb6de_46fe_44ab_93c2_634ea6ab83a2_VersionInfo_d86b9b20788b6bf
         date = "2026-09-18"
         score = 40
     strings:
-        $a = "C) Mal" wide /* anchor from LegalCopyright "(C) Malwarebytes. All rights reserved." */
+        $a = "mbamchameleon.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Malwarebytes Chameleon")
@@ -15780,7 +15812,7 @@ rule LOLDrivers_c3c083d2_e9bd_4891_8582_46086de2b2b4_VersionInfo_72d0b5615b996cb
         date = "2026-07-08"
         score = 40
     strings:
-        $a = "Ltd. 201" wide /* anchor from LegalCopyright "Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved." */
+        $a = "MonProcess.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MonProcess")
@@ -15804,7 +15836,7 @@ rule LOLDrivers_c3cca618_5a7f_4a51_8785_cb328fbfb0df_VersionInfo_58a74dceb2022cd
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "TG Sof" wide /* anchor from CompanyName "TG Soft S.a.s." */
+        $a = "viragt64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirIT Agent System")
@@ -15828,7 +15860,7 @@ rule LOLDrivers_c44e6197_efab_49d2_8a5f_04ae4a0f0ea0_VersionInfo_8dbc28fefb8cf93
         date = "2024-09-11"
         score = 40
     strings:
-        $a = ",3,3,13" wide /* anchor from FileVersion "8,3,3,1350" */
+        $a = "neofltr.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NetBIOS Redirector")
@@ -15852,7 +15884,7 @@ rule LOLDrivers_c4eab0c0_caf2_42b9_84f1_b4690d3db0d4_VersionInfo_45e5977b8d5baec
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "X64.sys" wide /* anchor from InternalName "SysInfoDetectorX64.sys" */
+        $a = "SysInfoDetectorX64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Driver for SysInfo Detector")
@@ -15876,7 +15908,7 @@ rule LOLDrivers_c67ad48b_223e_40f8_bfc7_0cb904d0a3d7_VersionInfo_7f9a39703873267
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from FileDescription "Panda Kernel Memory Access Driver (x64)" */
+        $a = "PSKMAD_64" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Panda Kernel Memory Access Driver (x64)")
@@ -15900,7 +15932,7 @@ rule LOLDrivers_c67ad48b_223e_40f8_bfc7_0cb904d0a3d7_VersionInfo_db6ffb4100bd35d
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from FileDescription "Panda Kernel Memory Access Driver (x64)" */
+        $a = "PSKMAD_64" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Panda Kernel Memory Access Driver (x64)")
@@ -15924,7 +15956,7 @@ rule LOLDrivers_c8619f49_8e23_489b_9878_53d27533da15_VersionInfo_56ece6b6b1d2da1
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "g64.sys" wide /* anchor from InternalName "pxitrig64.sys" */
+        $a = "pxitrig64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "pxitrigio DeviceDriver")
@@ -15948,7 +15980,7 @@ rule LOLDrivers_c98af16e_197f_4e66_bf94_14646bde32dd_VersionInfo_8c748ae5dcc1061
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "rx64" wide /* anchor from InternalName "CupFixerx64.sys" */
+        $a = "CupFixerx64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sincey Cup Fixer")
@@ -15972,7 +16004,7 @@ rule LOLDrivers_ca415ed5_b611_4840_bfb2_6e1eacac33d1_VersionInfo_e4a7da2cf59a4a2
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "dvanced SystemCa" wide /* anchor from ProductName "Advanced SystemCare" */
+        $a = "IObit Temperature Monitor" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IObit Temperature Monitor")
@@ -15996,7 +16028,7 @@ rule LOLDrivers_ca768fc5_9b5c_4ced_90ab_fd6be9a70199_VersionInfo_cbb8239a765bf5b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "YREN AMP 5" wide /* anchor from ProductName "CYREN AMP 5" */
+        $a = "CYREN AMP 5" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "AMP Minifilter")
@@ -16020,7 +16052,7 @@ rule LOLDrivers_cf49f43c_d7b4_4c1a_a40d_1be36ea64bff_VersionInfo_0e53b58415fa685
         date = "2023-05-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "3S-Smart Software Solutions GmbH" */
+        $a = "SysDrv3S.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SysDrv3S")
@@ -16045,7 +16077,7 @@ rule LOLDrivers_cf805b21_4611_4983_a8b6_271373a45057_VersionInfo_1e24c45ce2672ee
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from InternalName "SBIOSIO64.sys" */
+        $a = "SBIOSIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SBIOSIO Driver")
@@ -16070,7 +16102,7 @@ rule LOLDrivers_cf805b21_4611_4983_a8b6_271373a45057_VersionInfo_442d506c1ac1f48
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from InternalName "SBIOSIO64.sys" */
+        $a = "SBIOSIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SBIOSIO Driver")
@@ -16094,7 +16126,7 @@ rule LOLDrivers_cf9ed92d_d39b_4562_a256_b36f6560ccfa_VersionInfo_3e73d22b534a4c5
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "R0 (Wi" wide /* anchor from FileDescription "NPR0 (Windows Driver)" */
+        $a = "NPR0.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NPR0 (Windows Driver)")
@@ -16118,6 +16150,7 @@ rule LOLDrivers_cfdc5cb4_be5c_4dcc_a883_825fa72115b4_VersionInfo_7e0124fcc7c95fd
         date = "2023-01-09"
         score = 40
     strings:
+        $a = "PanMonFlt.sys" wide /* OriginalFilename */
         $p1 = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]43006f0070007900720069006700680074002000280063002900200032003000310032002d0032003000310034002000500061006e002000590061007a0031016c0031016d002000420069006c006900730069006d002000540065006b006e006f006c006f006a0069006c0065007200690020005400690063002e0020004c00740064002e0020005300740069002e00 } /* LegalCopyright Copyright (c) 2012-2014 Pan Yaz?l?m Bilisim Teknolojileri Tic. Ltd. Sti. */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
@@ -16142,7 +16175,7 @@ rule LOLDrivers_d0048840_970f_4ad5_9a07_1d39469d721f_VersionInfo_003326a58256a5b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "TK Gen" wide /* anchor from ProductName "ATK Generic Function Service" */
+        $a = "asmmap.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Memory mapping Driver")
@@ -16167,7 +16200,7 @@ rule LOLDrivers_d0048840_970f_4ad5_9a07_1d39469d721f_VersionInfo_42baccea0fceb60
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "C)" wide /* anchor from LegalCopyright "Copyright (C)" */
+        $a = "asmmap.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "1.1.7.123 built by: WinDDK")
@@ -16188,7 +16221,7 @@ rule LOLDrivers_d009b5bf_d999_4d0b_a4be_1bcbe1effc15_VersionInfo_1ca23e5a2a57522
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Veeam Software Group GmbH" */
+        $a = "Veeam Backup and Replication" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Virtual Disk Kernel-mode Driver")
@@ -16212,7 +16245,7 @@ rule LOLDrivers_d009b5bf_d999_4d0b_a4be_1bcbe1effc15_VersionInfo_2b5e3d36dcbae48
         date = "2026-10-25"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2003 Ken Kato" */
+        $a = "vdk.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Virtual Disk Kernel-mode Driver")
@@ -16236,7 +16269,7 @@ rule LOLDrivers_d0de6c54_2dd8_4e32_a2a7_c6c26dcd2a0f_VersionInfo_11c9cbc39b6e028
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "LHA.sys" wide /* anchor from InternalName "XLHA.sys" */
+        $a = "XLHA.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "XLHA")
@@ -16260,7 +16293,7 @@ rule LOLDrivers_d1110c3d_3c4c_498e_b9ad_b8874b25841f_VersionInfo_6e29c49f9e97747
         date = "2026-10-17"
         score = 40
     strings:
-        $a = "RtsUpx driver fo" wide /* anchor from FileDescription "RtsUpx driver for Realtek USB device" */
+        $a = "RtsUpx driver for Realtek USB device" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RtsUpx driver for Realtek USB device")
@@ -16284,7 +16317,7 @@ rule LOLDrivers_d208dd0e_f4f8_4dce_8324_4dbeb434108c_VersionInfo_fb43a64453283d1
         date = "2026-12-14"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Nicomsoft Ltd." */
+        $a = "ddcdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WINI2C-DDC Kernel Mode Driver")
@@ -16308,7 +16341,7 @@ rule LOLDrivers_d2806397_9ceb_47c8_b5f3_3aabec182ff5_VersionInfo_314384b40626800
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "S2x6" wide /* anchor from InternalName "NCHGBIOS2x64.SYS" */
+        $a = "NCHGBIOS2x64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "BIOS Update Driver For Windows x64 Edition")
@@ -16332,7 +16365,7 @@ rule LOLDrivers_d2806397_9ceb_47c8_b5f3_3aabec182ff5_VersionInfo_7d4ca5760b6ad2e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "S2x6" wide /* anchor from InternalName "NCHGBIOS2x64.SYS" */
+        $a = "NCHGBIOS2x64.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "BIOS Update Driver For Windows x64 Edition")
@@ -16357,7 +16390,7 @@ rule LOLDrivers_d2a619bb_c8c6_4c79_8b6a_8368668bbfb2_VersionInfo_072f16148483afe
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from ProductName "WinDriver Device Driver (x64)" */
+        $a = "windrvr1260.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinDriver Device Driver 12.6.0")
@@ -16382,7 +16415,7 @@ rule LOLDrivers_d2a619bb_c8c6_4c79_8b6a_8368668bbfb2_VersionInfo_2421533941c9dab
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from ProductName "WinDriver Device Driver (x64)" */
+        $a = "windrvr1411.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinDriver Device Driver 14.1.1")
@@ -16406,7 +16439,7 @@ rule LOLDrivers_d2a619bb_c8c6_4c79_8b6a_8368668bbfb2_VersionInfo_b8d8f642ef62d27
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from ProductName "WinDriver Device Driver (x64)" */
+        $a = "windrvr1280.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinDriver Device Driver 12.8.0")
@@ -16430,7 +16463,7 @@ rule LOLDrivers_d2a619bb_c8c6_4c79_8b6a_8368668bbfb2_VersionInfo_d217dbb7738ae0a
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from ProductName "WinDriver Device Driver (x64)" */
+        $a = "windrvr1251.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinDriver Device Driver 12.5.1")
@@ -16454,7 +16487,7 @@ rule LOLDrivers_d2a619bb_c8c6_4c79_8b6a_8368668bbfb2_VersionInfo_fb007d649728eac
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "(x64)" wide /* anchor from ProductName "WinDriver Device Driver (x64)" */
+        $a = "windrvr1281.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "WinDriver Device Driver 12.8.1")
@@ -16478,7 +16511,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_0909005d625866e
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16502,7 +16535,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_12eda8b65ed8c1d
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16526,7 +16559,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_1c1251784e6f615
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16550,7 +16583,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_2afdb3278a7b574
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16575,7 +16608,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_385485e643aa611
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16599,7 +16632,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_3c4207c90c97733
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16623,7 +16656,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_3e1d47a497babbf
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16647,7 +16680,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_3fa6379951f08ed
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16671,7 +16704,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_478d855b648ef45
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16695,7 +16728,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_4bc0921ffd4acc8
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16719,7 +16752,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_4e37592a2a415f5
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16743,7 +16776,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_5027fce41ed6090
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16767,7 +16800,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_5192ec4501d0fe0
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16791,7 +16824,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_61befeef14783eb
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16816,7 +16849,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_62f5e13b2edc001
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16840,7 +16873,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_654c5ba47f74008
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16864,7 +16897,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_6ffdde6bc6784c1
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module NoTrap Build")
@@ -16888,7 +16921,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_76e807b6c0214e6
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16912,7 +16945,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_7837cb350338c49
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16937,7 +16970,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_7c731c0ea7f2867
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16961,7 +16994,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_80a59ca71fc2096
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -16985,7 +17018,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_818e396595d08d7
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17010,7 +17043,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_89108a15f009b28
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17034,7 +17067,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_a8027daa6facf1f
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17058,7 +17091,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_a903f329b70f007
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17082,7 +17115,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_adc10de960f40fa
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17106,7 +17139,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_bcfc2c9883e6c1b
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17130,7 +17163,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_c082514317bf80a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17154,7 +17187,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_c9014b03866bf37
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17178,7 +17211,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_d783ace822f8fe4
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17202,7 +17235,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_dbc604b4e01362a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17226,7 +17259,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_e3eff841ea0f278
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17250,7 +17283,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_e4d9f037411284e
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17274,7 +17307,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_ec5fac0b6bb267a
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17298,7 +17331,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_ecd07df7ad6fee9
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17322,7 +17355,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_ed2f33452ec3283
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "TmComm.s" wide /* anchor from InternalName "TmComm.sys" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17346,7 +17379,7 @@ rule LOLDrivers_d35cb48d_2aca_4d7d_a194_f4566183bcd9_VersionInfo_fda93c6e41212e8
         date = "2023-05-06"
         score = 40
     strings:
-        $a = "Eyes" wide /* anchor from ProductName "Trend Micro Eyes" */
+        $a = "TmComm.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 400KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "TrendMicro Common Module")
@@ -17373,6 +17406,7 @@ rule LOLDrivers_d474d8ad_14d9_4664_addd_86b4a9b7a1a5_VersionInfo_1d828fe7d97620c
         date = "2026-06-16"
         score = 40
     strings:
+        $a = "neacsafe" wide /* OriginalFilename */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]517f136628006d67de5d2900517fdc7e096750966c51f8536d67de5d } /* CompanyName  */
     condition:
         uint16(0) == 0x5a4d and filesize < 18300KB and all of them
@@ -17393,6 +17427,7 @@ rule LOLDrivers_d4d82af5_0ac6_4d5d_944f_cf108475aba9_VersionInfo_f89d5d95b8a59e6
         date = "2026-04-30"
         score = 40
     strings:
+        $a = "360Hvm64.sys" wide /* OriginalFilename */
         $p1 = { 43006f006d00700061006e0079004e0061006d006500[1-8]330036003000895b68512d4ec35f } /* CompanyName 360???? */
     condition:
         uint16(0) == 0x5a4d and filesize < 500KB and all of them
@@ -17415,7 +17450,7 @@ rule LOLDrivers_d4eb6ed4_c23f_45a9_9891_5aa8f218b863_VersionInfo_1d053020079124a
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "VC" wide /* anchor from InternalName "PCDSRVC" */
+        $a = "pcdsrvc" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kernel Driver")
@@ -17438,7 +17473,7 @@ rule LOLDrivers_d55a5955_6220_4f38_ba7d_91339330fe98_VersionInfo_afdd66562dea510
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "vflash" wide /* anchor from InternalName "nvflash" */
+        $a = "nvflash.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "NVIDIA Flash Driver, Version 1.8.0")
@@ -17462,7 +17497,7 @@ rule LOLDrivers_d819bee2_3bff_481f_a301_acc3d1f5fe58_VersionInfo_6cb51ae871fbd5d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "x64 ker" wide /* anchor from FileDescription "EnTech softEngine x64 kernel-mode driver" */
+        $a = "se64a.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EnTech softEngine x64 kernel-mode driver")
@@ -17486,7 +17521,7 @@ rule LOLDrivers_d9a9fd72_e789_4bba_9b96_549b123e5c40_VersionInfo_ea8c8f834523886
         date = "2026-03-20"
         score = 40
     strings:
-        $a = "Ltd. All Rights" wide /* anchor from LegalCopyright "Copyright(C) 2018-2019 Beijing Rising Network Security Technology Co., Ltd. All Rights Reserved." */
+        $a = "rspot.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "rspot.sys")
@@ -17511,7 +17546,7 @@ rule LOLDrivers_d9e00cc7_a8f4_4390_a6dc_0f5423e97da4_VersionInfo_08eb2d2aa25c5f0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "HWM" wide /* anchor from InternalName "HWM" */
+        $a = "DriverGenius" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "DriverGenius Hardware monitor")
@@ -17535,7 +17570,7 @@ rule LOLDrivers_d9e9fab2_6b64_4c14_b1ec_7af1923c0773_VersionInfo_08675796b8712e0
         date = "2024-09-11"
         score = 40
     strings:
-        $a = "E) E" wide /* anchor from CompanyName "ECSl (E) Education" */
+        $a = "AccelLid.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Lid Accelerometer Driver")
@@ -17559,7 +17594,7 @@ rule LOLDrivers_da6709ab_3b7a_445d_9a47_e8b4141d4133_VersionInfo_c1e11e2012216b5
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "4vision.sys" wide /* anchor from InternalName "hp64vision.sys" */
+        $a = "hp64vision.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "hpvhd 64bit support driver")
@@ -17583,7 +17618,7 @@ rule LOLDrivers_dc3fdbd3_601a_4d2a_bf34_d2e84c6ff1d3_VersionInfo_70afdc0e11db840
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "s64.sys" wide /* anchor from InternalName "stdcdrvws64.sys" */
+        $a = "stdcdrvws64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SelfTest Data Collector Driver")
@@ -17608,7 +17643,7 @@ rule LOLDrivers_dc82ae79_d3e2_439a_a4c7_ec1f23e1261b_VersionInfo_1955a346d1e414f
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "UJITSU CLIENT CO" wide /* anchor from CompanyName "FUJITSU CLIENT COMPUTING LIMITED" */
+        $a = "fbiosdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu BIOS Driver")
@@ -17632,7 +17667,7 @@ rule LOLDrivers_dc82ae79_d3e2_439a_a4c7_ec1f23e1261b_VersionInfo_23a99ab2bd0ad06
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "UJITSU LIMITED 2" wide /* anchor from LegalCopyright "Copyright FUJITSU LIMITED 2009-2015" */
+        $a = "Fujitsu BIOS Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu BIOS Driver")
@@ -17657,7 +17692,7 @@ rule LOLDrivers_dc82ae79_d3e2_439a_a4c7_ec1f23e1261b_VersionInfo_23b2615f9417d65
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "UJITSU LIMITED 2" wide /* anchor from LegalCopyright "Copyright FUJITSU LIMITED 2009-2015" */
+        $a = "Fujitsu BIOS Driver" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu BIOS Driver")
@@ -17683,7 +17718,7 @@ rule LOLDrivers_dc82ae79_d3e2_439a_a4c7_ec1f23e1261b_VersionInfo_5c4772d82a13d41
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "UJITSU CLIENT CO" wide /* anchor from CompanyName "FUJITSU CLIENT COMPUTING LIMITED" */
+        $a = "fbiosdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu BIOS Driver")
@@ -17707,7 +17742,7 @@ rule LOLDrivers_dc82ae79_d3e2_439a_a4c7_ec1f23e1261b_VersionInfo_6e06493619cf135
         date = "2026-08-31"
         score = 40
     strings:
-        $a = "UJITSU CLIENT CO" wide /* anchor from CompanyName "FUJITSU CLIENT COMPUTING LIMITED" */
+        $a = "fbiosdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Fujitsu BIOS Driver")
@@ -17731,7 +17766,7 @@ rule LOLDrivers_de003542_80e1_4aa0_9b99_ed8647a93a6e_VersionInfo_3871e16758a1778
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "R) Ser" wide /* anchor from CompanyName "Windows (R) Server 2003 DDK provider" */
+        $a = "cpuz.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CPUID Driver")
@@ -17755,7 +17790,7 @@ rule LOLDrivers_de365e80_45cb_48fb_af6e_0a96a5ad7777_VersionInfo_2121a2bb8ebbf2e
         date = "2023-05-22"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from InternalName "CtiIo64.sys" */
+        $a = "CtiIo64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CTI IO driver")
@@ -17779,7 +17814,7 @@ rule LOLDrivers_de4bebdc_0f92_4855_989a_ac2cd1224190_VersionInfo_0e1cc4f205ddc6b
         date = "2026-10-19"
         score = 40
     strings:
-        $a = "Ltd. 201" wide /* anchor from LegalCopyright "Copyright (C) Honor Device Co., Ltd. 2016-2020. All rights reserved." */
+        $a = "MonProcessControl" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "MonProcessControl")
@@ -17805,7 +17840,7 @@ rule LOLDrivers_dfce8b0f_d857_4808_80ef_61273c7a4183_VersionInfo_80cbba9f404df3e
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Y Inc" wide /* anchor from CompanyName "YY Inc." */
+        $a = "dianhu" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "dianhu")
@@ -17827,7 +17862,7 @@ rule LOLDrivers_e0e93453_1007_4799_ad02_9b461b7e0398_VersionInfo_347acba74fdcbea
         date = "2023-11-10"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright Adlice Software(C) 2014" */
+        $a = "Truesight" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Antirootkit module")
@@ -17851,7 +17886,7 @@ rule LOLDrivers_e0e93453_1007_4799_ad02_9b461b7e0398_VersionInfo_bfbfcb7cae42173
         date = "2023-11-10"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright Adlice Software(C) 2014" */
+        $a = "Truesight" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Antirootkit module")
@@ -17875,7 +17910,7 @@ rule LOLDrivers_e0e93453_1007_4799_ad02_9b461b7e0398_VersionInfo_bfc2ef3b404294f
         date = "2023-11-10"
         score = 40
     strings:
-        $a = "C) 2" wide /* anchor from LegalCopyright "Copyright Adlice Software(C) 2023" */
+        $a = "Truesight" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "RogueKiller Antirootkit Driver")
@@ -17911,7 +17946,7 @@ rule LOLDrivers_e368efc7_cf69_47ae_8204_f69dac000b22_VersionInfo_0209934453e9ce6
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "DK" wide /* anchor from FileVersion "1.2.0.0 built by: WinDDK" */
+        $a = "IObitUnlocker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IObitUnlocker Driver")
@@ -17935,7 +17970,7 @@ rule LOLDrivers_e368efc7_cf69_47ae_8204_f69dac000b22_VersionInfo_2ba404c50684d59
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "gy" wide /* anchor from CompanyName "IObit Information Technology" */
+        $a = "IObitUnlocker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Unlocker Driver")
@@ -17959,7 +17994,7 @@ rule LOLDrivers_e368efc7_cf69_47ae_8204_f69dac000b22_VersionInfo_c79a2bb050af643
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "DK" wide /* anchor from FileVersion "1.2.0.1 built by: WinDDK" */
+        $a = "IObitUnlocker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "IObitUnlocker Driver")
@@ -17983,7 +18018,7 @@ rule LOLDrivers_e368efc7_cf69_47ae_8204_f69dac000b22_VersionInfo_f85cca4badff17d
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "gy" wide /* anchor from CompanyName "IObit Information Technology" */
+        $a = "IObitUnlocker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Unlocker Driver")
@@ -18009,7 +18044,7 @@ rule LOLDrivers_e4098d7e_78b3_4da1_96cb_68b27f245e02_VersionInfo_b179e1ab6dc0b1a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "HwOs" wide /* anchor from FileDescription "HwOs2Ec" */
+        $a = "HwOs2Ec.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HwOs2Ec")
@@ -18033,7 +18068,7 @@ rule LOLDrivers_e41d5471_c4b8_48da_bdb7_e462008c2e78_VersionInfo_4024b090cebcaba
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "P." wide /* anchor from LegalCopyright "Copyright 2004-2009 by Hewlett-Packard Development Company, L.P." */
+        $a = "cpqsysio" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Physical memory driver")
@@ -18057,7 +18092,7 @@ rule LOLDrivers_e41d5471_c4b8_48da_bdb7_e462008c2e78_VersionInfo_7aff3ecf106289c
         date = "2026-04-13"
         score = 40
     strings:
-        $a = "o64.sys" wide /* anchor from OriginalFilename "cpqsysio64.sys" */
+        $a = "cpqsysio64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Physical memory driver")
@@ -18081,7 +18116,7 @@ rule LOLDrivers_e42cd285_4dda_4086_a696_93ab1d6f17ca_VersionInfo_07b6d69bafcfd76
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "4, 0, 16, 0" wide /* anchor from FileVersion "4, 0, 16, 0" */
+        $a = "Hostnt 64-bit driver" wide /* FileDescription */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Hostnt 64-bit driver")
@@ -18105,7 +18140,7 @@ rule LOLDrivers_e4609b54_cb25_4433_a75a_7a17f43cec00_VersionInfo_21ccdd306b5183c
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "RwDrv" wide /* anchor from InternalName "HwRwDrv.sys" */
+        $a = "HwRwDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Hardware read & write driver")
@@ -18129,7 +18164,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_078e7fb479ad6f0
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Zmana Ltd" wide /* anchor from CompanyName "Zmana Ltd." */
+        $a = "Zmana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18150,7 +18185,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_2bbc6b9dd5e6d03
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18171,7 +18206,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_3c18ae965fba56d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18192,7 +18227,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_45f42c5d874369d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18214,7 +18249,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_543991ca8d1c651
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18235,7 +18270,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_76614f2e372f331
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18256,7 +18291,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_7cb594af6a3655d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18278,7 +18313,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_8fe9828bea83adc
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18299,7 +18334,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_9a95a70f6814498
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18320,7 +18355,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_d7e091e0d478c34
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18342,7 +18377,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_de8f8006d8ee429
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18363,7 +18398,7 @@ rule LOLDrivers_e5f12b82_8d07_474e_9587_8c7b3714d60c_VersionInfo_e428ddf9afc9b2d
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "Ltd. All rights" wide /* anchor from LegalCopyright "Zemana Ltd. All rights reserved." */
+        $a = "Zemana Ltd." wide /* CompanyName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZAM")
@@ -18384,7 +18419,7 @@ rule LOLDrivers_e6378671_986d_42a1_8e7a_717117c83751_VersionInfo_174c8d771d31d70
         date = "2025-03-02"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Paragon Software GmbH" */
+        $a = "biontdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "A part of Paragon System Utilities")
@@ -18408,7 +18443,7 @@ rule LOLDrivers_e6378671_986d_42a1_8e7a_717117c83751_VersionInfo_6415b01fbe1e269
         date = "2025-03-02"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Paragon Software GmbH" */
+        $a = "biontdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "A part of Paragon System Utilities")
@@ -18432,7 +18467,7 @@ rule LOLDrivers_e6378671_986d_42a1_8e7a_717117c83751_VersionInfo_e78f14d0adf4c55
         date = "2025-03-02"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Paragon Software GmbH" */
+        $a = "biontdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "A part of Paragon System Utilities")
@@ -18455,7 +18490,7 @@ rule LOLDrivers_e6378671_986d_42a1_8e7a_717117c83751_VersionInfo_f83560719a0054c
         date = "2025-03-02"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "Paragon Software GmbH" */
+        $a = "biontdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "A part of Paragon System Utilities")
@@ -18479,7 +18514,7 @@ rule LOLDrivers_e769d1f6_8a38_426f_b5e7_447241204ee1_VersionInfo_51145a3fa8258aa
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "vDrv" wide /* anchor from OriginalFilename "GEDevDrv.SYS" */
+        $a = "GEDevDrv.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GE Device Driver")
@@ -18504,7 +18539,7 @@ rule LOLDrivers_e769d1f6_8a38_426f_b5e7_447241204ee1_VersionInfo_a369942ce8d4b70
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "vDrv" wide /* anchor from OriginalFilename "GEDevDrv.SYS" */
+        $a = "GEDevDrv.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "GE Device Driver")
@@ -18528,7 +18563,7 @@ rule LOLDrivers_e7c958da_fd5d_40d6_975e_582c6fee7f69_VersionInfo_7c6f16af074c3f1
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O64_W10.sys" wide /* anchor from OriginalFilename "BS_RCIO64_W10.sys" */
+        $a = "BS_RCIO64_W10.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -18552,7 +18587,7 @@ rule LOLDrivers_e7c958da_fd5d_40d6_975e_582c6fee7f69_VersionInfo_d205286bffdf09b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "O64.sys" wide /* anchor from OriginalFilename "BS_RCIO64.sys" */
+        $a = "BS_RCIO64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "I/O Interface driver file")
@@ -18578,7 +18613,7 @@ rule LOLDrivers_eb07ef7e_0402_48eb_8e06_8fb76eda5b84_VersionInfo_23ba19352b1e71a
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "LHA.sys" wide /* anchor from InternalName "LHA.sys" */
+        $a = "LHA.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "LHA")
@@ -18602,7 +18637,7 @@ rule LOLDrivers_ec5012bb_789a_436d_be22_b343c331f7c7_VersionInfo_37784d01f84aa4d
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "D.sys" wide /* anchor from InternalName "PMAD.sys" */
+        $a = "PMAD.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Physical Memory Access Driver")
@@ -18626,7 +18661,7 @@ rule LOLDrivers_ecabc507_2cc7_4011_89ab_7d9d659e6f88_VersionInfo_bbf564a02784d53
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH" wide /* anchor from CompanyName "innotek GmbH" */
+        $a = "i8042prt" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox i8042 Port Driver")
@@ -18650,7 +18685,7 @@ rule LOLDrivers_ed3abb66_c577_44b8_89fa_80d300c82373_VersionInfo_44cefb0b3b6516e
         date = "2026-08-28"
         score = 40
     strings:
-        $a = "Ltd." wide /* anchor from CompanyName "Wellbia.com Co., Ltd." */
+        $a = "Wellbia.com System Guard" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 300KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Wellbia.com System Guard")
@@ -18674,7 +18709,7 @@ rule LOLDrivers_edd29861_6984_4dbe_8e7c_22e9b6cf68d0_VersionInfo_70211a3f90376bb
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "j32" wide /* anchor from CompanyName "wj32" */
+        $a = "kprocesshacker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "KProcessHacker")
@@ -18697,7 +18732,7 @@ rule LOLDrivers_edd29861_6984_4dbe_8e7c_22e9b6cf68d0_VersionInfo_c725919e6357126
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "j32" wide /* anchor from CompanyName "wj32" */
+        $a = "kprocesshacker.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "KProcessHacker")
@@ -18720,7 +18755,7 @@ rule LOLDrivers_f0a02666_44f6_4174_a7c6_d006481a340f_VersionInfo_69fb21e4c8dbfca
         date = "2026-04-07"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2004-2025. All rights reserved." */
+        $a = "Low-Level Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Low-Level Driver")
@@ -18743,7 +18778,7 @@ rule LOLDrivers_f0a02666_44f6_4174_a7c6_d006481a340f_VersionInfo_6e7b28216c1d7f1
         date = "2024-06-20"
         score = 40
     strings:
-        $a = "c). All rig" wide /* anchor from LegalCopyright "Copyright 2004-2010 (c). All rights reserved." */
+        $a = "Low-Level Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Low-Level Driver")
@@ -18764,17 +18799,14 @@ rule LOLDrivers_f2032ff3_9c67_4d48_981b_2479babb153d_VersionInfo_46883bc25c77678
         date = "2026-06-16"
         score = 40
     strings:
-        $a = "ZYArKit" wide /* anchor from InternalName "ZYArKit" */
+        $a = "ZYArKit" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZyArKit")
-        and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith " ")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "2.0.13.5")
         and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "2.0.13.5")
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "ZYArKit")
-        and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith " ")
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "ZYArKit")
-        and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith " ")
 }
 
 rule LOLDrivers_f22e7230_5f32_4c4e_bc9d_9076ebf10baa_VersionInfo_994f322def98c99aec7ea0036ef5f4b802120458782ae3867d116d55215c56e4 {
@@ -18788,7 +18820,7 @@ rule LOLDrivers_f22e7230_5f32_4c4e_bc9d_9076ebf10baa_VersionInfo_994f322def98c99
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "GmbH & Others" wide /* anchor from LegalCopyright "innotek GmbH & Others" */
+        $a = "VBoxTAP.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Host Interface Networking Driver")
@@ -18812,7 +18844,7 @@ rule LOLDrivers_f22e7230_5f32_4c4e_bc9d_9076ebf10baa_VersionInfo_cfa28e2f624f927
         date = "2023-07-22"
         score = 40
     strings:
-        $a = "8/2" wide /* anchor from FileVersion "8/2" */
+        $a = "VBoxTAP.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "VirtualBox Host Interface Networking Driver")
@@ -18836,7 +18868,7 @@ rule LOLDrivers_f33c2e80_7b01_416b_821a_ed06db4b6511_VersionInfo_37022838c4327e2
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Copyright (c) 2019 Intel Corporation" */
+        $a = "stdcdrv64.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "SelfTest Data Collector")
@@ -18860,7 +18892,7 @@ rule LOLDrivers_f375e53d_db7c_4149_beff_c8b9329f6f9b_VersionInfo_b93020428f6d9ca
         date = "2026-04-17"
         score = 40
     strings:
-        $a = "vMemDrv" wide /* anchor from FileDescription "devMemDrv" */
+        $a = "devMemDrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "devMemDrv")
@@ -18890,7 +18922,7 @@ rule LOLDrivers_f4126206_564f_49f5_a942_2138a3131e0e_VersionInfo_3a65d14fd3b1b59
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "3, Nov" wide /* anchor from LegalCopyright "(C) Copyright 2000-2013, Novell, Inc. All Rights Reserved." */
+        $a = "NICM.SYS" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Novell Client Portability Layer")
@@ -18913,7 +18945,7 @@ rule LOLDrivers_f4990bdd_8821_4a3c_a11a_4651e645810c_VersionInfo_e62d0c1353a3d91
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "K Com" wide /* anchor from CompanyName "ASUSTeK Computer Inc." */
+        $a = "IOMap.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS Kernel Mode Driver for NT ")
@@ -18937,7 +18969,7 @@ rule LOLDrivers_f4990bdd_8821_4a3c_a11a_4651e645810c_VersionInfo_ea85bbe63d6f66f
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "K Com" wide /* anchor from CompanyName "ASUSTeK Computer Inc." */
+        $a = "IOMap.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS Kernel Mode Driver for NT ")
@@ -18961,7 +18993,7 @@ rule LOLDrivers_f4c22f4d_eff8_40c5_8b31_146abe5f17b7_VersionInfo_c299063e3eae8dd
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "bH. All rig" wide /* anchor from LegalCopyright "? Hilscher Gesellschaft f?r Systemaoutomation mbH. All rights reserved." */
+        $a = "physmem.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Physical Memory Access Driver")
@@ -18985,7 +19017,7 @@ rule LOLDrivers_f4e00816_97a8_4c2d_b990_9812f16fe3d3_VersionInfo_fa0902daefbd9e7
         date = "2026-03-20"
         score = 40
     strings:
-        $a = "b, Inc" wide /* anchor from CompanyName "AhnLab, Inc." */
+        $a = "ATHpExNt.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Sample Driver (AMD64)")
@@ -19011,7 +19043,7 @@ rule LOLDrivers_f654ad84_c61d_477c_a0b2_d153b927dfcc_VersionInfo_1fac3fab8ea2137
         date = "2023-05-20"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "EIO.sys" */
+        $a = "ASUS VGA Kernel Mode Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS VGA Kernel Mode Driver")
@@ -19035,7 +19067,7 @@ rule LOLDrivers_f654ad84_c61d_477c_a0b2_d153b927dfcc_VersionInfo_b17507a3246020f
         date = "2023-05-20"
         score = 40
     strings:
-        $a = "O.sys" wide /* anchor from InternalName "EIO.sys" */
+        $a = "ASUS VGA Kernel Mode Driver" wide /* ProductName */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ASUS VGA Kernel Mode Driver")
@@ -19059,7 +19091,7 @@ rule LOLDrivers_f8ed41ef_18f0_441c_99b8_def062214d0e_VersionInfo_47ec51b5f0ede1e
         date = "2025-09-18"
         score = 40
     strings:
-        $a = "BdApi Driver" wide /* anchor from FileDescription "Baidu Antivirus BdApi Driver" */
+        $a = "Baidu Antivirus" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Baidu Antivirus BdApi Driver")
@@ -19082,7 +19114,7 @@ rule LOLDrivers_f8ed41ef_18f0_441c_99b8_def062214d0e_VersionInfo_f6ee01303cf1d68
         date = "2025-09-18"
         score = 40
     strings:
-        $a = "BdApi Driver" wide /* anchor from FileDescription "Baidu Antivirus BdApi Driver" */
+        $a = "Baidu Antivirus" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 200KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Baidu Antivirus BdApi Driver")
@@ -19107,7 +19139,7 @@ rule LOLDrivers_f92f4c60_b39c_4726_ba74_dcab7f653ae2_VersionInfo_2f8b68de1e54109
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "HWDetectNG" wide /* anchor from FileDescription "HWDetectNG" */
+        $a = "hwdetectng.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "HWDetectNG")
@@ -19131,7 +19163,7 @@ rule LOLDrivers_fb36ebc6_fdc5_42eb_929b_a07e00c5b9db_VersionInfo_1cd219f58b249a2
         date = "2025-09-18"
         score = 40
     strings:
-        $a = ",591,131" wide /* anchor from ProductVersion "1,0,591,131" */
+        $a = "ksapi.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Kingsoft KSAPI Module")
@@ -19155,7 +19187,7 @@ rule LOLDrivers_fb783760_cb3f_4cf4_b4ac_8edb756b9821_VersionInfo_0b57569aaa0f478
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "R) Win 7 DDK pro" wide /* anchor from CompanyName "Windows (R) Win 7 DDK provider" */
+        $a = "atlAccess.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Simple PCI access driver")
@@ -19180,7 +19212,7 @@ rule LOLDrivers_fda3ff67_12dc_488c_a4c2_603f5bf420bd_VersionInfo_223f61c3f443c50
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "6kwin2k" wide /* anchor from InternalName "cg6kwin2k.sys" */
+        $a = "cg6kwin2k.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CG/MG family driver")
@@ -19205,7 +19237,7 @@ rule LOLDrivers_fded7e63_0470_40fe_97ed_aa83fd027bad_VersionInfo_0cf84400c09582e
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "WKRNL" wide /* anchor from InternalName "PDFWKRNL.sys" */
+        $a = "PDFWKRNL.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "USB-C Power Delivery Firmware Update Tool Kernel Driver")
@@ -19229,7 +19261,7 @@ rule LOLDrivers_fded7e63_0470_40fe_97ed_aa83fd027bad_VersionInfo_5df689a62003d26
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "WKRNL" wide /* anchor from InternalName "PDFWKRNL.sys" */
+        $a = "PDFWKRNL.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "USB-C Power Delivery Firmware Update Utility Driver")
@@ -19256,7 +19288,7 @@ rule LOLDrivers_fded7e63_0470_40fe_97ed_aa83fd027bad_VersionInfo_6945077a6846af3
         date = "2023-11-02"
         score = 40
     strings:
-        $a = "WKRNL" wide /* anchor from InternalName "PDFWKRNL.sys" */
+        $a = "PDFWKRNL.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "USB-C Power Delivery Firmware Update Utility Driver")
@@ -19283,7 +19315,7 @@ rule LOLDrivers_fdf4f85b_47f4_4c98_a0d5_a6583463f565_VersionInfo_32cccc4f2494990
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "M)" wide /* anchor from FileDescription "Voicemod Virtual Audio Device (WDM)" */
+        $a = "vmdrv.sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Voicemod Virtual Audio Device (WDM)")
@@ -19309,7 +19341,7 @@ rule LOLDrivers_ff74f03e_e4ce_4242_bfe3_60601056bb34_VersionInfo_000547560fea0dd
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "9, All rig" wide /* anchor from LegalCopyright "Corsair Memory, Inc. (c) 2019, All rights reserved" */
+        $a = "Corsair LL Access" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Corsair LL Access")
@@ -19333,7 +19365,7 @@ rule LOLDrivers_ff74f03e_e4ce_4242_bfe3_60601056bb34_VersionInfo_01e024d3c76fb1b
         date = "2023-01-09"
         score = 40
     strings:
-        $a = "c) 2" wide /* anchor from LegalCopyright "Corsair Memory, Inc. (c) 2020, All rights reserved" */
+        $a = "Corsair LL Access" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Corsair LL Access")
@@ -19357,7 +19389,7 @@ rule LOLDrivers_ff77b58d_e143_4f61_92de_c0d9bc0af7d5_VersionInfo_7326aefff9ea3a3
         date = "2024-02-22"
         score = 40
     strings:
-        $a = "E64 NT Dri" wide /* anchor from FileDescription "ACE-BASE64 NT Driver" */
+        $a = "ACE-BASE64" wide /* InternalName */
     condition:
         uint16(0) == 0x5a4d and filesize < 1900KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ACE-BASE64 NT Driver")

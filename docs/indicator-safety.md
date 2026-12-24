@@ -131,10 +131,12 @@ Source YAML bytes are fingerprinted before/after and must remain unchanged.
   hold VersionInfo rules built from the cataloged samples' bytes (strict: whole PE
   files; non-strict: any data, for embedded drivers and memory images). Each rule
   lists the cataloged samples it was built from in `hash` meta fields; only the
-  generated string forms (UTF-16 VersionInfo pairs, one `wide` anchor fragment) and
+  generated string forms (UTF-16 VersionInfo pairs, one `wide` anchor string) and
   conditions (`all of them`, MZ/size guard, VersionInfo checks, a signer exclusion for
   VersionInfo values copied from a genuine product, filename exclusions joined with
-  **AND**) are accepted. `detections/yara/sample-versioninfo.json` is generator input for
+  **AND**) are accepted. The anchor must be one complete VersionInfo value that names the
+  driver; a fragment, a version number, a bare copyright line or generic words fail, and a
+  sample without such a value gets no VersionInfo rule. `detections/yara/sample-versioninfo.json` is generator input for
   samples that are Git LFS pointers, not a detection; it lists active samples only. They detect other builds of a driver with the
   same VersionInfo values, which can include fixed versions; the native scans list
   such cross matches on repository files for review. Exact-hash rules (the complete

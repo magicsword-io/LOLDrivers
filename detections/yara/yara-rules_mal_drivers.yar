@@ -521,24 +521,6 @@ rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_30e083cd7616b1b
         all of them
 }
 
-rule LOLDrivers_87752fb8_e9f6_4235_91e2_c4343677d817_VersionInfo_773b4a1efb9932dd5116c93d06681990759343dfe13c0858d09245bc610d5894 {
-    meta:
-        description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - mimidrv.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
-        author = "Florian Roth"
-        reference = "https://github.com/magicsword-io/LOLDrivers"
-        source = "yaml/87752fb8-e9f6-4235-91e2-c4343677d817.yaml"
-        category = "malicious"
-        hash = "773b4a1efb9932dd5116c93d06681990759343dfe13c0858d09245bc610d5894"
-        date = "2023-05-22"
-        score = 70
-    strings:
-        $ = { 460069006c006500560065007200730069006f006e00[1-8]32002e0031002e0031002e003000 } /* FileVersion 2.1.1.0 */
-        $ = { 500072006f006400750063007400560065007200730069006f006e00[1-8]32002e0031002e0031002e003000 } /* ProductVersion 2.1.1.0 */
-        $ = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]43006f00700079007200690067006800740020002800630029002000320030003000370020002d00200032003000310037002000 } /* LegalCopyright Copyright (c) 2007 - 2017  */
-    condition:
-        all of them
-}
-
 rule LOLDrivers_892292f9_b87c_40a5_80e5_8c9b02914e8b_VersionInfo_06a0ec9a316eb89cb041b1907918e3ad3b03842ec65f004f6fa74d57955573a4 {
     meta:
         description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - wantd.sys, wantd_4.sys, wantd_5.sys, wantd_6.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
@@ -810,25 +792,6 @@ rule LOLDrivers_bd5bc879_6602_4338_938e_0873f71bd3d0_VersionInfo_cacaf0698c6371f
         $ = { 500072006f0064007500630074004e0061006d006500[1-8]4d006900630072006f0073006f0066007400ae002000570069006e0064006f0077007300ae0020004f007000650072006100740069006e0067002000530079007300740065006d00 } /* ProductName Microsoft? Windows? Operating System */
         $ = { 4f0072006900670069006e0061006c00460069006c0065006e0061006d006500[1-8]61006d00700067002e00730079007300 } /* OriginalFilename ampg.sys */
         $ = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]a90020004d006900630072006f0073006f0066007400200043006f00720070006f0072006100740069006f006e002e00200041006c006c0020007200690067006800740073002000720065007300650072007600650064002e00 } /* LegalCopyright ? Microsoft Corporation. All rights reserved. */
-    condition:
-        all of them
-}
-
-rule LOLDrivers_c7f94129_f95f_4848_b1ab_68aae24275e7_VersionInfo_501ea082774f29adc752887402af6df0edf49bf7b3816b93f6e52c06a79685bc {
-    meta:
-        description = "Detects malicious driver mentioned in LOLDrivers project using VersionInfo values from the PE header - kernel_utility_driver64.sys, kernel_utility_driver32.sys. Investigate matches in context: expected filenames or standard vendor/system driver locations can be lower priority, while unexpected filenames or paths are more suspicious."
-        author = "Florian Roth"
-        reference = "https://github.com/magicsword-io/LOLDrivers"
-        source = "yaml/c7f94129-f95f-4848-b1ab-68aae24275e7.yaml"
-        category = "malicious"
-        hash = "501ea082774f29adc752887402af6df0edf49bf7b3816b93f6e52c06a79685bc"
-        hash = "962fb670510807fd5cab3a6e6f886aeb2b925c42054c29fa02f67011be935954"
-        date = "2026-08-28"
-        score = 70
-    strings:
-        $ = { 460069006c006500560065007200730069006f006e00[1-8]31002c0035003000320036002c0031003000300030002c00310032003700 } /* FileVersion 1,5026,1000,127 */
-        $ = { 500072006f006400750063007400560065007200730069006f006e00[1-8]31002c0035003000320036002c0031003000300030002c00310032003700 } /* ProductVersion 1,5026,1000,127 */
-        $ = { 4c006500670061006c0043006f007000790072006900670068007400[1-8]48724367406209672000280043002900200032003000310030002d003200300032003600 } /* LegalCopyright ???? (C) 2010-2026 */
     condition:
         all of them
 }

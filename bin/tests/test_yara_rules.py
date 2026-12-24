@@ -67,13 +67,61 @@ class LibyaraAtomTests(unittest.TestCase):
         for text, atom in cases.items():
             self.assertEqual(yara_rules.libyara_wide_atom(text), atom, text)
 
-    def test_anchor_uses_rarest_pair_and_keeps_its_atom(self):
-        bigrams = {b"Ad": 500.0, b"dl": 20.0, b"li": 900.0, b"ic": 900.0, b"ce": 900.0,
-                   b"1.": 4000.0, b".0": 6000.0, b"0.": 6000.0, b".3": 900.0}
-        key, value, fragment, rate = yara_rules.choose_anchor([("CompanyName", "Adlice"), ("FileVersion", "1.0.3")], bigrams)
-        self.assertEqual((key, value, rate), ("CompanyName", "Adlice", 20.0))
-        self.assertEqual(fragment[:2], b"dl")
-        self.assertEqual(yara_rules.libyara_wide_atom(fragment), b"dl")
+
+class AnchorTests(unittest.TestCase):
+    """The string of a rule must name the driver, not only have a rare atom."""
+
+    BIGRAMS = {b"C)": 1.0, b"Z,": 1.0, b"ma": 9000.0, b"rt": 79000.0, b"Re": 500.0}
+
+    def anchor(self, **values):
+        anchor = yara_rules.choose_anchor(list(values.items()), self.BIGRAMS)
+        return anchor and anchor[:2]
+
+    def test_complete_file_name_wins_over_a_fragment_with_a_rarer_atom(self):
+        # asmmap64.sys had the string "C)" from its copyright line
+        self.assertEqual(self.anchor(
+            FileVersion="1.1.7.123 built by: WinDDK", ProductVersion="1.1.7.123", InternalName="asmmap.sys",
+            OriginalFilename="asmmap.sys", LegalCopyright="Copyright (C)"), ("OriginalFilename", "asmmap.sys"))
+        self.assertEqual(self.anchor(FileDescription="ZAM", CompanyName="Zemana Ltd.", ProductName="ZAM"),
+                         ("CompanyName", "Zemana Ltd."))
+
+    def test_product_name_replaces_a_file_name_with_a_common_atom(self):
+        values = {"OriginalFilename": "rtport.sys", "ProductName": "Realtek Port Tool"}
+        with mock.patch.object(yara_rules, "libyara_wide_atom", lambda text: text[:2]):
+            self.assertEqual(self.anchor(**values), ("ProductName", "Realtek Port Tool"))
+            with mock.patch.object(yara_rules, "COMMON_ATOM_RATE", 80000):
+                self.assertEqual(self.anchor(**values), ("OriginalFilename", "rtport.sys"))
+
+    def test_values_that_do_not_name_the_driver_are_no_anchor(self):
+        for values in (
+                {"FileVersion": "2.1.1.0", "ProductVersion": "2.1.1.0", "LegalCopyright": "Copyright (c) 2007 - 2017 "},
+                {"FileVersion": "NVFLASH 5.1", "ProductVersion": "5.1", "LegalCopyright": "\u7248\u6743 (C) 2010-2026"},
+                {"CompanyName": "Microsoft Corporation", "ProductName": "Windows (R) Win 7 DDK driver", "InternalName": "driver.sys"},
+                {"CompanyName": "AB Inc.", "ProductName": "ZAM", "FileDescription": "Kernel Mode Driver"}):
+            self.assertIsNone(self.anchor(**values), values)
+            row = tuple(values.get(key, "") for key in yara_rules.VERSION_INFO_KEYS)
+            self.assertIsNone(yara_rules.rule_values(row), values)
+
+    def test_blank_values_do_not_count(self):
+        row = dict.fromkeys(yara_rules.VERSION_INFO_KEYS, " ")
+        row.update(OriginalFilename="ZYArKit", InternalName="ZYArKit")
+        self.assertIsNone(yara_rules.rule_values(tuple(row.values())))
+        row["FileVersion"] = "2.0.13.5"
+        self.assertEqual([v for v in yara_rules.rule_values(tuple(row.values())) if v], ["2.0.13.5", "ZYArKit", "ZYArKit"])
+
+    def test_every_sample_in_the_table_gets_a_complete_value_or_no_rule(self):
+        table, bigrams = yara_rules.read_sample_table(ROOT / "drivers"), yara_rules.load_bigram_table()
+        checked = 0
+        for sha256, row in table.items():
+            values = yara_rules.rule_values(row["version_info"])
+            if values is None:
+                continue
+            key, anchor, _rate = yara_rules.choose_anchor(zip(yara_rules.VERSION_INFO_KEYS, values), bigrams)
+            self.assertNotIn(key, ("FileVersion", "ProductVersion"), sha256)
+            self.assertEqual(anchor, dict(zip(yara_rules.VERSION_INFO_KEYS, values))[key].strip(), sha256)
+            self.assertGreaterEqual(len(anchor), 6, sha256)
+            checked += 1
+        self.assertGreater(checked, 1000)
 
 
 class RuleFormTests(unittest.TestCase):
@@ -88,9 +136,10 @@ class RuleFormTests(unittest.TestCase):
 
     def test_non_latin1_values_stay_hex_strings(self):
         strings, condition = yara_rules.strict_detection(
-            [("CompanyName", "安信"), ("FileVersion", "1.0")], "uint16(0) == 0x5a4d and ", [], {})
-        self.assertEqual(len(strings), 1)
-        self.assertTrue(strings[0].startswith("$p1 = { 43006f00"))
+            [("CompanyName", "安信"), ("FileVersion", "1.0"), ("InternalName", "anxin.sys")], "uint16(0) == 0x5a4d and ", [], {})
+        self.assertEqual(len(strings), 2)
+        self.assertEqual(strings[0], '$a = "anxin.sys" wide /* InternalName */')
+        self.assertTrue(strings[1].startswith("$p1 = { 43006f00"))
         self.assertIn('and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "1.0")', condition)
 
 
@@ -327,11 +376,23 @@ class RealSampleTests(unittest.TestCase):
             validator.validate(path)
             for broken in (text.replace("and all of them", "and any of them"),
                            text.replace("and all of them", "and all of them or true"),
-                           text.replace(' wide /* anchor', ' ascii wide nocase /* anchor')):
+                           text.replace('" wide /*', '" ascii wide nocase /*')):
                 self.assertNotEqual(broken, text)
                 path.write_text(broken)
                 with self.assertRaises(SafetyError):
                     validator.validate(path)
+            for weak in ("TKernel", "WDTKernel.sy", "1.4.1.0", "Copyright", "C)"):
+                broken = text.replace('$a = "WDTKernel.sys"', '$a = "%s"' % weak)
+                self.assertNotEqual(broken, text)
+                path.write_text(broken)
+                with self.assertRaisesRegex(SafetyError, "yara-weak-strings"):
+                    validator.validate(path)
+            loose = self.text("loose")
+            path.write_text(loose)
+            validator.validate(path)
+            path.write_text(re.sub(r"(?m)^ +\$ = .*/\* (?!FileVersion|ProductVersion).*\n", "", loose))
+            with self.assertRaisesRegex(SafetyError, "yara-weak-strings"):
+                validator.validate(path)
             path.write_text(yara_text([self.second], self.second["Category"], "strict", False, self.binaries))
             OutputValidator([self.second]).validate(path)
             with self.assertRaisesRegex(SafetyError, "unknown-or-excluded-hash"):

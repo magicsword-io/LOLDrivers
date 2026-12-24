@@ -12,7 +12,7 @@ import yaml
 from detection_generation import NS, auth_hashes, raw_hashes
 from indicator_safety import (LENGTHS, RAW, digest, detection_names, fail,
                               filename, specific_name, load_yaml)
-from yara_rules import SAMPLE_TABLE, VERSION_INFO_KEYS
+from yara_rules import ANCHOR_TIERS, SAMPLE_TABLE, VERSION_INFO_KEYS, names_driver
 
 
 YARA_TEXT = r'"(?:[^"\\]|\\.)*"'
@@ -24,6 +24,9 @@ _SIGNER = r'sig\.subject contains ' + YARA_TEXT
 YARA_SIGNER_EXCLUSION = r'and not for any sig in pe\.signatures : \( ' + _SIGNER + r' or ' + _SIGNER + r' \)'
 YARA_VERSIONINFO_CONDITION = (r'all of them|uint16 \( 0 \) == 0x5a4d and filesize < [1-9][0-9]*KB and all of them'
                               r'(?: ' + _CHECK + r')*(?: ' + YARA_SIGNER_EXCLUSION + r')?(?: ' + YARA_EXCLUSION + r')?')
+
+# VersionInfo keys whose value can name the driver a rule is for (not the version numbers)
+NAME_KEYS = {key for keys, _length, _specific in ANCHOR_TIERS for key in keys}
 
 
 def version(value, source, field):
@@ -261,13 +264,28 @@ class OutputValidator:
         strings = rule.get("strings", [])
         if not strings:
             fail(path, name, None, "yara-strings", "A VersionInfo rule needs a string; a condition alone runs on every file.")
+        anchors, named = [], []
         for string in strings:
             anchor = string["type"] == "text" and string["name"] == "$a" and string.get("modifiers") == ["wide"]
             pair = string["type"] == "byte" and re.fullmatch(r"\{ (?:[0-9a-f]{4})+\[1-8\](?:[0-9a-f]{4})+ \}", string["value"])
             if not (anchor or pair):
-                fail(path, name + "." + string["name"], string["value"], "yara-strings", "Only the generated UTF-16 VersionInfo key/value strings and one wide anchor fragment are allowed.")
+                fail(path, name + "." + string["name"], string["value"], "yara-strings", "Only the generated UTF-16 VersionInfo key/value strings and one wide anchor string are allowed.")
+            if anchor:
+                anchors.append(re.sub(r'\\(["\\])', r"\1", string["value"]))
+            else:
+                key, value = (bytes.fromhex(part).decode("utf-16-le", "replace") for part in string["value"].strip("{} ").split("[1-8]"))
+                named.append(key in NAME_KEYS and names_driver(value.strip()))
         if not re.fullmatch(YARA_VERSIONINFO_CONDITION, condition):
             fail(path, name, condition, "yara-condition", "Only `all of them` (non-strict) or the MZ/filesize guard, all strings, VersionInfo checks, a signer exclusion and filename exclusions joined with AND (strict) are allowed.")
+        # A string has to mean something on its own: "C)" from a copyright line does not
+        if condition == "all of them":
+            if anchors or not any(named):
+                fail(path, name, None, "yara-weak-strings", "No string names the driver. Leave the sample to the exact-hash rules.")
+        else:
+            values = {re.sub(r'\\(["\\])', r"\1", value).strip() for key, value in re.findall(
+                r'vi\.key == "(\w+)" and \(? ?vi\.value startswith "((?:[^"\\]|\\.)*)"', condition) if key in NAME_KEYS}
+            if len(anchors) != 1 or anchors[0] not in values or not names_driver(anchors[0]):
+                fail(path, name + ".$a", anchors, "yara-weak-strings", "The anchor string must be one complete VersionInfo value of the rule that names the driver, not a fragment, a version or generic words.")
 
     def sample_table(self, path):
         """The sample table is generator input for Git LFS pointers, not a selector: rules
