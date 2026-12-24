@@ -2,7 +2,7 @@ Id: ca6455d1-b06e-496c-be33-f89c41b27540
 Author: Michael Haag
 Created: '2025-03-26'
 MitreID: T1068
-Category: vulnerable driver
+Category: malicious
 Verified: 'TRUE'
 Commands:
   Command: sc.exe create 8492937_2_Driver.sys binPath=C:\windows\temp\8492937_2_Driver.sys

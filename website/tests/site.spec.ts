@@ -78,11 +78,17 @@ test('filters, pagination, unknown evidence, and empty results', async ({
 test('groups a shared filename without merging classifications or filter results', async ({
   page,
 }) => {
-  const shared = catalog.filter((d) => d.name.toLowerCase() === 'csagent.sys');
-  expect(new Set(shared.map((d) => d.category)).size).toBe(2);
-  await page.goto('/search/?q=csagent.sys');
+  // Taken from the catalog, because records can move to the other category.
+  const named = (name: string) =>
+    catalog.filter((d) => d.name.toLowerCase() === name.toLowerCase());
+  const name = catalog.find(
+    (d) => new Set(named(d.name).map((n) => n.category)).size === 2,
+  )?.name;
+  expect(name, 'a filename listed in both categories').toBeDefined();
+  const shared = named(name!);
+  await page.goto(`/search/?q=${encodeURIComponent(name!)}`);
   const group = page.locator('#rows .driver-label-group').filter({
-    has: page.locator('summary', { hasText: /csagent\.sys/i }),
+    has: page.locator('summary', { hasText: name! }),
   });
   await expect(group).toHaveCount(1);
   await group.locator('summary').focus();
