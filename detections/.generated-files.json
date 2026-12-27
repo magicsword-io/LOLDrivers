@@ -1428,9 +1428,12 @@
     "detections/sysmon/sysmon_config_vulnerable_hashes_exe_detect_hvci.xml",
     "detections/sysmon/sysmon_config_vulnerable_hashes_hvci.xml",
     "detections/wdac/DenyPolicy.xml",
+    "detections/yara/hash-only/yara-rules_mal_drivers_hashes.yar",
+    "detections/yara/hash-only/yara-rules_vuln_drivers_hashes.yar",
     "detections/yara/other/yara-rules_mal_drivers_strict.yar",
     "detections/yara/other/yara-rules_vuln_drivers.yar",
     "detections/yara/other/yara-rules_vuln_drivers_strict_renamed.yar",
+    "detections/yara/sample-versioninfo.json",
     "detections/yara/yara-rules_mal_drivers.yar",
     "detections/yara/yara-rules_vuln_drivers_strict.yar"
   ]
