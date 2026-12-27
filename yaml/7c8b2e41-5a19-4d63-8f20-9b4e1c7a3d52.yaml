@@ -1,0 +1,46 @@
+Id: 7c8b2e41-5a19-4d63-8f20-9b4e1c7a3d52
+Author: ccsimplyspolit
+Created: '2026-12-27'
+MitreID: T1014
+Category: malicious
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: >
+    Unsigned ring-0 UEFI NVRAM and PiDDBCacheTable rootkit (r0.b83e2d61.sys, PDB D:\Shared\DrvCooler.pdb)
+    manually mapped into kernel memory via PlaySharp WHCP-signed BYOVD drivers Miy0mi / Mi4ra. Imports
+    ExGetFirmwareEnvironmentVariable and ExSetFirmwareEnvironmentVariable for direct kernel UEFI NVRAM writes,
+    MmMapIoSpace / MmCopyMemory for physical SMBIOS patching, RtlLookupElementGenericTableAvl /
+    RtlDeleteElementGenericTableAvl to wipe PiDDBCacheTable forensic traces, and hooks \Driver\storahci.
+    Submitted to Microsoft Defender WDSI (6c7c7e1c-af58-4ca4-8b6c-f670f53fd83d) and MSRC Case 252515.
+  OperatingSystem: Windows 10, Windows 11
+  Privileges: kernel
+  Usecase: Kernel rootkit performing UEFI NVRAM modification, SMBIOS/disk spoofing, and PiDDBCacheTable anti-forensic wiping
+Resources:
+  - https://github.com/magicsword-io/LOLDrivers/issues/544
+  - https://www.virustotal.com/gui/file/8d55a992efad3db2af0313844db57ae0d748de3721118c50c5d0094bcf1c2506
+  - https://bazaar.abuse.ch/sample/8d55a992efad3db2af0313844db57ae0d748de3721118c50c5d0094bcf1c2506/
+  - https://www.filescan.io/uploads/6b30a0733b8991961dd6fbd0/reports/e0486bff-b236-41ee-934f-2628fdb69a12/overview
+Detection:
+  - type: yara
+    value: MAL_Win_PlaySharp_DrvCooler_UEFI_Rootkit_Dec26
+KnownVulnerableSamples:
+  - Filename: r0.b83e2d61.sys
+    MD5: 00166f10ae00a34c24314444eb4f5db8
+    SHA1: 59488f2849f5eae7aba2471b4ecbc41b89066f42
+    SHA256: 8d55a992efad3db2af0313844db57ae0d748de3721118c50c5d0094bcf1c2506
+    CreationTimestamp: '2023-11-28 18:08:29'
+    MachineType: AMD64
+    ImportedFunctions:
+      - ExGetFirmwareEnvironmentVariable
+      - ExSetFirmwareEnvironmentVariable
+      - MmMapIoSpace
+      - MmCopyMemory
+      - ObReferenceObjectByName
+      - IoEnumerateDeviceObjectList
+      - RtlLookupElementGenericTableAvl
+      - RtlDeleteElementGenericTableAvl
+      - ZwDeleteFile
+Tags:
+  - r0.b83e2d61.sys
+  - DrvCooler.sys

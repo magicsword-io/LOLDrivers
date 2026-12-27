@@ -1,0 +1,100 @@
+Id: 4a9e1c30-7b22-4e85-9f14-6d80c2e5b311
+Author: ccsimplyspolit
+Created: '2026-12-27'
+MitreID: T1068
+Category: malicious
+Verified: 'TRUE'
+Commands:
+  Command: sc.exe create Miy0mi binPath=C:\Windows\Temp\playsharp_mapper_host_miy0mi.sys type=kernel && sc.exe start Miy0mi
+  Description: >
+    Two Microsoft WHCP attestation-signed BYOVD kernel drivers (\Device\Miy0mi and \Device\Mi4ra)
+    compiled from the same developer workspace (RivaTesu\OneDrive\Documents\GitHub\My\Driver\x64\Release\Driver.pdb)
+    and signed with consecutive WHCP certificate serials issued 1 second apart. Distributed as PlaySharp
+    Stage-2 slot "mapper_host" to map unsigned ring-0 payloads (including UEFI NVRAM / PiDDBCacheTable rootkit
+    r0.b83e2d61.sys and DriverPlaySharp_Beta.sys) into kernel memory via MmMapIoSpaceEx / MmCopyMemory.
+    Reported to Microsoft MSRC (active Case 252515 / VULN-343711).
+  OperatingSystem: Windows 10, Windows 11
+  Privileges: kernel
+  Usecase: Elevate privileges and map unsigned ring-0 rootkit payloads into kernel memory
+Resources:
+  - https://github.com/magicsword-io/LOLDrivers/issues/544
+  - https://www.virustotal.com/gui/file/f9e055ed6a3f7068cb641b066da715f8c82634db12c450380d79643d9c82b226
+  - https://www.virustotal.com/gui/file/cfe0dbae2e7fe8efdc6ecbde3708e34c7dd1bb0e2a610e5f60f91abe85628cce
+  - https://bazaar.abuse.ch/sample/f9e055ed6a3f7068cb641b066da715f8c82634db12c450380d79643d9c82b226/
+  - https://bazaar.abuse.ch/sample/cfe0dbae2e7fe8efdc6ecbde3708e34c7dd1bb0e2a610e5f60f91abe85628cce/
+  - https://hybrid-analysis.com/sample/f9e055ed6a3f7068cb641b066da715f8c82634db12c450380d79643d9c82b226
+Detection:
+  - type: yara
+    value: MAL_Win_PlaySharp_BYOVD_Miy0mi_Mi4ra_Dec26
+KnownVulnerableSamples:
+  - Filename: playsharp_mapper_host_miy0mi.sys
+    MD5: 9f9f5d6389b2c636840e5c504aa0dd4a
+    SHA1: 400e092a44f82a810aaec6374382e64c6b24a37b
+    SHA256: f9e055ed6a3f7068cb641b066da715f8c82634db12c450380d79643d9c82b226
+    Authentihash:
+      SHA1: 0a28b8e905c1040219d52ac1786eb99a646da7fa
+      SHA256: 9bb5751480bf329ac6e0153fe7f099112d3d42431eae09569de21b8c0fb62317
+    RichPEHeaderHash:
+      MD5: 6b68afce1fdc50f8dc3fd46d5a279674
+      SHA256: 254e1cb88b54f32a103e3f84007fac84f40b9d033024e4fcb7af6300eeff0369
+    Imphash: 587bad8622b9bfa919dbd949e5b0a390
+    CreationTimestamp: '2025-04-10 21:16:15'
+    MachineType: AMD64
+    Signature:
+      - Microsoft Windows Hardware Compatibility Publisher
+      - Microsoft Windows Third Party Component CA 2014
+      - Microsoft Root Certificate Authority 2010
+    ImportedFunctions:
+      - MmMapIoSpaceEx
+      - MmUnmapIoSpace
+      - MmCopyMemory
+      - MmGetPhysicalMemoryRanges
+      - MmGetVirtualForPhysical
+      - MmIsAddressValid
+      - MmGetSystemRoutineAddress
+      - RtlFindExportedRoutineByName
+      - ObReferenceObjectByName
+      - PsLoadedModuleList
+      - IoDriverObjectType
+      - ExAllocatePool
+      - IoCreateDevice
+      - IoCreateSymbolicLink
+  - Filename: playsharp_mapper_host_mi4ra.sys
+    MD5: a0114746376d783654cc1fba6e847d6b
+    SHA1: ada130d3d1410e56d89fe82b1e37bb3f17797255
+    SHA256: cfe0dbae2e7fe8efdc6ecbde3708e34c7dd1bb0e2a610e5f60f91abe85628cce
+    Authentihash:
+      SHA1: d17729ee37f78fefa0bc4ac2334d5c361ede50f5
+      SHA256: 48501978e4bfa2a9400338396ed5ef1d5b9c32583b8f3c263d5b8c872126da62
+    RichPEHeaderHash:
+      MD5: 18d5f93c511f6ea2a0d471c1b1482596
+      SHA256: f37ee09134a251efee2b9cb653da29deba4db1029f3dfacbc0c08016b3a3e561
+    Imphash: 06782065ed578909ef0836973b25b8cf
+    CreationTimestamp: '2025-07-19 20:15:36'
+    MachineType: AMD64
+    Signature:
+      - Microsoft Windows Hardware Compatibility Publisher
+      - Microsoft Windows Third Party Component CA 2014
+      - Microsoft Root Certificate Authority 2010
+    ImportedFunctions:
+      - MmMapIoSpaceEx
+      - MmUnmapIoSpace
+      - MmCopyMemory
+      - MmGetPhysicalMemoryRanges
+      - MmGetVirtualForPhysical
+      - MmIsAddressValid
+      - MmGetSystemRoutineAddress
+      - RtlFindExportedRoutineByName
+      - ObReferenceObjectByName
+      - PsLoadedModuleList
+      - IoDriverObjectType
+      - ExAllocatePool
+      - ExAllocatePoolWithTag
+      - IoCreateDevice
+      - IoCreateSymbolicLink
+      - ZwCreateFile
+      - ZwWriteFile
+      - ZwClose
+Tags:
+  - playsharp_mapper_host_miy0mi.sys
+  - playsharp_mapper_host_mi4ra.sys
