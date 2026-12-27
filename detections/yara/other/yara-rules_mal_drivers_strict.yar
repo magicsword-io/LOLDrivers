@@ -141,7 +141,7 @@ rule LOLDrivers_636d30fd_2b95_4dc2_a413_be0e43d1482c_VersionInfo_06eccd102c91059
     strings:
         $a = "CrowdStrike Falcon Sensor" wide /* ProductName */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2200KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CrowdStrike Falcon Sensor Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "CrowdStrike, Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "6.34.14806.0")
@@ -167,7 +167,7 @@ rule LOLDrivers_65458077_861e_4423_b446_2a9c7afe44b5_VersionInfo_8284c8676cc22c4
         $a = "tdevflt.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2300KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Cortex XDR PnP Device Filter Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Palo Alto Networks, Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "8.2.2.49708")
@@ -896,7 +896,7 @@ rule LOLDrivers_c2e98102_2055_48f0_9449_3e7a7f2c0ffe_VersionInfo_2c1b65c2988b337
     strings:
         $a = "idmtdi.sys" wide /* OriginalFilename */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2300KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Internet Download Manager TDI Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Tonec Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "6.32.3.80")
@@ -922,7 +922,7 @@ rule LOLDrivers_c2e98102_2055_48f0_9449_3e7a7f2c0ffe_VersionInfo_2cd7a0c4e8d2440
         $a = "cyvrlpc.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2200KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Cortex XDR LPC Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Palo Alto Networks, Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "8.2.2.49708")

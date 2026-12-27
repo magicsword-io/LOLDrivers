@@ -132,8 +132,8 @@ Source YAML bytes are fingerprinted before/after and must remain unchanged.
   files; non-strict: any data, for embedded drivers and memory images). Each rule
   lists the cataloged samples it was built from in `hash` meta fields; only the
   generated string forms (UTF-16 VersionInfo pairs, one `wide` anchor string) and
-  conditions (`all of them`, MZ/size guard, VersionInfo checks, a signer exclusion for
-  VersionInfo values copied from a genuine product, filename exclusions joined with
+  conditions (`all of them`, MZ/size guard, VersionInfo checks, a signer exclusion instead of
+  the size limit for VersionInfo values copied from a genuine product, filename exclusions joined with
   **AND**) are accepted. The anchor must be one complete VersionInfo value that names the
   driver; a fragment, a version number, a bare copyright line or generic words fail, and a
   sample without such a value gets no VersionInfo rule. `detections/yara/sample-versioninfo.json` is generator input for

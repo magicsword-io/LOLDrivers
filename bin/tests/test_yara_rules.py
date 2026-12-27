@@ -102,12 +102,27 @@ class AnchorTests(unittest.TestCase):
             row = tuple(values.get(key, "") for key in yara_rules.VERSION_INFO_KEYS)
             self.assertIsNone(yara_rules.rule_values(row), values)
 
-    def test_blank_values_do_not_count(self):
+    def test_blank_values_do_not_count_but_stay_as_checks(self):
         row = dict.fromkeys(yara_rules.VERSION_INFO_KEYS, " ")
         row.update(OriginalFilename="ZYArKit", InternalName="ZYArKit")
         self.assertIsNone(yara_rules.rule_values(tuple(row.values())))
         row["FileVersion"] = "2.0.13.5"
-        self.assertEqual([v for v in yara_rules.rule_values(tuple(row.values())) if v], ["2.0.13.5", "ZYArKit", "ZYArKit"])
+        self.assertEqual(yara_rules.rule_values(tuple(row.values())), tuple(row.values()))
+
+    def test_blank_product_name_tells_a_driver_from_the_regular_build(self):
+        """Process Explorer 15.00: two builds that differ only in the blank values."""
+        values = {"FileDescription": " " * 16, "CompanyName": "Sysinternals - www.sysinternals.com", "FileVersion": "15.00",
+                  "InternalName": "procexp.sys", "ProductName": " " * 16, "OriginalFilename": "procexp.Sys"}
+        pairs = [(key, values[key]) for key in yara_rules.VERSION_INFO_KEYS if key in values]
+        strings, condition = yara_rules.strict_detection(pairs, "", [], yara_rules.load_bigram_table())
+        self.assertEqual(len(strings), 1)
+        self.assertIn('"procexp.', strings[0])
+        for key in ("FileDescription", "ProductName"):
+            self.assertIn('and for any vi in pe.version_info_list : (vi.key == "%s" and vi.value startswith "%s")'
+                          " /* blank in this driver */" % (key, " " * 16), condition)
+        self.assertEqual(sum("blank" in line for line in condition), 2)
+        strings, _condition = yara_rules.loose_detection(pairs)
+        self.assertEqual(len(strings), len(pairs))
 
     def test_every_sample_in_the_table_gets_a_complete_value_or_no_rule(self):
         table, bigrams = yara_rules.read_sample_table(ROOT / "drivers"), yara_rules.load_bigram_table()
@@ -357,15 +372,20 @@ class RealSampleTests(unittest.TestCase):
             rules = yara.compile(source=text)
             self.assertEqual(bool(rules.match(data=data)), signed_match, text)
             self.assertTrue(rules.match(data=unsigned), "an unsigned copy must match")
+            self.assertNotIn("filesize", text)
+            self.assertTrue(rules.match(data=unsigned + b"\0" * (3 << 20)), "appended data must not hide a copy")
         self.assertNotIn("rule ", loose)  # no signature in embedded or memory data
         with tempfile.TemporaryDirectory() as folder:
             for text in (by_microsoft, renamed):
                 path = Path(folder) / "rules.yar"
                 path.write_text(text)
                 OutputValidator([self.first]).validate(path)
-                path.write_text(re.sub(r"and not for any sig", "or for any sig", text))
-                with self.assertRaises(SafetyError):
-                    OutputValidator([self.first]).validate(path)
+                for broken in (re.sub(r"and not for any sig", "or for any sig", text),
+                               re.sub(r"(?m)^ +and not for any sig.*\n", "", text)):  # no size limit either
+                    self.assertNotEqual(broken, text)
+                    path.write_text(broken)
+                    with self.assertRaises(SafetyError):
+                        OutputValidator([self.first]).validate(path)
 
     def test_validator_accepts_generated_rules_and_rejects_broader_ones(self):
         validator = OutputValidator([self.first, self.second])
@@ -374,7 +394,8 @@ class RealSampleTests(unittest.TestCase):
             path = Path(folder) / "rules.yar"
             path.write_text(text)
             validator.validate(path)
-            for broken in (text.replace("and all of them", "and any of them"),
+            for broken in (re.sub(r"filesize < \d+KB and ", "", text),
+                           text.replace("and all of them", "and any of them"),
                            text.replace("and all of them", "and all of them or true"),
                            text.replace('" wide /*', '" ascii wide nocase /*')):
                 self.assertNotEqual(broken, text)

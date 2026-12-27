@@ -19,7 +19,9 @@ LegalCopyright) of the cataloged samples. The values are read from the sample by
 rule; its `hash` meta fields list all of them, its `source` fields their catalog records.
 The renamed set skips files that carry a known name: a tag of one of these records, a
 reviewed `DetectionNames` entry or the OriginalFilename. A sample needs at least three values
-that are not blank, and one of them must name the driver (see below). Samples without a
+that are not blank, and one of them must name the driver (see below). Blank values do not
+count, but they are checked like the others: a blank product name can be all that tells a
+driver from the regular build of the same product. Samples without a
 VersionInfo resource, or with nothing but version numbers, a bare copyright line and generic
 words, get no VersionInfo rule and are covered by the exact-hash files only.
 
@@ -50,7 +52,8 @@ such identities (CompanyName and OriginalFilename) with the genuine vendor's sig
   signature block with that name also excludes a file; the exact-hash files still cover
   the cataloged samples
 - non-strict rules are not generated for them, because embedded files and memory images
-  often carry no signature
+  often carry no signature. The strict rules therefore have no file size limit, so that data
+  appended to a driver does not hide it. A copy inside another file is not found
 
 Add an entry when a new sample copies the values of a genuine product unchanged. Copies
 that changed a value, such as the file name, cannot match the genuine file and need none.

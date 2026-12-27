@@ -21,7 +21,7 @@ rule LOLDrivers_0144dbef_1da8_406c_8e35_7afee57dc471_Renamed_1e42c8cb410a7ed653c
     strings:
         $a = "CrowdStrike Falcon Sensor" wide /* ProductName */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2200KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "CrowdStrike Falcon Sensor Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "CrowdStrike, Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "6.34.14806.0")
@@ -1336,10 +1336,12 @@ rule LOLDrivers_0567c6c4_282f_406f_9369_7f876b899c25_Renamed_77950e2a40ac0447ae7
         $a = "procexp.Sys" wide /* OriginalFilename */
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
+        and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "                ") /* blank in this driver */
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Sysinternals - www.sysinternals.com")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "15.00")
         and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "15.00")
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "procexp.sys")
+        and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith "                ") /* blank in this driver */
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "procexp.Sys")
         and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith "Copyright (C) Mark Russinovich 1996-2014")
         and not (filename matches /(^|[\\\/])procexp\.sys$/i)
@@ -2779,6 +2781,8 @@ rule LOLDrivers_18935808_e00c_4b75_a7fc_03e409a7570e_Renamed_d42f1b420747b82533e
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "EnCase Driver for WinNET 64 bit Svn Rev:98733 with EnCase 7.9.6.3")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Guidance Software Inc.")
+        and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "    ") /* blank in this driver */
+        and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "    ") /* blank in this driver */
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "EnPortv.sys")
         and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith "EnCase Driver")
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "EnPortv.sys")
@@ -10996,7 +11000,7 @@ rule LOLDrivers_85f8ad5b_c5aa_468b_99f3_4b0aacfaa724_Renamed_05f8f514d1367aca856
         $a = "cyvrlpc.sys" wide /* OriginalFilename */
         $p1 = { 500072006f0064007500630074004e0061006d006500[1-8]43006f00720074006500780020005800440052002221200041006400760061006e00630065006400200045006e00640070006f0069006e0074002000500072006f00740065006300740069006f006e00 } /* ProductName Cortex XDR? Advanced Endpoint Protection */
     condition:
-        uint16(0) == 0x5a4d and filesize < 2100KB and all of them
+        uint16(0) == 0x5a4d and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "Cortex XDR LPC Driver")
         and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith "Palo Alto Networks, Inc.")
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "8.2.2.49708")
@@ -19570,10 +19574,13 @@ rule LOLDrivers_f2032ff3_9c67_4d48_981b_2479babb153d_Renamed_46883bc25c77678f60c
     condition:
         uint16(0) == 0x5a4d and filesize < 100KB and all of them
         and for any vi in pe.version_info_list : (vi.key == "FileDescription" and vi.value startswith "ZyArKit")
+        and for any vi in pe.version_info_list : (vi.key == "CompanyName" and vi.value startswith " ") /* blank in this driver */
         and for any vi in pe.version_info_list : (vi.key == "FileVersion" and vi.value startswith "2.0.13.5")
         and for any vi in pe.version_info_list : (vi.key == "ProductVersion" and vi.value startswith "2.0.13.5")
         and for any vi in pe.version_info_list : (vi.key == "InternalName" and vi.value startswith "ZYArKit")
+        and for any vi in pe.version_info_list : (vi.key == "ProductName" and vi.value startswith " ") /* blank in this driver */
         and for any vi in pe.version_info_list : (vi.key == "OriginalFilename" and vi.value startswith "ZYArKit")
+        and for any vi in pe.version_info_list : (vi.key == "LegalCopyright" and vi.value startswith " ") /* blank in this driver */
         and not (filename matches /(^|[\\\/])zyarkit\.sys$/i)
 }
 

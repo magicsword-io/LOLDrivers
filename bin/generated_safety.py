@@ -22,8 +22,11 @@ _CHECK = (r'and for any vi in pe\.version_info_list : \( vi\.key == ' + YARA_TEX
           + r' and (?:' + _VALUE + r'|\( ' + _VALUE + r' or ' + _VALUE + r' \)) \)')
 _SIGNER = r'sig\.subject contains ' + YARA_TEXT
 YARA_SIGNER_EXCLUSION = r'and not for any sig in pe\.signatures : \( ' + _SIGNER + r' or ' + _SIGNER + r' \)'
-YARA_VERSIONINFO_CONDITION = (r'all of them|uint16 \( 0 \) == 0x5a4d and filesize < [1-9][0-9]*KB and all of them'
-                              r'(?: ' + _CHECK + r')*(?: ' + YARA_SIGNER_EXCLUSION + r')?(?: ' + YARA_EXCLUSION + r')?')
+# Only rules for VersionInfo values copied from a genuine product (signer exclusion) have no size limit
+YARA_VERSIONINFO_CONDITION = (r'all of them|uint16 \( 0 \) == 0x5a4d and (?:'
+                              r'filesize < [1-9][0-9]*KB and all of them(?: ' + _CHECK + r')*'
+                              r'|all of them(?: ' + _CHECK + r')+ ' + YARA_SIGNER_EXCLUSION
+                              + r')(?: ' + YARA_EXCLUSION + r')?')
 
 # VersionInfo keys whose value can name the driver a rule is for (not the version numbers)
 NAME_KEYS = {key for keys, _length, _specific in ANCHOR_TIERS for key in keys}
@@ -276,7 +279,7 @@ class OutputValidator:
                 key, value = (bytes.fromhex(part).decode("utf-16-le", "replace") for part in string["value"].strip("{} ").split("[1-8]"))
                 named.append(key in NAME_KEYS and names_driver(value.strip()))
         if not re.fullmatch(YARA_VERSIONINFO_CONDITION, condition):
-            fail(path, name, condition, "yara-condition", "Only `all of them` (non-strict) or the MZ/filesize guard, all strings, VersionInfo checks, a signer exclusion and filename exclusions joined with AND (strict) are allowed.")
+            fail(path, name, condition, "yara-condition", "Only `all of them` (non-strict) or the MZ guard, a file size limit or (for copied VersionInfo values) a signer exclusion, all strings, VersionInfo checks and filename exclusions joined with AND (strict) are allowed.")
         # A string has to mean something on its own: "C)" from a copyright line does not
         if condition == "all of them":
             if anchors or not any(named):

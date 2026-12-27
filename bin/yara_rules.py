@@ -57,6 +57,7 @@ SKIP_SAMPLES = {
 # Microsoft's driver signature; non-strict rules, which also see data without a signature
 # (embedded files, memory), are not generated. Copies that changed one of the values, e.g.
 # the file name (windbg.sys, SRVNET2.SYS), cannot match the genuine file and need no entry.
+# As no non-strict rule backs them up, the strict rules have no file size limit.
 COPIED_VERSION_INFO = {
     ("CrowdStrike, Inc.", "CSAgent.sys"): "CrowdStrike",
     ("Palo Alto Networks, Inc.", "cyvrlpc.sys"): "Palo Alto Networks",
@@ -372,7 +373,10 @@ def version_info_check(key, value):
     check = 'vi.value %s "%s"' % (VALUE_OPERATOR, yara_escape(latin1))
     if any(b >= 0x80 for b in latin1):
         check = '(%s or vi.value %s "%s")' % (check, VALUE_OPERATOR, yara_escape(value.encode("utf-8")))
-    return 'for any vi in pe.version_info_list : (vi.key == "%s" and %s)' % (yara_escape(key.encode("latin-1")), check)
+    line = 'for any vi in pe.version_info_list : (vi.key == "%s" and %s)' % (yara_escape(key.encode("latin-1")), check)
+    # Without it, a driver with a blank product name would share its rule with every other
+    # build of the product (Process Explorer 15.00). Blank values are never strings of strict rules.
+    return line if value.strip() else line + " /* blank in this driver */"
 
 
 def pair_hex_string(key, value):
@@ -492,12 +496,13 @@ def identifier(value):
 # --- rule sets ---------------------------------------------------------------------
 
 def rule_values(version_info):
-    """The VersionInfo values of a sample as used in rules, with blank values as empty, or None
-    if they cannot make a rule: too few values, or none that names the driver."""
+    """The VersionInfo values of a sample as used in rules, or None if they cannot make a rule:
+    too few values that are not blank, or none that names the driver. Blank values do not count,
+    but they stay in the result: they tell a driver from other builds of the same product."""
     if version_info is None:
         return None
-    values = tuple(value if value.strip() else "" for value in version_info)
-    if sum(1 for value in values if value) < MIN_VALUES or not choose_anchor(zip(VERSION_INFO_KEYS, values), {}):
+    values = tuple(version_info)
+    if sum(1 for value in values if value.strip()) < MIN_VALUES or not choose_anchor(zip(VERSION_INFO_KEYS, values), {}):
         return None
     return values
 
@@ -531,12 +536,15 @@ def versioninfo_rules(records, category, binaries, *, strict, renamed=False, big
         member_records = list({m[0]["Id"]: m[0] for m in members}.values())
         file_names = list(dict.fromkeys(tag for r in member_records for tag in r.get("Tags", [])))
         pairs = [(key, v) for key, v in zip(VERSION_INFO_KEYS, version_info) if v]
-        prefix = ""
-        if strict:
-            prefix = "uint16(0) == 0x5a4d and filesize < %dKB and " % max(m[2].size_limit_kb for m in members)
         copied = copied_vendor(version_info)
         if copied and not strict:
             continue  # see COPIED_VERSION_INFO
+        prefix = ""
+        if strict:
+            prefix = "uint16(0) == 0x5a4d and "
+            if not copied:
+                # No other rule finds a copied identity, so a few MB of appended data must not hide it
+                prefix += "filesize < %dKB and " % max(m[2].size_limit_kb for m in members)
         suffixes = [genuine_exclusion(copied)] if copied else []
         if renamed:
             exclusion = renamed_exclusion(known_filenames(member_records, version_info))
