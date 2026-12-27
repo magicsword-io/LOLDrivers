@@ -1,0 +1,42 @@
+Id: 9d3f6a82-2e47-4b91-a615-3c8e5f1b7a94
+Author: ccsimplyspolit
+Created: '2026-12-27'
+MitreID: T1014
+Category: malicious
+Verified: 'TRUE'
+Commands:
+  Command: ''
+  Description: >
+    Unsigned PlaySharp Stage-2 companion ring-0 kernel driver (DriverPlaySharp_Beta.sys / DriverPlaySharp.sys)
+    mapped via WHCP-signed BYOVD drivers Miy0mi / Mi4ra. Features custom PE section "fothk" and imports both
+    Windows Filesystem Minifilter (FLTMGR.SYS: FltGetFilterFromName, FltEnumerateInstances) and Windows Filtering
+    Platform (fwpkclnt.sys: FwpmEngineOpen0, FwpmFilterAdd0, FwpmProviderAdd0) APIs.
+  OperatingSystem: Windows 10, Windows 11
+  Privileges: kernel
+  Usecase: Unsigned kernel payload manipulating filesystem minifilters and Windows Filtering Platform network rules
+Resources:
+  - https://github.com/magicsword-io/LOLDrivers/issues/544
+  - https://www.virustotal.com/gui/file/e5acc73c4e4a0066ee8076e36c90b2a9018707e1856aa944ab0191632ccdb82b
+  - https://bazaar.abuse.ch/sample/e5acc73c4e4a0066ee8076e36c90b2a9018707e1856aa944ab0191632ccdb82b/
+  - https://www.filescan.io/uploads/6b304272cdc82a8594a5370b/reports/da701356-4436-4f3e-81f7-f5dca788d7da/overview
+Detection:
+  - type: yara
+    value: MAL_Win_PlaySharp_DriverPlaySharp_Beta_Dec26
+KnownVulnerableSamples:
+  - Filename: DriverPlaySharp_Beta.sys
+    MD5: ebd124e02f50a8741c5c6b6597dd46f1
+    SHA1: 73ac3d751116a7e4a37629a616851f9b011272b7
+    SHA256: e5acc73c4e4a0066ee8076e36c90b2a9018707e1856aa944ab0191632ccdb82b
+    CreationTimestamp: '2026-10-26 20:11:12'
+    MachineType: AMD64
+    ImportedFunctions:
+      - FltGetFilterFromName
+      - FltEnumerateInstances
+      - FwpmEngineOpen0
+      - FwpmFilterAdd0
+      - FwpmProviderAdd0
+      - PsInitialSystemProcess
+      - RtlIpv4StringToAddressExA
+Tags:
+  - DriverPlaySharp_Beta.sys
+  - DriverPlaySharp.sys
